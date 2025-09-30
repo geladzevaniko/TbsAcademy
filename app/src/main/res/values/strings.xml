@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Profile Info</string>
+    <string name="email">Email</string>
+    <string name="username">Username</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="full_name">Full name</string>
+    <string name="full_name1">Full name</string>
+    <string name="age">Age</string>
+    <string name="save">Save</string>
+    <string name="clear">Clear</string>
+    <string name="again">Again</string>
+    <string name="error_email_empty">Email აუცილებელია</string>
+    <string name="error_email_invalid">მეილი არ არის ვალიდური</string>
+    <string name="error_username_empty">Username აუცილებელია</string>
+    <string name="error_username_short">Username უნდა შედგებოდეს მინიმუმ 10 სიმბოლოსგან</string>
+    <string name="error_firstname_empty">First name აუცილებელია</string>
+    <string name="error_lastname_empty">Last name აუცილებელია</string>
+    <string name="error_age_empty">Age აუცილებელია</string>
+    <string name="error_age_negative">ასაკი ვერ იქნება უარყოფითი რიცხვი</string>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@color/purple"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_email"
+        style="@style/CommonEditTextStyle"
+        android:inputType="textEmailAddress"
+        android:hint="@string/email"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_username"
+        style="@style/CommonEditTextStyle"
+        android:hint="@string/username"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_firstname"
+        style="@style/CommonEditTextStyle"
+        android:inputType="text"
+        android:hint="@string/first_name"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_lastname"
+        style="@style/CommonEditTextStyle"
+        android:inputType="text"
+        android:hint="@string/last_name"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_age"
+        style="@style/CommonEditTextStyle"
+        android:inputType="number"
+        android:hint="@string/age"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txt_area"
+        android:layout_width="match_parent"
+        android:layout_height= "wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        android:textSize="18sp"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_save"
+        style="@style/CommonBtnStyle"
+        android:text="@string/save"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_clear"
+        style="@style/CommonBtnStyle"
+        android:text="@string/clear"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_again"
+        style="@style/CommonBtnStyle"
+        android:text="@string/again"
+        android:visibility="gone"/>
+
+</androidx.appcompat.widget.LinearLayoutCompat>
