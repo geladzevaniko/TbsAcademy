@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_fullname"
+        style="@style/commonEditTextStyle"
+        android:hint="@string/enter_full_name"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_mail"
+        style="@style/commonEditTextStyle"
+        android:hint="@string/enter_email"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_add_user"
+        style="@style/commonButtonsStyle"
+        android:text="@string/add_user"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txt_view_users_quantity"
+        style="@style/commonTextViewStyle"
+        android:layout_marginTop="30dp"
+        android:text="@string/users_quantity"
+        android:textSize="18sp"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/edit_text_mail_chek"
+        style="@style/commonEditTextStyle"
+        android:hint="@string/enter_email"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_get_user_info"
+        style="@style/commonButtonsStyle"
+        android:text="@string/get_user_info"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/text_view_get_info"
+        style="@style/commonTextViewStyle"
+        android:textSize="18sp"/>
+
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>

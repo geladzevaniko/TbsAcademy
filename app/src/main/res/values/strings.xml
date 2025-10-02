@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">homework5</string>
+    <string name="add_user">Add user</string>
+    <string name="enter_email">Enter email</string>
+    <string name="enter_full_name">Enter Full name</string>
+    <string name="users_quantity"><![CDATA[Users -> 0]]></string>
+    <string name="users_quantity_increas"><![CDATA[Users ->]]></string>
+    <string name="get_user_info">get user info</string>
+    <string name="error_mail_empty">Email is required</string>
+    <string name="error_name_empty">Name is required</string>
+    <string name="error_mail_valid">Email is not valid</string>
+    <string name="error_mail_used">This email is already used</string>
+    <string name="error_user_exists">User not found</string>
+    <string name="print_full_name">Full name:</string>
+    <string name="print_email">Email:</string>
+</resources>
