@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Quiz1</string>
+    <string name="save">Save</string>
+    <string name="output">Output</string>
+    <string name="enter_anagrams">Enter anagrams</string>
+    <string name="error_anagrams_empty">This field is required</string>
+</resources>
