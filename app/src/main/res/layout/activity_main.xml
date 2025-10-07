@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity"
+    android:padding="28dp">
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="470dp">
+
+        <ImageView
+            android:id="@+id/image_view"
+            android:layout_width="wrap_content"
+            android:layout_height="460dp"
+            android:src="@drawable/image1"
+            android:background="@drawable/shadow_background"
+            android:clipToOutline="true"
+            android:scaleType="centerCrop"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/commonCircleButtons"
+            android:layout_marginStart="21dp"
+            android:drawableStart="@drawable/icon_left_arrow_left"
+            android:paddingStart="17dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            style="@style/commonCircleButtons"
+            android:layout_marginEnd="21dp"
+            android:layout_gravity="end"
+            android:drawableStart="@drawable/icon_archive"
+            android:paddingStart="10dp"/>
+
+        <FrameLayout
+            android:layout_width="331dp"
+            android:layout_height="104dp"
+            android:background="@drawable/rounded_background"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="28dp"
+            android:padding="18dp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/location_name"
+                style="@style/wrapContentStyle"
+                android:fontFamily="@font/inter"
+                android:text="@string/location_name_andes_mountain"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                style="@style/wrapContentStyle"
+                android:layout_gravity="bottom">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/icon_marker"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/location_coninent"
+                    style="@style/wrapContentStyle"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/location_south_america"
+                    android:textColor="@color/gray_CAC8C8"
+                    android:textSize="18sp"
+                    android:layout_marginStart="6dp"/>
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/wrapContentStyle"
+                android:text="@string/price"
+                android:layout_gravity="end"
+                android:textColor="@color/gray_CAC8C8"
+                android:textSize="16sp"
+                android:fontFamily="@font/roboto"
+                android:layout_marginTop="8dp"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/price_txt_view"
+                style="@style/wrapContentStyle"
+                android:text="@string/price_200"
+                android:layout_gravity="end|bottom"
+                android:textColor="@color/gray_CAC8C8"
+                android:textSize="26sp"
+                android:fontFamily="@font/roboto"/>
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <LinearLayout
+        style="@style/wrapContentStyle"
+        android:layout_marginTop="40dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/wrapContentStyle"
+            android:fontFamily="@font/roboto_bold"
+            android:text="@string/overview"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/black_1B1B1B"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/wrapContentStyle"
+            android:fontFamily="@font/roboto_bold"
+            android:text="@string/details"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/gray_CAC8C8"
+            android:layout_marginStart="32dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp">
+
+        <LinearLayout
+            style="@style/wrapContentStyle"
+            android:layout_weight="1">
+
+            <ImageView
+                style="@style/commonImageViewStyle"
+                android:src="@drawable/icon_clock"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/time_txt_view"
+                style="@style/commonOverViewText"
+                android:text="@string/hours"/>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/wrapContentStyle"
+            android:layout_weight="1">
+
+            <ImageView
+                style="@style/commonImageViewStyle"
+                android:src="@drawable/icon_cloud"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/temperature_txt_view"
+                style="@style/commonOverViewText"
+                android:text="@string/temperature_16_c"/>
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/wrapContentStyle"
+            android:layout_weight="0">
+
+            <ImageView
+                style="@style/commonImageViewStyle"
+                android:src="@drawable/icon_star"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/rate_txt_view"
+                style="@style/commonOverViewText"
+                android:text="@string/rate_4_5_star"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/description_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#A5A5A5"
+                android:text="@string/description_text_view"
+                app:fontFamily="@font/roboto"
+                android:textSize="18sp"
+                android:lineHeight="25dp"/>
+        </ScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bottom_fade"/>
+
+    </FrameLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/book_btn"
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:text="@string/book_now_btn"
+        android:textAllCaps="false"
+        android:fontFamily="@font/roboto"
+        android:textSize="20sp"
+        android:textColor="@color/white"
+        android:background="@drawable/rounderd_shape"
+        android:backgroundTint="@color/black_1B1B1B"
+        android:drawableEnd="@drawable/icon_send"
+        android:drawablePadding="-100dp"
+        android:paddingEnd="100dp"
+        android:layout_marginTop="20dp"/>
+
+</androidx.appcompat.widget.LinearLayoutCompat>
