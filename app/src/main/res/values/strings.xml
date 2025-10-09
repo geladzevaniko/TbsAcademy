@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Homework7</string>
+    <string name="txt_logi_in">Log In</string>
+    <string name="txt_registration">Registration</string>
+    <string name="autor_pawel_czerwinski">Pawel Czerwinski</string>
+    <string name="author_pawel_marked">\@Pawel Czerwinski</string>
+    <string name="txt_register">Register</string>
+    <string name="txt_next">Next</string>
+    <string name="txt_sighn_up">Sighn Up</string>
+    <string name="txt_privacy_policy">By signing up, you agree to Photo’s Terms of Service and Privacy Policy.</string>
+    <string name="registration_completed_successfully">Registration  completed successfully!</string>
+    <string name="registration_failed">Registration failed!</string>
+    <string name="this_field_is_required">This field is required</string>
+    <string name="both_field_is_required">Both field is required</string>
+    <string name="enter_email">Enter email</string>
+    <string name="enter_password">Enter password</string>
+    <string name="enter_username">Enter username</string>
+    <string name="log_in_completed_successfully">Log in completed successfully</string>
+    <string name="email_or_password_is_incorrect">Email or password is incorrect</string>
+</resources>

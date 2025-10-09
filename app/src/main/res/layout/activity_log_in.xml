@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".LogInActivity">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:src="@drawable/ic_back_arrow"
+        android:layout_marginTop="60dp"
+        android:background="@color/transparent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/comfortaa_medium"
+        android:text="@string/txt_logi_in"
+        android:textColor="@color/black_000000"
+        android:textSize="36sp" />
+    
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/editTextEmail"
+        style="@style/emailPasswordEditText"
+        android:layout_marginTop="32dp"
+        android:inputType="text"
+        android:hint="@string/enter_email"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/editTextPassword"
+        style="@style/emailPasswordEditText"
+        android:layout_marginTop="16dp"
+        android:inputType="textPassword"
+        android:hint="@string/enter_password"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnLogin"
+        style="@style/loginRegistrationBtns"
+        android:layout_width="match_parent"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/txt_logi_in"
+        android:backgroundTint="@color/black_000000"
+        android:textColor="@color/white"/>
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>
