@@ -25,58 +25,18 @@
         style="@style/commonTextViewStyles"
         android:text="@string/operation_status"/>
 
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/editTxtFirstName"
-        style="@style/commonEditTextStyles"
-        android:layout_marginTop="80dp"
-        android:hint="@string/first_name"/>
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/editTxtLastName"
-        style="@style/commonEditTextStyles"
-        android:hint="@string/last_name"/>
-
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/editTxtAge"
-        style="@style/commonEditTextStyles"
-        android:inputType="number"
-        android:hint="@string/age"/>
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/editTxtEmail"
-        style="@style/commonEditTextStyles"
-        android:hint="@string/email"/>
-
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnAddUser"
         style="@style/commonButtonStyle"
         android:text="@string/add_user"/>
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnRemoveUser"
-        style="@style/commonButtonStyle"
-        android:text="@string/remove_user"/>
-
-    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnUpdateUser"
         style="@style/commonButtonStyle"
-        android:text="@string/update_user"/>
+        android:text="@string/update_user" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/txtViewBeforeUpdate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginTop="15dp"
-        android:textSize="18sp"/>
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/txtViewAfterUpdate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginTop="15dp"
-        android:textSize="18sp" />
+        android:id="@+id/txtViewResult"
+        style="@style/commonTextViewStyles" />
 
 </androidx.appcompat.widget.LinearLayoutCompat>

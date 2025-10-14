@@ -17,6 +17,7 @@
     <string name="user_added_successfully">User added successfully</string>
     <string name="user_already_exists">User already exists</string>
     <string name="user_deleted_successfully">User deleted successfully</string>
+    <string name="user_updated_successfully">User updated successfully</string>
     <string name="deleted_users">"Deleted users: "</string>
     <string name="operation_status">Operation Status:</string>
     <string name="success">Success</string>
@@ -24,5 +25,7 @@
     <string name="to_update_user_you_need_user_email">To update user you need user\'s email</string>
     <string name="you_must_fill_to_update">You must fill a field which you want to change</string>
     <string name="user_before_update">User before update:</string>
-    <string name="user_after_update">User after update:</string>
+    <string name="user_after_update">User information after update:</string>
+    <string name="user_is_not_changed_or_empty">User information does not changed or same field is empty</string>
+    <string name="there_is_no_active_user">There is no active user to update information</string>
 </resources>

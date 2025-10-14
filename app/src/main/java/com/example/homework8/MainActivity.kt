@@ -1,18 +1,66 @@
 package com.example.homework8
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.homework8.AddUserActivity.Keys
 import com.example.homework8.databinding.ActivityMainBinding
+import kotlin.random.Random
 
+@Suppress("DEPRECATION")
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val userList = mutableListOf<MutableList<String>>()
+    private var deletedUsersQuantity = 0
+    @SuppressLint("SetTextI18n")
+    private val addUserLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ){result ->
+        if (result.resultCode == RESULT_OK){
+            val user: User? = result.data?.getParcelableExtra(Keys.USER_KEY)
+            val updatedUser: User? = result.data?.getParcelableExtra(Keys.UPADATED_USER_KEY)
+            val deletedUserEmail: String? = result.data?.getStringExtra(Keys.DELETED_USER_EMAIL)
+
+            user?.let {
+                userList.add(mutableListOf(user.firstName, user.lastName, user.age, user.email))
+                binding.txtViewActiveUsers.text = "${getString(R.string.active_users)} ${userList.size}"
+                binding.root.snackBar(getString(R.string.user_added_successfully))
+                operationSuccess()
+            }
+
+            updatedUser?.let {
+                for (i in 0 until userList.size) {
+                    userList[i][0] = updatedUser.firstName
+                    userList[i][1] = updatedUser.lastName
+                    userList[i][2] = updatedUser.age
+                    binding.txtViewResult.text = "${getString(R.string.user_after_update)} " +
+                            "${updatedUser.firstName} ${updatedUser.lastName} ${updatedUser.age} ${updatedUser.email}"
+                    binding.root.snackBar(getString(R.string.user_updated_successfully))
+                    operationSuccess()
+                }
+            }
+
+            deletedUserEmail?.let {
+                for (i in 0 until userList.size) {
+                    if (userList[i].contains(deletedUserEmail)) {
+                        userList.removeAt(i)
+                        binding.root.snackBar(getString(R.string.user_deleted_successfully))
+                        deletedUsersQuantity++
+                        binding.txtViewActiveUsers.text = "${getString(R.string.active_users)} ${userList.size}"
+                        binding.txtViewDeletedUsers.text = "${getString(R.string.deleted_users)} $deletedUsersQuantity"
+                        operationSuccess()
+                        break
+                    }
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,117 +74,50 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        setUp()
+
+    }
+    private fun setUp() = with(binding){
         listeners()
-
     }
 
-    private fun listeners() {
-        addUser()
-        removeUser()
-        updateUser()
+    private fun listeners(){
+        openAddUsersPage()
+        openUserUpdatePage()
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun addUser() = with(binding) {
-        btnAddUser.setOnClickListener {
-            val user = getUserValues()
-            if (validation() && !isUserExists()) {
-                userList.add(mutableListOf(user.firstName, user.lastName, user.age, user.email))
-                txtViewActiveUsers.text = "${getString(R.string.active_users)} ${userList.size}"
-                binding.root.snackBar(getString(R.string.user_added_successfully))
-                operationSuccess()
-                clearFields()
-            }
+    private fun openAddUsersPage(){
+        binding.btnAddUser.setOnClickListener {
+            val intent = Intent(this, AddUserActivity::class.java)
+            val email = userList.map { it.last() }.toTypedArray()
+            intent.putExtra(Keys.EXISTING_EMAILS, email)
+            addUserLauncher.launch(intent)
         }
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun removeUser() = with(binding) {
-        var counter = 0
-        btnRemoveUser.setOnClickListener {
-            val user = getUserValues()
-            if (user.email.isNotEmpty()) {
-                for (i in 0 until userList.size) {
-                    if (userList[i].contains(user.email)) {
-                        userList.removeAt(i)
-                        counter++
-                        txtViewActiveUsers.text =
-                            "${getString(R.string.active_users)} ${userList.size}"
-                        txtViewDeletedUsers.text = "${getString(R.string.deleted_users)} $counter"
-                        root.snackBar(getString(R.string.user_deleted_successfully))
-                        operationSuccess()
-                        clearFields()
-                        break
-                    } else {
-                        root.snackBar(getString(R.string.email_does_not_exists))
-                        operationError()
-                    }
-                }
-            } else {
-                root.snackBar(getString(R.string.to_remove_user_you_need_user_email))
-                operationError()
-            }
+    private fun openUserUpdatePage(){
+        binding.btnUpdateUser.setOnClickListener {
+            getRandomUser()
         }
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun updateUser() = with(binding) {
-        btnUpdateUser.setOnClickListener {
-            val user = getUserValues()
-            if (user.email.isNotEmpty()) {
-                for (i in 0 until userList.size) {
-                    if (userList[i].contains(user.email)) {
-                        if (user.firstName.isEmpty() && user.lastName.isEmpty() && user.age.isEmpty()) {
-                            root.snackBar(getString(R.string.you_must_fill_to_update))
-                            break
-                        } else {
-                            txtViewBeforeUpdate.text =
-                                "${getString(R.string.user_before_update)} ${userList[i]}"
-                        }
-                        if (user.firstName.isNotEmpty()) userList[i][0] = user.firstName
-                        if (user.lastName.isNotEmpty()) userList[i][1] = user.lastName
-                        if (user.age.isNotEmpty()) userList[i][2] = user.age
-                        txtViewAfterUpdate.text =
-                            "${getString(R.string.user_after_update)} ${userList[i]}"
-                        operationSuccess()
-                        operationSuccess()
-                    } else {
-                        root.snackBar(getString(R.string.email_does_not_exists))
-                        operationError()
-                    }
-                }
-            } else {
-                root.snackBar(getString(R.string.to_update_user_you_need_user_email))
-                operationError()
-            }
-        }
-    }
+    private fun getRandomUser() = with(binding){
+        if(userList.isNotEmpty()) {
+            val random = Random.nextInt(userList.size)
+            val firstName = userList[random][0]
+            val lastName = userList[random][1]
+            val age = userList[random][2]
+            val email = userList[random][3]
 
-    private fun isUserExists(): Boolean {
-        val user = getUserValues()
-        var result = false
-        for (i in 0 until userList.size) {
-            if (userList[i].contains(user.email)) {
-                binding.root.snackBar(getString(R.string.user_already_exists))
-                operationError()
-                result = true
-            }
-        }
-        return result
-    }
-
-    private fun validation(): Boolean = with(binding) {
-        val user = getUserValues()
-        return if (user.firstName.isEmpty() || user.lastName.isEmpty() || user.age.isEmpty() || user.email.isEmpty()) {
-            root.snackBar(message = getString(R.string.all_field_must_filled))
-            operationError()
-            false
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(user.email).matches()) {
-            root.snackBar(message = getString(R.string.email_is_not_valid))
-            operationError()
-            false
-        } else {
-            true
+            val intent = Intent(this@MainActivity, AddUserActivity::class.java)
+            intent.putExtra(Keys.FIRST_NAME, firstName)
+            intent.putExtra(Keys.LAST_NAME, lastName)
+            intent.putExtra(Keys.AGE, age)
+            intent.putExtra(Keys.EMAIL, email)
+            intent.putExtra(Keys.SHOW_BUTTONS, true)
+            addUserLauncher.launch(intent)
+        }else{
+            root.snackBar(message = getString(R.string.there_is_no_active_user))
         }
     }
 
@@ -146,35 +127,4 @@ class MainActivity : AppCompatActivity() {
             "${getString(R.string.operation_status)} ${getString(R.string.success)}"
         txtViewOperationStatus.setTextColor(resources.getColor(R.color.green, theme))
     }
-
-    @SuppressLint("SetTextI18n")
-    private fun operationError() = with(binding) {
-        txtViewOperationStatus.text =
-            "${getString(R.string.operation_status)} ${getString(R.string.error)}"
-        txtViewOperationStatus.setTextColor(resources.getColor(R.color.red, theme))
-    }
-
-    private fun clearFields() = with(binding) {
-        editTxtFirstName.setText("")
-        editTxtLastName.setText("")
-        editTxtAge.setText("")
-        editTxtEmail.setText("")
-    }
-
-    private data class User(
-        val firstName: String,
-        val lastName: String,
-        val age: String,
-        val email: String
-    )
-
-    private fun getUserValues(): User = with(binding) {
-        User(
-            firstName = editTxtFirstName.text.toString(),
-            lastName = editTxtLastName.text.toString(),
-            age = editTxtAge.text.toString(),
-            email = editTxtEmail.text.toString()
-        )
-    }
-
 }
