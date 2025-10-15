@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Quiz2</string>
+    <string name="search_here">Search here</string>
+    <string name="add_new_user">Add new User</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="birthday">Birthday</string>
+    <string name="address">Address</string>
+    <string name="email">Email</string>
+    <string name="add_user">Add user</string>
+    <string name="all_field_must_filled">all field must filled</string>
+    <string name="email_is_not_valid">email is not valid</string>
+    <string name="user_not_found">User not found</string>
+    <string name="matched_user_id">Matched user id</string>
+</resources>
