@@ -12,9 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Homework8">
         <activity
-            android:name=".AddUserActivity"
-            android:exported="false" />
-        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

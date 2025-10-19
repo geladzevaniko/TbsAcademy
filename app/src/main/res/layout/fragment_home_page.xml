@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@mipmap/img_background"
+    android:orientation="vertical"
+    tools:context=".HomePageFragment">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtViewActiveUsers"
+        style="@style/commonTextViewStyles"
+        android:layout_marginTop="20dp"
+        android:text="@string/active_users_0"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtViewDeletedUsers"
+        style="@style/commonTextViewStyles"
+        android:text="@string/deleted_users_0"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtViewOperationStatus"
+        style="@style/commonTextViewStyles"
+        android:text="@string/operation_status"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAddUser"
+        style="@style/commonButtonStyle"
+        android:text="@string/add_user"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnUpdateUser"
+        style="@style/commonButtonStyle"
+        android:text="@string/update_user" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/txtViewResult"
+        style="@style/commonTextViewStyles" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

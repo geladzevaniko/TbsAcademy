@@ -1,34 +1,38 @@
 package com.example.homework8
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.example.homework8.databinding.ActivityAddUserBinding
+import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
+import com.example.homework8.databinding.FragmentAddUserBinding
+import kotlin.collections.contains
 
-class AddUserActivity : AppCompatActivity() {
+@Suppress("DEPRECATION")
+class AddUserFragment : Fragment() {
 
-    private lateinit var binding: ActivityAddUserBinding
+    private var _binding: FragmentAddUserBinding? = null
+    private val binding get() = _binding!!
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_add_user)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        _binding = FragmentAddUserBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
-        binding = ActivityAddUserBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         setUp()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun setUp(){
@@ -36,35 +40,35 @@ class AddUserActivity : AppCompatActivity() {
         fillFields()
     }
 
-    private fun listeners() {
+    private fun listeners(){
         addUser()
         returnChangedValues()
         deleteUser()
     }
-
-    @SuppressLint("SetTextI18n")
-    private fun addUser() = with(binding) {
-        btnAddUser.setOnClickListener {
+    private fun addUser() {
+        binding.btnAddUser.setOnClickListener {
             val user = getUserValues()
+            val bundle = Bundle().apply {
+                putParcelable(Keys.USER_KEY, user)
+            }
             if (validation() && !isUserExists()) {
-                val intent = Intent()
-                intent.putExtra(Keys.USER_KEY, user)
-                setResult(RESULT_OK, intent)
-                finish()
+                findNavController().navigate(
+                    R.id.action_addUserFragment_to_homePageFragment, bundle
+                )
             }
         }
     }
 
-    private fun returnChangedValues() = with(binding){
-        btnUpdateUser.setOnClickListener {
+    private fun returnChangedValues(){
+        binding.btnUpdateUser.setOnClickListener {
             val user = getUserValues()
             if(validation() && isChanged()){
-                val intent = Intent()
-                intent.putExtra(Keys.UPADATED_USER_KEY, user)
-                setResult(RESULT_OK, intent)
-                finish()
+                val bundle = Bundle().apply {
+                    putParcelable(Keys.UPADATED_USER_KEY, user)
+                }
+                findNavController().navigate(R.id.action_addUserFragment_to_homePageFragment, bundle)
             }else{
-                root.snackBar(message = getString(R.string.user_is_not_changed_or_empty))
+                binding.root.snackBar(message = getString(R.string.user_is_not_changed_or_empty))
             }
         }
     }
@@ -72,41 +76,39 @@ class AddUserActivity : AppCompatActivity() {
     private fun deleteUser(){
         binding.btnRemoveUser.setOnClickListener {
             val user = getUserValues()
-            val intent = Intent()
-            intent.putExtra(Keys.DELETED_USER_EMAIL, user.email)
-            setResult(RESULT_OK, intent)
-            finish()
+            val bundle = Bundle().apply {
+                putString(Keys.DELETED_USER_EMAIL, user.email)
+            }
+            findNavController().navigate(R.id.action_addUserFragment_to_homePageFragment, bundle)
         }
     }
 
     private fun isChanged() :Boolean{
         val user = getUserValues()
-        val oldFirstName = intent.getStringExtra(Keys.FIRST_NAME)
-        val oldLastName = intent.getStringExtra(Keys.LAST_NAME)
-        val oldAge = intent.getStringExtra(Keys.AGE)
+        val oldFirstName = arguments?.getString(Keys.FIRST_NAME)
+        val oldLastName = arguments?.getString(Keys.LAST_NAME)
+        val oldAge = arguments?.getString(Keys.AGE)
 
         val newFirstName = user.firstName
         val newLastName = user.lastName
         val newAge = user.age
         return oldFirstName != newFirstName || oldLastName != newLastName || oldAge != newAge
     }
-
     private fun fillFields() = with(binding){
-        val result = intent.getBooleanExtra(Keys.SHOW_BUTTONS, false)
+        val result = arguments?.getBoolean(Keys.SHOW_BUTTONS) ?: false
         if(result){
-            editTxtFirstName.setText(intent.getStringExtra(Keys.FIRST_NAME))
-            editTxtLastName.setText(intent.getStringExtra(Keys.LAST_NAME))
-            editTxtAge.setText(intent.getStringExtra(Keys.AGE))
-            editTxtEmail.setText(intent.getStringExtra(Keys.EMAIL))
+            editTxtFirstName.setText(arguments?.getString(Keys.FIRST_NAME))
+            editTxtLastName.setText(arguments?.getString(Keys.LAST_NAME))
+            editTxtAge.setText(arguments?.getString(Keys.AGE))
+            editTxtEmail.setText(arguments?.getString(Keys.EMAIL))
             editTxtEmail.isEnabled = false
             btnAddUser.visibility = View.GONE
             btnUpdateUser.visibility = View.VISIBLE
             btnRemoveUser.visibility = View.VISIBLE
         }
     }
-
     private fun isUserExists(): Boolean = with(binding){
-        val existingEmails = intent.getStringArrayExtra(Keys.EXISTING_EMAILS) ?: arrayOf()
+        val existingEmails = arguments?.getStringArray(Keys.EXISTING_EMAILS) ?: arrayOf()
         val inputedEmail = editTxtEmail.text.toString()
         var result = false
 
@@ -133,11 +135,11 @@ class AddUserActivity : AppCompatActivity() {
         }
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun operationError() = with(binding) {
+        @SuppressLint("SetTextI18n")
+        private fun operationError() = with(binding) {
         txtViewOperationStatus.text =
             "${getString(R.string.operation_status)} ${getString(R.string.error)}"
-        txtViewOperationStatus.setTextColor(resources.getColor(R.color.red, theme))
+        txtViewOperationStatus.setTextColor(resources.getColor(R.color.red))
     }
 
     private fun getUserValues(): User = with(binding) {
