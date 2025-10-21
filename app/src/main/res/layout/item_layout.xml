@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/rounded_shape"
+    android:padding="20dp"
+    android:layout_marginTop="20dp">
+
+    <ImageView
+        android:id="@+id/imgProfileAvatar"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:src="@drawable/user_profile_avatar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserFirstName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:text="@string/user_first_name"
+        app:layout_constraintStart_toEndOf="@id/imgProfileAvatar"
+        app:layout_constraintTop_toTopOf="@id/imgProfileAvatar" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserLastName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:text="@string/user_first_name"
+        app:layout_constraintStart_toEndOf="@id/tvUserFirstName"
+        app:layout_constraintTop_toTopOf="@id/tvUserFirstName" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserAge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="5dp"
+        android:text="@string/age_21"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/imgProfileAvatar"
+        app:layout_constraintTop_toBottomOf="@id/tvUserFirstName" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="5dp"
+        android:text="@string/user_email_example"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/imgProfileAvatar"
+        app:layout_constraintTop_toBottomOf="@id/tvUserAge" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

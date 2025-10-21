@@ -1,4 +1,4 @@
-package com.example.homework8
+package com.example.homework8.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
@@ -8,5 +8,5 @@ data class User(
     val firstName: String,
     val lastName: String,
     val age: String,
-    val email: String
+    val email: String,
 ) : Parcelable

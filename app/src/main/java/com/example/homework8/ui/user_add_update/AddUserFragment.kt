@@ -1,50 +1,45 @@
-package com.example.homework8
+package com.example.homework8.ui.user_add_update
 
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Patterns
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import com.example.homework8.ui.base.BaseFragment
+import com.example.homework8.R
+import com.example.homework8.model.User
 import com.example.homework8.databinding.FragmentAddUserBinding
-import kotlin.collections.contains
+import com.example.homework8.extentions.snackBar
 
 @Suppress("DEPRECATION")
-class AddUserFragment : Fragment() {
-
-    private var _binding: FragmentAddUserBinding? = null
-    private val binding get() = _binding!!
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        _binding = FragmentAddUserBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+class AddUserFragment : BaseFragment<FragmentAddUserBinding>(
+    bindingInflater= FragmentAddUserBinding::inflate) {
+    private var existingEmails : Array<String> = arrayOf()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setUp()
+        bind()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
-    }
-
-    private fun setUp(){
+    override fun bind(){
         listeners()
         fillFields()
+        fragmentListeners()
     }
 
-    private fun listeners(){
+    override fun listeners(){
         addUser()
         returnChangedValues()
         deleteUser()
     }
+
+    private fun fragmentListeners(){
+        parentFragmentManager.setFragmentResultListener(Keys.RESULT_EMAIL, this)
+        {_, bundle ->
+            existingEmails = bundle.getStringArray(Keys.EXISTING_EMAILS) ?: arrayOf()
+        }
+    }
+
     private fun addUser() {
         binding.btnAddUser.setOnClickListener {
             val user = getUserValues()
@@ -52,9 +47,8 @@ class AddUserFragment : Fragment() {
                 putParcelable(Keys.USER_KEY, user)
             }
             if (validation() && !isUserExists()) {
-                findNavController().navigate(
-                    R.id.action_addUserFragment_to_homePageFragment, bundle
-                )
+                findNavController().navigate(R.id.action_addUserFragment_to_homePageFragment, bundle)
+                binding.root.snackBar(message = getString(R.string.user_added_successfully))
             }
         }
     }
@@ -69,6 +63,7 @@ class AddUserFragment : Fragment() {
                 findNavController().navigate(R.id.action_addUserFragment_to_homePageFragment, bundle)
             }else{
                 binding.root.snackBar(message = getString(R.string.user_is_not_changed_or_empty))
+                operationError()
             }
         }
     }
@@ -84,31 +79,34 @@ class AddUserFragment : Fragment() {
     }
 
     private fun isChanged() :Boolean{
+        val randomUser = arguments?.getParcelable<User>(Keys.UPDATE_USER)!!
         val user = getUserValues()
-        val oldFirstName = arguments?.getString(Keys.FIRST_NAME)
-        val oldLastName = arguments?.getString(Keys.LAST_NAME)
-        val oldAge = arguments?.getString(Keys.AGE)
+
+        val oldFirstName = randomUser.firstName
+        val oldLastName = randomUser.lastName
+        val oldAge = randomUser.age
 
         val newFirstName = user.firstName
         val newLastName = user.lastName
         val newAge = user.age
         return oldFirstName != newFirstName || oldLastName != newLastName || oldAge != newAge
     }
+
     private fun fillFields() = with(binding){
-        val result = arguments?.getBoolean(Keys.SHOW_BUTTONS) ?: false
-        if(result){
-            editTxtFirstName.setText(arguments?.getString(Keys.FIRST_NAME))
-            editTxtLastName.setText(arguments?.getString(Keys.LAST_NAME))
-            editTxtAge.setText(arguments?.getString(Keys.AGE))
-            editTxtEmail.setText(arguments?.getString(Keys.EMAIL))
+        val user = arguments?.getParcelable<User>(Keys.UPDATE_USER)
+        user?.let{
+            editTxtFirstName.setText(user.firstName)
+            editTxtLastName.setText(user.lastName)
+            editTxtAge.setText(user.age)
+            editTxtEmail.setText(user.email)
             editTxtEmail.isEnabled = false
             btnAddUser.visibility = View.GONE
             btnUpdateUser.visibility = View.VISIBLE
             btnRemoveUser.visibility = View.VISIBLE
         }
     }
+
     private fun isUserExists(): Boolean = with(binding){
-        val existingEmails = arguments?.getStringArray(Keys.EXISTING_EMAILS) ?: arrayOf()
         val inputedEmail = editTxtEmail.text.toString()
         var result = false
 
@@ -135,8 +133,8 @@ class AddUserFragment : Fragment() {
         }
     }
 
-        @SuppressLint("SetTextI18n")
-        private fun operationError() = with(binding) {
+    @SuppressLint("SetTextI18n")
+    private fun operationError() = with(binding) {
         txtViewOperationStatus.text =
             "${getString(R.string.operation_status)} ${getString(R.string.error)}"
         txtViewOperationStatus.setTextColor(resources.getColor(R.color.red))
@@ -155,11 +153,8 @@ class AddUserFragment : Fragment() {
         companion object{
             const val USER_KEY = "user_key"
             const val EXISTING_EMAILS = "existing_emails"
-            const val FIRST_NAME = "first_name"
-            const val LAST_NAME = "last_name"
-            const val AGE = "age"
-            const val EMAIL = "email"
-            const val SHOW_BUTTONS = "show_buttons"
+            const val RESULT_EMAIL = "email_result"
+            const val UPDATE_USER = "update_user"
             const val UPADATED_USER_KEY = "updated_user_key"
             const val DELETED_USER_EMAIL = "deleted_user_email"
         }
