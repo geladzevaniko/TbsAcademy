@@ -6,8 +6,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.homework12.databinding.CategoryButtonDefaultBinding
 import com.example.homework12.models.CategoryItems
 
-class CategoryAdapter(private val category: List<CategoryItems>) : RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder>() {
 
+class CategoryAdapter(private val category: List<CategoryItems>) : RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder>() {
     var onClick : ((CategoryItems) -> Unit)? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CategoryViewHolder {
@@ -34,6 +34,7 @@ class CategoryAdapter(private val category: List<CategoryItems>) : RecyclerView.
 
             btnCategory.setOnClickListener {
                 onClick?.invoke(currentItem)
+                println(currentItem.btnTag)
             }
         }
     }

@@ -7,6 +7,8 @@ import com.example.homework12.models.ProductItems
 
 class SharedViewModel : ViewModel() {
 
+    lateinit var selectedBtn : String
+
     val itemsCategory = listOf<CategoryItems>(
         CategoryItems(
             btnTitle = "All",
@@ -41,6 +43,7 @@ class SharedViewModel : ViewModel() {
 
     val productItemsList = listOf<ProductItems>(
         ProductItems(
+            id = System.currentTimeMillis(),
             image = R.mipmap.img_outfit_02,
             title = "Black jacket",
             price = 120,
@@ -48,6 +51,7 @@ class SharedViewModel : ViewModel() {
         ),
 
         ProductItems(
+            id = System.currentTimeMillis(),
             image = R.mipmap.img_outfit_03,
             title = "Yello shirt",
             price = 30,
@@ -55,6 +59,7 @@ class SharedViewModel : ViewModel() {
         ),
 
         ProductItems(
+            id = System.currentTimeMillis(),
             image = R.mipmap.img_outfit_04,
             title = "Shirt and dress",
             price = 139,
@@ -62,6 +67,7 @@ class SharedViewModel : ViewModel() {
         ),
 
         ProductItems(
+            id = System.currentTimeMillis(),
             image = R.mipmap.img_outfit_05,
             title = "Red shirt and lather pants",
             price = 99,
@@ -69,6 +75,7 @@ class SharedViewModel : ViewModel() {
         ),
 
         ProductItems(
+            id = System.currentTimeMillis(),
             image = R.mipmap.img_outfit_07,
             title = "Pink shirt",
             price = 59,

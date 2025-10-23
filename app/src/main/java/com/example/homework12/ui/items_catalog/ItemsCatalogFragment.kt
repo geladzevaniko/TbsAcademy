@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.homework12.databinding.FragmentItemsCatalogBinding
 import com.example.homework12.ui.base.BaseFragment
 import com.example.homework12.view_model.SharedViewModel
-import com.google.android.material.snackbar.Snackbar
 import kotlin.getValue
 
 class ItemsCatalogFragment : BaseFragment<FragmentItemsCatalogBinding>(
@@ -16,7 +15,7 @@ class ItemsCatalogFragment : BaseFragment<FragmentItemsCatalogBinding>(
 
     private val viewModel : SharedViewModel by activityViewModels()
     private lateinit var adapter: CategoryAdapter
-    private lateinit var productAdapter : ProductItemsAdapter
+    val productAdapter : ProductItemsAdapter by lazy { ProductItemsAdapter() }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -26,33 +25,38 @@ class ItemsCatalogFragment : BaseFragment<FragmentItemsCatalogBinding>(
     override fun bind(){
         drawCategory()
         drawProductItems()
+        listeners()
     }
 
     override fun listeners(){
         productFilter()
     }
 
-    private fun drawCategory(){
+    private fun drawCategory() = with(binding){
         adapter = CategoryAdapter(viewModel.itemsCategory)
-        binding.categoryRecycler.layoutManager =
+        categoryRecycler.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        binding.categoryRecycler.adapter = adapter
+        categoryRecycler.adapter = adapter
     }
 
-    private fun drawProductItems(){
-        productAdapter = ProductItemsAdapter(viewModel.productItemsList)
-        binding.itemsRecycler.layoutManager = GridLayoutManager(requireContext(), 2)
-        binding.itemsRecycler.adapter = productAdapter
+    private fun drawProductItems() = with(binding){
+        itemsRecycler.layoutManager = GridLayoutManager(requireContext(), 2)
+        itemsRecycler.adapter = productAdapter
+        productAdapter.submitList(viewModel.productItemsList)
     }
 
     private fun productFilter(){
         adapter.onClick = { selectedCategory ->
-            Snackbar.make(binding.root, "Clicked: ${selectedCategory.btnTag}", Snackbar.LENGTH_SHORT).show()
-
-            val filteredList = viewModel.productItemsList.filter {
-                it.category == selectedCategory.btnTag
+            if(selectedCategory.btnTag == "all"){
+                productAdapter.submitList(viewModel.productItemsList)
+            }else{
+                val filteredList = viewModel.productItemsList.filter {
+                    it.category == selectedCategory.btnTag
+                }
+                productAdapter.submitList(filteredList)
             }
-            println(filteredList)
+
+            viewModel.selectedBtn = selectedCategory.btnTag
         }
     }
 }
