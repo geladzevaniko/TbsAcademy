@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/itemsCatalogFragment">
+
+    <fragment
+        android:id="@+id/itemsCatalogFragment"
+        android:name="com.example.homework12.ui.items_catalog.ItemsCatalogFragment"
+        android:label="fragment_items_catalog"
+        tools:layout="@layout/fragment_items_catalog" />
+</navigation>
