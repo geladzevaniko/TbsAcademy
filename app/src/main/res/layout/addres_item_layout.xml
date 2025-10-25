@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/shape_rounded"
+    android:paddingBottom="20dp">
+
+    <androidx.appcompat.widget.AppCompatRadioButton
+        android:id="@+id/btnRadioSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="27dp"
+        android:layout_marginStart="19dp"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icBuilding"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toEndOf="@id/btnRadioSelect"
+        app:layout_constraintTop_toTopOf="@id/btnRadioSelect"
+        android:src="@drawable/ic_home"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvSendTo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:text="@string/send_to"
+        android:textSize="12sp"
+        android:textColor="@color/gray_23262F"
+        app:fontFamily="sans-serif-light"
+        app:layout_constraintStart_toEndOf="@id/icBuilding"
+        app:layout_constraintTop_toTopOf="@id/icBuilding"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvLocationName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:text="@string/my_home"
+        android:textSize="14sp"
+        android:textColor="@color/black_000000"
+        app:fontFamily="sans-serif-medium"
+        app:layout_constraintStart_toEndOf="@id/icBuilding"
+        app:layout_constraintTop_toBottomOf="@id/tvSendTo"
+        android:layout_marginTop="3dp"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnEdit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="23dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/icBuilding"
+        android:background="@android:color/transparent"
+        android:text="@string/edit"
+        android:textSize="16sp"
+        android:textColor="@drawable/button_status_style"
+        android:textAllCaps="false"
+        android:fontFamily="sans-serif-light"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:visibility="gone"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvAddress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="23dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintStart_toStartOf="@id/icBuilding"
+        app:layout_constraintTop_toBottomOf="@id/icBuilding"
+        android:text="@string/address_street_"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

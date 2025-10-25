@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Homework13</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="send_to">SEND TO</string>
+    <string name="my_home">My Home</string>
+    <string name="edit"><u>Edit</u></string>
+    <string name="address_street_">SBI Building, street 3, Software Park</string>
+    <string name="delivery_address">Delivery address</string>
+    <string name="add_new_address">Add new address</string>
+    <string name="add_address">Add address</string>
+    <string name="add_new_address_here">Add new address here</string>
+    <string name="enter_location_name">Enter building name</string>
+    <string name="enter_you_address">Enter you address</string>
+    <string name="error_field_empty">All field must be filled</string>
+    <string name="error_location_exists">This building with this address already exists</string>
+    <string name="success_address_added">New address added successfully</string>
+</resources>
