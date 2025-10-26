@@ -10,9 +10,11 @@
     <string name="add_new_address">Add new address</string>
     <string name="add_address">Add address</string>
     <string name="add_new_address_here">Add new address here</string>
+    <string name="change_address_here">Change address here</string>
     <string name="enter_location_name">Enter building name</string>
     <string name="enter_you_address">Enter you address</string>
     <string name="error_field_empty">All field must be filled</string>
     <string name="error_location_exists">This building with this address already exists</string>
     <string name="success_address_added">New address added successfully</string>
+    <string name="update_address">Update address</string>
 </resources>

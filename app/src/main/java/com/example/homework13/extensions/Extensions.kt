@@ -8,3 +8,11 @@ fun View.snackBar(
 ){
     Snackbar.make(this, message, duration).show()
 }
+
+fun View.show(){
+    this.visibility = View.VISIBLE
+}
+
+fun View.hide(){
+    this.visibility = View.GONE
+}

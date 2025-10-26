@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.homework13.R
 import com.example.homework13.databinding.FragmentSelectAddressBinding
@@ -19,7 +20,6 @@ class SelectAddressFragment : BaseFragment<FragmentSelectAddressBinding>(
 
     private val adapter : AddressAdapter by lazy { AddressAdapter() }
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         bind()
@@ -32,8 +32,9 @@ class SelectAddressFragment : BaseFragment<FragmentSelectAddressBinding>(
 
     override fun listeners() {
         openAddAddress()
-        editAddress()
+        selectAddress()
         deleteAddress()
+        editAddress()
     }
 
     private fun openAddAddress(){
@@ -48,9 +49,21 @@ class SelectAddressFragment : BaseFragment<FragmentSelectAddressBinding>(
         adapter.submitList(viewModel.addressList)
     }
 
+    private fun selectAddress()= with(viewModel){
+        adapter.radioSetOnClickListener = {address ->
+            addressList = addressList.map {
+                it.copy(isSelected = it.id == address.id)
+            }.toMutableList()
+
+            adapter.submitList(addressList.toList())
+        }
+    }
+
     private fun editAddress(){
-        adapter.editBtnOnClickListener = {address ->
-            println("${address.title} ${address.address}")
+        adapter.editSetOnClickListener = { address ->
+            val action = SelectAddressFragmentDirections.
+            actionSelectAddressFragmentToAddAddressFragment(address)
+            findNavController().navigate(action)
         }
     }
 
