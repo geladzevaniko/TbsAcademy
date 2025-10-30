@@ -4,12 +4,14 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.homework14.OrderStatus
+import com.example.homework14.R
 import com.example.homework14.databinding.FragmentMyOrdersBinding
+import com.example.homework14.screen.details.DetailsFragmentDirections
 import com.example.homework14.screen.my_orders.adapters.OrderItemsAdapter
 import com.example.homework14.screen.my_orders.adapters.TabsAdapter
-import com.example.homework14.screen.my_orders.base_fragment.BaseFragment
+import com.example.homework14.screen.base_fragment.BaseFragment
 import com.example.homework14.view_model.SharedViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -65,7 +67,8 @@ class MyOrdersFragment : BaseFragment<FragmentMyOrdersBinding>(
 
     private fun openDetailsPage(){
         orderAdapter.detailsOnClickListener = { orderDetails ->
-
+            val action = MyOrdersFragmentDirections.actionMyOrdersFragmentToDetailsFragment(orderDetails)
+            findNavController().navigate(action)
         }
     }
 }

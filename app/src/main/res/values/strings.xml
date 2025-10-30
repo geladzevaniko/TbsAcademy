@@ -19,4 +19,7 @@
     <string name="notification_button">Notification button</string>
     <string name="ik">Ik</string>
     <string name="price">$</string>
+    <string name="do_you_want_change_order_status">Do you want change order status?</string>
+    <string name="save">save</string>
+    <string name="choose_status">Choose status</string>
 </resources>

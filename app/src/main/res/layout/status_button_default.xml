@@ -12,8 +12,6 @@
         android:padding="6dp"
         android:text="@string/pending"
         android:textAllCaps="false"
-        android:background="@drawable/details_button_shape"
-        android:backgroundTint="@color/white"
         android:fontFamily="@font/roboto_medium"/>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

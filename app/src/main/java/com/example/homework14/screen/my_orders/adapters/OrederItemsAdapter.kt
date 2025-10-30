@@ -93,6 +93,10 @@ class OrderItemsAdapter : ListAdapter<OrderItem, RecyclerView.ViewHolder>(diffUt
             tvQuantityNumber.text = orderItem.quantity.toString()
             tvSubtotalNumber.text = root.context.getString(R.string.price).plus(orderItem.subTotal)
             tvStatus.text = OrderStatus.DELIVERED.name
+
+            btnDetails.setOnClickListener {
+                detailsOnClickListener?.invoke(orderItem)
+            }
         }
     }
 
@@ -108,6 +112,10 @@ class OrderItemsAdapter : ListAdapter<OrderItem, RecyclerView.ViewHolder>(diffUt
             tvQuantityNumber.text = orderItem.quantity.toString()
             tvSubtotalNumber.text = root.context.getString(R.string.price).plus(orderItem.subTotal)
             tvStatus.text = OrderStatus.CANCELED.name
+
+            btnDetails.setOnClickListener {
+                detailsOnClickListener?.invoke(orderItem)
+            }
         }
     }
 

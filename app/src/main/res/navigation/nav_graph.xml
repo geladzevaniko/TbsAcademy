@@ -9,5 +9,21 @@
         android:id="@+id/myOrdersFragment"
         android:name="com.example.homework14.screen.my_orders.MyOrdersFragment"
         android:label="fragment_my_orders"
-        tools:layout="@layout/fragment_my_orders" />
+        tools:layout="@layout/fragment_my_orders" >
+        <action
+            android:id="@+id/action_myOrdersFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.example.homework14.screen.details.DetailsFragment"
+        android:label="fragment_details"
+        tools:layout="@layout/fragment_details" >
+        <action
+            android:id="@+id/action_detailsFragment_to_myOrdersFragment"
+            app:destination="@id/myOrdersFragment" />
+        <argument
+            android:name="orderDetails"
+            app:argType="com.example.homework14.models.OrderItem" />
+    </fragment>
 </navigation>

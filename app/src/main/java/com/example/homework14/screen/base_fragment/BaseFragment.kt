@@ -1,4 +1,4 @@
-package com.example.homework14.screen.my_orders.base_fragment
+package com.example.homework14.screen.base_fragment
 
 import android.os.Bundle
 import android.view.LayoutInflater
