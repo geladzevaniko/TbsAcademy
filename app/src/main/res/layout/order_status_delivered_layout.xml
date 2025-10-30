@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardElevation="12dp"
+    android:layout_marginBottom="20dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="25dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOrder"
+            style="@style/statusLayoutBlackText"
+            android:text="@string/order"
+            android:textSize="18sp"
+            app:fontFamily="@font/alexandria_bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOrderNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/_1527"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            app:fontFamily="@font/alexandria_bold"
+            app:layout_constraintStart_toEndOf="@id/tvOrder"
+            app:layout_constraintTop_toTopOf="@id/tvOrder"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvOrderDate"
+            style="@style/statusLayoutGrayText"
+            android:text="@string/_10_29_2025"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvOrder"
+            app:layout_constraintBottom_toBottomOf="@id/tvOrder"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTracking"
+            style="@style/statusLayoutGrayText"
+            android:layout_marginTop="10dp"
+            android:text="@string/tracking_number"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOrder"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTrackingNumber"
+            style="@style/statusLayoutBlackText"
+            android:maxWidth="160dp"
+            android:layout_marginStart="10dp"
+            android:text="@string/ik28789658"
+            app:layout_constraintStart_toEndOf="@id/tvTracking"
+            app:layout_constraintTop_toTopOf="@id/tvTracking"
+            app:layout_constraintBottom_toBottomOf="@id/tvTracking"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvQuantity"
+            style="@style/statusLayoutGrayText"
+            android:layout_marginTop="10dp"
+            android:text="@string/quantity"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTracking"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvQuantityNumber"
+            style="@style/statusLayoutBlackText"
+            android:layout_marginStart="10dp"
+            android:text="@string/_23"
+            app:layout_constraintStart_toEndOf="@id/tvQuantity"
+            app:layout_constraintTop_toTopOf="@id/tvQuantity"
+            app:layout_constraintBottom_toBottomOf="@id/tvQuantity"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvSubtotalNumber"
+            style="@style/statusLayoutBlackText"
+            android:text="@string/_110"
+            android:letterSpacing="0.1"
+            app:layout_constraintTop_toTopOf="@id/tvQuantity"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/statusLayoutGrayText"
+            android:layout_marginEnd="10dp"
+            android:text="@string/subtotal"
+            app:layout_constraintEnd_toStartOf="@id/tvSubtotalNumber"
+            app:layout_constraintTop_toTopOf="@id/tvSubtotalNumber"
+            app:layout_constraintBottom_toBottomOf="@id/tvSubtotalNumber"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:minHeight="0dp"
+            android:padding="7dp"
+            android:text="@string/details"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:background="@drawable/details_button_shape"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubtotalNumber"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/delivered"
+            android:textColor="@color/green"
+            android:fontFamily="@font/alexandria_bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btnDetails"
+            app:layout_constraintBottom_toBottomOf="@id/btnDetails"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
