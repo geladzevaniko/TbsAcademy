@@ -2,6 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00FFFFFF</color>
     <color name="gray">#bcbcbf</color>
     <color name="brown">#785746</color>
     <color name="dark_gray_35383f">#35383f</color>

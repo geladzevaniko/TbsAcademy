@@ -15,6 +15,8 @@ import com.example.projecttemplate.models.OrderStatus
 
 class OrderItemsAdapter : ListAdapter<OrderItem, RecyclerView.ViewHolder>(diffUtil) {
 
+    var reviewClickListener: ((OrderItem) -> Unit)? = null
+
     override fun getItemViewType(position: Int): Int {
         return when(currentList[position].status){
             OrderStatus.ACTIVE -> ACTIVE
@@ -73,6 +75,10 @@ class OrderItemsAdapter : ListAdapter<OrderItem, RecyclerView.ViewHolder>(diffUt
             val colorInt = ContextCompat.getColor(root.context, orderItem.color)
             ViewCompat.setBackgroundTintList(colorCircle, ColorStateList.valueOf(colorInt))
             tvPrice.text = orderItem.price.toString()
+
+            btnReview.setOnClickListener {
+                reviewClickListener?.invoke(orderItem)
+            }
         }
     }
 

@@ -2,22 +2,17 @@ package com.example.projecttemplate.screen.active_my_orders
 
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projecttemplate.databinding.FragmentActiveMyOrdersBinding
-import com.example.projecttemplate.screen.active_my_orders.adapter.OrderItemsAdapter
+import com.example.projecttemplate.models.OrderStatus
+import com.example.projecttemplate.screen.active_my_orders.adapter.OrdersPageAdapter
 import com.example.projecttemplate.screen.base.BaseFragment
-import com.example.projecttemplate.view_model.OrdersViewModel
-import kotlinx.coroutines.launch
+import com.google.android.material.tabs.TabLayoutMediator
 
 
 
+@Suppress("DEPRECATION")
 class ActiveMyOrdersFragment : BaseFragment<FragmentActiveMyOrdersBinding>(
     bindingInflater = FragmentActiveMyOrdersBinding::inflate) {
-
-    private val viewModel: OrdersViewModel by activityViewModels()
-    private val orderAdapter: OrderItemsAdapter by lazy { OrderItemsAdapter() }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -29,13 +24,14 @@ class ActiveMyOrdersFragment : BaseFragment<FragmentActiveMyOrdersBinding>(
     }
 
     private fun drawOrderItems() = with(binding){
-        ordersRecycler.layoutManager = LinearLayoutManager(requireContext())
-        ordersRecycler.adapter = orderAdapter
+        val pageAdapter = OrdersPageAdapter(this@ActiveMyOrdersFragment)
+        viewPager.adapter = pageAdapter
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.ordersList.collect {
-                orderAdapter.submitList(viewModel.ordersList.value)
+        TabLayoutMediator(tabLayout, viewPager){ tab, position ->
+            tab.text = when(position){
+                0 -> OrderStatus.ACTIVE.name.lowercase().replaceFirstChar { it.uppercase() }
+                else -> OrderStatus.COMPLETED.name.lowercase().replaceFirstChar { it.uppercase() }
             }
-        }
+        }.attach()
     }
 }

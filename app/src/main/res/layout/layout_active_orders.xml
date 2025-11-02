@@ -108,11 +108,20 @@
         app:layout_constraintTop_toBottomOf="@id/processBtn"/>
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvDollarSign"
+        style="@style/commonWhiteText"
+        android:text="@string/dollar"
+        android:textSize="21sp"
+        app:layout_constraintStart_toStartOf="@id/guidLine"
+        app:layout_constraintTop_toTopOf="@id/trackingBtn"
+        app:layout_constraintBottom_toBottomOf="@id/trackingBtn"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvPrice"
         style="@style/commonWhiteText"
         android:text="@string/_120_00"
         android:textSize="21sp"
-        app:layout_constraintStart_toStartOf="@id/guidLine"
+        app:layout_constraintStart_toEndOf="@id/tvDollarSign"
         app:layout_constraintTop_toTopOf="@id/trackingBtn"
         app:layout_constraintBottom_toBottomOf="@id/trackingBtn"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

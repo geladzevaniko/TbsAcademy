@@ -1,6 +1,10 @@
 package com.example.projecttemplate.models
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 
+
+@Parcelize
 data class OrderItem(
     val id: Long = System.currentTimeMillis(),
     val title: String,
@@ -10,4 +14,4 @@ data class OrderItem(
     val quantity: Int,
     val price: Int,
     val status: OrderStatus
-)
+) : Parcelable
