@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".screen.active_my_orders.ActiveMyOrdersFragment"
+    android:background="@color/dark_blue_background"
+    android:padding="20dp">
+
+    <ImageButton
+        android:id="@+id/menuBtn"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@drawable/ic_menu"
+        android:padding="0dp"
+        android:scaleType="centerCrop"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/drop_down_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPageTitle"
+        style="@style/commonWhiteText"
+        android:layout_marginStart="10dp"
+        android:text="@string/my_orders"
+        android:textSize="23sp"
+        app:layout_constraintStart_toEndOf="@id/menuBtn"
+        app:layout_constraintTop_toTopOf="@id/menuBtn"
+        app:layout_constraintBottom_toBottomOf="@id/menuBtn"/>
+
+    <ImageButton
+        android:id="@+id/viewMoreBtn"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@drawable/ic_view_more"
+        android:padding="10dp"
+        android:scaleType="centerCrop"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/view_more_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/menuBtn"/>
+
+    <ImageButton
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="10dp"
+        android:src="@drawable/ic_search"
+        android:padding="5dp"
+        android:scaleType="centerCrop"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/search_button"
+        app:layout_constraintEnd_toStartOf="@id/viewMoreBtn"
+        app:layout_constraintTop_toTopOf="@id/viewMoreBtn"/>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        style="@style/Widget.Material3.TabLayout"
+        app:tabIndicatorColor="?attr/colorPrimary"
+        app:tabIndicatorFullWidth="false"
+        app:tabRippleColor="@null"
+        app:tabTextAppearance="@style/TextAppearance.Material3.TitleMedium"
+        android:elevation="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/menuBtn"/>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/tabLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnActive"
+        style="@style/CommonStatusButtonStyle"
+        android:layout_marginTop="100dp"
+        android:text="@string/active"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/menuBtn"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCompleted"
+        style="@style/CommonStatusButtonStyle"
+        android:text="@string/completed"
+        app:layout_constraintStart_toEndOf="@id/btnActive"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnActive"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/ordersRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:paddingBottom="150dp"
+        app:layout_constraintTop_toBottomOf="@id/btnActive"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

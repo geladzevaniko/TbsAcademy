@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/nav_graph">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/activeMyOrdersFragment">
 
+    <fragment
+        android:id="@+id/activeMyOrdersFragment"
+        android:name="com.example.projecttemplate.screen.active_my_orders.ActiveMyOrdersFragment"
+        android:label="fragment_active_my_orders"
+        tools:layout="@layout/fragment_active_my_orders" />
 </navigation>
