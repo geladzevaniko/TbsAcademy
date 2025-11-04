@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.projecttemplate"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -50,7 +50,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.androidx.navigation.ui)
-    implementation("com.jakewharton.threetenabp:threetenabp:1.4.9")
+    implementation("com.jakewharton.threetenabp:threetenabp:1.4.7")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
