@@ -7,7 +7,11 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.projecttemplate.databinding.LayoutReciveMessageBinding
 import com.example.projecttemplate.databinding.LayoutSendMessageBinding
+import com.example.projecttemplate.extensions.toFormattedDate
 import com.example.projecttemplate.models.MessageItem
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class MessageAdapter : ListAdapter<MessageItem, RecyclerView.ViewHolder>(diffUtil){
 
@@ -46,6 +50,7 @@ class MessageAdapter : ListAdapter<MessageItem, RecyclerView.ViewHolder>(diffUti
         fun bind() = with(binding){
             val messageItem = currentList[absoluteAdapterPosition]
             tvMessage.text = messageItem.messageText
+            tvMessageTime.text = messageItem.sentTime.toFormattedDate()
         }
     }
 
@@ -54,6 +59,7 @@ class MessageAdapter : ListAdapter<MessageItem, RecyclerView.ViewHolder>(diffUti
         fun bind() = with(binding){
             val messageItem = currentList[absoluteAdapterPosition]
             tvMessage.text = messageItem.messageText
+            tvMessageTime.text = messageItem.sentTime.toFormattedDate()
         }
     }
 
