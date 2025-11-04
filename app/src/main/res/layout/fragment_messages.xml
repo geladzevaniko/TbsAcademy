@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".screen.messages.MessagesFragment"
+    android:paddingBottom="40dp">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="40dp"
+        android:elevation="8dp"
+        android:src="@drawable/ic_back_button"
+        android:background="@drawable/circle_shape"
+        android:contentDescription="@string/back_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icUserProfile"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="28dp"
+        android:padding="5dp"
+        android:src="@drawable/ic_user_profile"
+        android:background="@drawable/circle_shape"
+        android:backgroundTint="@color/gray"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintTop_toTopOf="@id/btnBack"/>
+    
+    <View
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:background="@drawable/circle_shape"
+        android:backgroundTint="@color/green"
+        android:layout_marginStart="25dp"
+        app:layout_constraintStart_toStartOf="@id/icUserProfile"
+        app:layout_constraintBottom_toBottomOf="@id/icUserProfile"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12sp"
+        android:text="@string/admin"
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        app:fontFamily="sans-serif-medium"
+        app:layout_constraintStart_toEndOf="@id/icUserProfile"
+        app:layout_constraintTop_toTopOf="@id/icUserProfile" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/online"
+        android:fontFamily="sans-serif-light"
+        android:textColor="@color/black"
+        android:letterSpacing="0.02"
+        app:layout_constraintStart_toStartOf="@id/tvUserName"
+        app:layout_constraintTop_toBottomOf="@id/tvUserName"/>
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="30dp"
+        android:src="@drawable/ic_options"
+        android:padding="0dp"
+        android:contentDescription="@string/more_options"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/icUserProfile"
+        app:layout_constraintBottom_toBottomOf="@id/icUserProfile"/>
+
+    <View
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="31dp"
+        android:background="@color/gray"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/messageRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/line"
+        app:layout_constraintStart_toStartOf="parent"/>
+    
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etMessage"
+        android:layout_width="289dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:minHeight="45dp"
+        android:maxHeight="150dp"
+        android:hint="@string/type_your_messages_here"
+        android:textColorHint="@color/hint_color"
+        android:padding="10dp"
+        android:background="@color/light_gray"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <ImageButton
+        android:id="@+id/btnSendMessage"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_marginStart="9dp"
+        android:src="@drawable/ic_send"
+        android:background="@drawable/circle_shape"
+        android:backgroundTint="@color/black"
+        android:contentDescription="@string/send_message"
+        app:layout_constraintStart_toEndOf="@id/etMessage"
+        app:layout_constraintBottom_toBottomOf="@id/etMessage"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

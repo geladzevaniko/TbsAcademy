@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray">#C4C4C4</color>
+    <color name="green">#50897B</color>
+    <color name="light_gray">#F4F5F6</color>
+    <color name="hint_color">#B1B5C3</color>
+    <color name="message_time_color">#B1B5C3</color>
+    <color name="message_background_color">#E6E8EC</color>
 </resources>

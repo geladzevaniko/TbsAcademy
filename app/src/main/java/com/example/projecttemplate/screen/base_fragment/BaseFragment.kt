@@ -1,4 +1,4 @@
-package com.example.projecttemplate.screen.base
+package com.example.projecttemplate.screen.base_fragment
 
 import android.os.Bundle
 import android.view.LayoutInflater

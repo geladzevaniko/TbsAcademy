@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">ProjectTemplate</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="back_button">Back button</string>
+    <string name="admin">Admin</string>
+    <string name="online">Online</string>
+    <string name="more_options">More options</string>
+    <string name="type_your_messages_here">Type your messages here</string>
+    <string name="send_message">Send message</string>
+    <string name="hi_i_have_a_question_about_my_order">Hi I have a question about my order</string>
+    <string name="today_7_02pm">Today, 7:02pm</string>
+    <string name="hello_can_i_help_you">Hello! Can I help you?</string>
 </resources>
