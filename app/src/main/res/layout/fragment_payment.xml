@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".screen.payment.PaymentFragment">
+
+    <ImageButton
+        android:id="@+id/btnBck"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="40dp"
+        android:src="@drawable/ic_back"
+        android:elevation="8dp"
+        android:background="@drawable/circle_shape"
+        android:contentDescription="@string/back_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/blackTextStyle"
+        android:text="@string/payment"
+        app:layout_constraintBottom_toBottomOf="@id/btnBck"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBck" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCadrManage"
+        style="@style/blackTextStyle"
+        android:layout_marginTop="46dp"
+        android:text="@string/card_management"
+        app:layout_constraintStart_toStartOf="@id/btnBck"
+        app:layout_constraintTop_toBottomOf="@id/btnBck"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/btnAddNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="30dp"
+        android:text="@string/add_new"
+        android:textColor="@color/red"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvCadrManage"
+        app:layout_constraintBottom_toBottomOf="@id/tvCadrManage"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/cardRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="41dp"
+        android:layout_marginStart="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCadrManage"/>
+    
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCheckOut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="58dp"
+        android:text="@string/or_check_out_with"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-medium"
+        app:layout_constraintStart_toStartOf="@id/cardRecycler"
+        app:layout_constraintTop_toBottomOf="@id/cardRecycler"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/methodPayPal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="57dp"
+        android:layout_marginStart="45dp"
+        android:src="@drawable/ic_method_paypal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/methodVisa"
+        app:layout_constraintTop_toBottomOf="@id/tvCheckOut"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/methodVisa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_method_visa"
+        app:layout_constraintStart_toEndOf="@id/methodPayPal"
+        app:layout_constraintEnd_toStartOf="@id/methodMasterCard"
+        app:layout_constraintTop_toTopOf="@id/methodPayPal"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/methodMasterCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_method_mastercard"
+        app:layout_constraintStart_toEndOf="@id/methodVisa"
+        app:layout_constraintEnd_toStartOf="@id/methodAlipay"
+        app:layout_constraintTop_toTopOf="@id/methodPayPal"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/methodAlipay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_method_alipay"
+        app:layout_constraintStart_toEndOf="@id/methodMasterCard"
+        app:layout_constraintEnd_toStartOf="@id/methodAmex"
+        app:layout_constraintTop_toTopOf="@id/methodPayPal"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/methodAmex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="38dp"
+        android:src="@drawable/method_amex"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/methodAlipay"
+        app:layout_constraintTop_toTopOf="@id/methodPayPal"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

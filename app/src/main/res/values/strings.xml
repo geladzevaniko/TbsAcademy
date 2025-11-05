@@ -1,3 +1,30 @@
 <resources>
     <string name="app_name">ProjectTemplate</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="back_button">Back button</string>
+    <string name="payment">Payment</string>
+    <string name="card_management">Card Management</string>
+    <string name="add_new">Add new+</string>
+    <string name="or_check_out_with">or check out with</string>
+    <string name="_4364134589328378">4364 1345 8932 8378</string>
+    <string name="cardholder_name">CARDHOLDER NAME</string>
+    <string name="sunie_pham">Sunie Pham</string>
+    <string name="valid_thru">VALID THRU</string>
+    <string name="_05_24">05/24</string>
+    <string name="add_new_card">Add new card</string>
+    <string name="cardholder_name_1">Cardholder Name</string>
+    <string name="enter_full_name">Enter full name</string>
+    <string name="card_number">Card Number</string>
+    <string name="enter_card_number">Enter card number</string>
+    <string name="expires">Expires</string>
+    <string name="_01_25">01/25</string>
+    <string name="cvv">CVV</string>
+    <string name="cvv___">_ _ _</string>
+    <string name="add_card">Add card</string>
+    <string name="master_card">Master Card</string>
+    <string name="visa">Visa</string>
+    <string name="name">NAME</string>
+    <string name="mm_yy">MM/YY</string>
+    <string name="card_number_undefined">**** **** **** ****</string>
 </resources>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".screen.add_new_card.AddNewCardFragment">
+
+    <ImageButton
+        android:id="@+id/btnBck"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="40dp"
+        android:src="@drawable/ic_back"
+        android:elevation="8dp"
+        android:background="@drawable/circle_shape"
+        android:contentDescription="@string/back_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/blackTextStyle"
+        android:text="@string/add_new_card"
+        app:layout_constraintBottom_toBottomOf="@id/btnBck"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBck" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="35dp"
+        android:layout_marginHorizontal="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBck"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="16dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="210dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@mipmap/master_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCadrNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="22dp"
+                android:letterSpacing="0.2"
+                android:text="@string/card_number_undefined"
+                android:textColor="@color/white"
+                android:textSize="25sp"
+                app:layout_constraintStart_toStartOf="@+id/tvCardHolder"
+                app:layout_constraintBottom_toTopOf="@id/tvCardHolder"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCardHolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="@string/cardholder_name"
+                android:textColor="@color/white"
+                app:fontFamily="@font/mulish_bold"
+                app:layout_constraintStart_toStartOf="@id/tvCardHolderName"
+                app:layout_constraintBottom_toTopOf="@id/tvCardHolderName" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCardHolderName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="26dp"
+                android:text="@string/name"
+                android:textColor="@color/white"
+                app:fontFamily="@font/mulish_medium"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="@string/valid_thru"
+                android:textColor="@color/white"
+                app:fontFamily="@font/mulish_bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvCardHolder"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/cardExpires"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="@string/mm_yy"
+                android:textColor="@color/white"
+                app:fontFamily="@font/mulish_medium"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvCardHolderName"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <RadioGroup
+        android:id="@+id/radioGroupCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="@id/card"
+        app:layout_constraintTop_toBottomOf="@id/card">
+
+        <androidx.appcompat.widget.AppCompatRadioButton
+            android:id="@+id/rbMasterCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/master_card"
+            android:checked="true"/>
+
+        <androidx.appcompat.widget.AppCompatRadioButton
+            android:id="@+id/rbVisa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="50dp"
+            android:text="@string/visa"/>
+    </RadioGroup>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCardHolderText"
+        style="@style/CardTextLightGray"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="30dp"
+        android:text="@string/cardholder_name_1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/radioGroupCard" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardHolderName"
+        style="@style/CardEditTextStyle"
+        android:hint="@string/enter_full_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvCardHolderText"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCadrNumberText"
+        style="@style/CardTextLightGray"
+        android:layout_marginTop="30dp"
+        android:text="@string/card_number"
+        app:layout_constraintStart_toStartOf="@+id/tvCardHolderText"
+        app:layout_constraintTop_toBottomOf="@+id/etCardHolderName"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCardNumber"
+        style="@style/CardEditTextStyle"
+        android:hint="@string/enter_card_number"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="@id/etCardHolderName"
+        app:layout_constraintTop_toBottomOf="@id/tvCadrNumberText"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvExpires"
+        style="@style/CardTextLightGray"
+        android:layout_marginTop="30dp"
+        android:text="@string/expires"
+        app:layout_constraintStart_toStartOf="@id/etCardHolderName"
+        app:layout_constraintTop_toBottomOf="@+id/etCardNumber"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etExpires"
+        style="@style/CardEditTextStyle"
+        android:layout_width="142dp"
+        android:layout_marginStart="0dp"
+        android:inputType="number"
+        android:hint="@string/_01_25"
+        app:layout_constraintStart_toStartOf="@id/tvExpires"
+        app:layout_constraintTop_toBottomOf="@+id/tvExpires" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCVV"
+        style="@style/CardTextLightGray"
+        android:text="@string/cvv"
+        app:layout_constraintStart_toEndOf="@+id/tvExpires"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvExpires"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        style="@style/CardEditTextStyle"
+        android:layout_width="142dp"
+        android:layout_marginStart="0dp"
+        android:hint="@string/cvv___"
+        android:maxLength="3"
+        app:layout_constraintStart_toStartOf="@+id/tvCVV"
+        app:layout_constraintTop_toBottomOf="@+id/tvCVV" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="56dp"
+        android:text="@string/add_card"
+        android:textColor="@color/white"
+        android:background="@drawable/rounded_25"
+        android:backgroundTint="@color/black_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etExpires"
+        app:layout_constraintWidth_percent="0.6"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
