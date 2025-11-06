@@ -7,7 +7,7 @@
     tools:context=".screen.add_new_card.AddNewCardFragment">
 
     <ImageButton
-        android:id="@+id/btnBck"
+        android:id="@+id/btnBack"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_marginTop="30dp"
@@ -22,10 +22,10 @@
     <androidx.appcompat.widget.AppCompatTextView
         style="@style/blackTextStyle"
         android:text="@string/add_new_card"
-        app:layout_constraintBottom_toBottomOf="@id/btnBck"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBck" />
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/card"
@@ -34,7 +34,7 @@
         android:layout_marginTop="35dp"
         android:layout_marginHorizontal="24sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnBck"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"
         app:cardCornerRadius="16dp"
         app:cardElevation="16dp">
 
@@ -43,6 +43,7 @@
             android:layout_height="210dp">
 
             <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imgCard"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
@@ -96,7 +97,7 @@
                 app:layout_constraintTop_toTopOf="@+id/tvCardHolder"/>
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/cardExpires"
+                android:id="@+id/tvCardExpires"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
@@ -129,7 +130,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="50dp"
-            android:text="@string/visa"/>
+            android:text="@string/visa"
+            android:tag="Visa"/>
     </RadioGroup>
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -161,6 +163,7 @@
         style="@style/CardEditTextStyle"
         android:hint="@string/enter_card_number"
         android:inputType="number"
+        android:maxLength="16"
         app:layout_constraintStart_toStartOf="@id/etCardHolderName"
         app:layout_constraintTop_toBottomOf="@id/tvCadrNumberText"/>
 
@@ -179,6 +182,7 @@
         android:layout_marginStart="0dp"
         android:inputType="number"
         android:hint="@string/_01_25"
+        android:maxLength="5"
         app:layout_constraintStart_toStartOf="@id/tvExpires"
         app:layout_constraintTop_toBottomOf="@+id/tvExpires" />
 
@@ -191,6 +195,7 @@
         app:layout_constraintTop_toTopOf="@+id/tvExpires"/>
 
     <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etCvv"
         style="@style/CardEditTextStyle"
         android:layout_width="142dp"
         android:layout_marginStart="0dp"
@@ -200,6 +205,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tvCVV" />
 
     <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAddCard"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginTop="56dp"

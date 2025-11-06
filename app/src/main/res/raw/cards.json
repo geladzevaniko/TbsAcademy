@@ -3,27 +3,27 @@
     "id": 1,
     "type": "Mastercard",
     "holderName": "Vaniko Geladze",
-    "cardNumber": "5555 6666 7777 8888",
+    "cardNumber": "5555666677778888",
     "expiry": "10/26",
-    "ccv": "579",
-    "image": "ic_mastercard_bg"
+    "cvv": "579",
+    "image": "android.resource://com.example.projecttemplate/mipmap/master_card"
   },
   {
     "id": 2,
     "type": "Visa",
     "holderName": "Merab Dvalishvili",
-    "cardNumber": "4111 2222 3333 4444",
+    "cardNumber": "4111222233334444",
     "expiry": "09/27",
-    "ccv": "789",
-    "image": "ic_visa_bg"
+    "cvv": "789",
+    "image": "android.resource://com.example.projecttemplate/mipmap/visa_card"
   },
   {
     "id": 3,
     "type": "Mastercard",
     "holderName": "Ilia Topuria",
-    "cardNumber": "5454 5454 5454 5454",
+    "cardNumber": "5454545454545454",
     "expiry": "03/28",
-    "ccv": "289",
-    "image": "ic_mastercard_bg"
+    "cvv": "289",
+    "image": "android.resource://com.example.projecttemplate/mipmap/master_card"
   }
 ]

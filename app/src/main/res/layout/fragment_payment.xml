@@ -7,7 +7,7 @@
     tools:context=".screen.payment.PaymentFragment">
 
     <ImageButton
-        android:id="@+id/btnBck"
+        android:id="@+id/btnBack"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_marginTop="30dp"
@@ -22,18 +22,18 @@
     <androidx.appcompat.widget.AppCompatTextView
         style="@style/blackTextStyle"
         android:text="@string/payment"
-        app:layout_constraintBottom_toBottomOf="@id/btnBck"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBck" />
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvCadrManage"
         style="@style/blackTextStyle"
         android:layout_marginTop="46dp"
         android:text="@string/card_management"
-        app:layout_constraintStart_toStartOf="@id/btnBck"
-        app:layout_constraintTop_toBottomOf="@id/btnBck"/>
+        app:layout_constraintStart_toStartOf="@id/btnBack"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"/>
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/btnAddNew"
@@ -48,12 +48,16 @@
         app:layout_constraintTop_toTopOf="@id/tvCadrManage"
         app:layout_constraintBottom_toBottomOf="@id/tvCadrManage"/>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/cardRecycler"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/cardsViewPager"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="250dp"
+        android:orientation="horizontal"
         android:layout_marginTop="41dp"
         android:layout_marginStart="12dp"
+        android:paddingHorizontal="20dp"
+        android:clipToPadding="false"
+        android:clipChildren="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvCadrManage"/>
     
@@ -65,8 +69,8 @@
         android:text="@string/or_check_out_with"
         android:textSize="14sp"
         android:fontFamily="sans-serif-medium"
-        app:layout_constraintStart_toStartOf="@id/cardRecycler"
-        app:layout_constraintTop_toBottomOf="@id/cardRecycler"/>
+        app:layout_constraintStart_toStartOf="@id/cardsViewPager"
+        app:layout_constraintTop_toBottomOf="@id/cardsViewPager"/>
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/methodPayPal"
