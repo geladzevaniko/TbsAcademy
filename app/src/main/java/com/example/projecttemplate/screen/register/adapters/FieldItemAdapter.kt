@@ -2,6 +2,7 @@ package com.example.projecttemplate.screen.register.adapters
 
 import android.R
 import android.text.InputType
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
