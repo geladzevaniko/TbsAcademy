@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">ProjectTemplate</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="welcome">Welcome</string>
+    <string name="register">Register</string>
+    <string name="login">Login</string>
+    <string name="email">Email</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="error_empty_field">All fields must be field</string>
+    <string name="error_wrong_email">For register you can use only specific email</string>
+    <string name="error">Error</string>
+    <string name="error_unknown_user">Error unknown user</string>
+    <string name="error_server">Server Error</string>
+    <string name="error_connection">Connection Error</string>
+    <string name="success_registration">Registration is successful</string>
+    <string name="success_login">Login is successful</string>
 </resources>
