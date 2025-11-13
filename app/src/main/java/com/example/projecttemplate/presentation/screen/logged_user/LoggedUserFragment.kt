@@ -2,26 +2,21 @@ package com.example.projecttemplate.presentation.screen.logged_user
 
 import android.os.Bundle
 import android.view.View
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
-import com.example.projecttemplate.data.repository.AuthRepository
 import com.example.projecttemplate.databinding.FragmentLoginedUserBinding
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
-import com.example.projecttemplate.presentation.view_model.AuthViewModel
-import com.example.projecttemplate.presentation.view_model.AuthViewModelFactory
+import com.example.projecttemplate.presentation.view_model.LoggedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class LoggedUserFragment : BaseFragment<FragmentLoginedUserBinding>(
     bindingInflater = FragmentLoginedUserBinding::inflate) {
 
-    private lateinit var viewModel: AuthViewModel
+    private val viewModel: LoggedViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val repository = AuthRepository(requireContext())
-        val factory = AuthViewModelFactory(repository)
-        viewModel = ViewModelProvider(this, factory)[AuthViewModel::class.java]
         bind()
     }
 

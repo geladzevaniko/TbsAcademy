@@ -7,7 +7,7 @@ import com.example.projecttemplate.data.remote.auth.models.ResponseAuthDto
 import com.example.projecttemplate.data.remote.auth.network.HttpClient
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
 
-class AuthRepository(context: Context) {
+class AuthRepository(private val context: Context) {
 
     private val dataStore = DataStoreManager(context)
 
@@ -53,8 +53,10 @@ class AuthRepository(context: Context) {
         }
     }
 
-    suspend fun getToken(): String?{
-        return dataStore.getToken()
+
+    suspend fun autoLogin(): Boolean {
+        val token = dataStore.getToken()
+        return !token.isNullOrEmpty()
     }
 
     suspend fun clearToken() {

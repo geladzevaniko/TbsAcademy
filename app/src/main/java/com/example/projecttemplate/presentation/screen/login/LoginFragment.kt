@@ -2,8 +2,6 @@ package com.example.projecttemplate.presentation.screen.login
 
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentLoginBinding
@@ -11,21 +9,17 @@ import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
-import com.example.projecttemplate.data.repository.AuthRepository
-import com.example.projecttemplate.presentation.view_model.AuthViewModel
-import com.example.projecttemplate.presentation.view_model.AuthViewModelFactory
+import com.example.projecttemplate.presentation.view_model.LoginViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class LoginFragment : BaseFragment<FragmentLoginBinding>(
     bindingInflater = FragmentLoginBinding::inflate) {
 
-    private lateinit var viewModel: AuthViewModel
+    private val viewModel: LoginViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val repository = AuthRepository(requireContext())
-        val factory = AuthViewModelFactory(repository)
-        viewModel = ViewModelProvider(this, factory)[AuthViewModel::class.java]
         bind()
     }
 
