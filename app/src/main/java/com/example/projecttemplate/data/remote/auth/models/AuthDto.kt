@@ -1,9 +1,9 @@
-package com.example.projecttemplate.models
+package com.example.projecttemplate.data.remote.auth.models
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserItem(
+data class AuthDto(
     val email: String,
     val password: String,
 )

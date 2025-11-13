@@ -1,14 +1,18 @@
-package com.example.projecttemplate.network
+package com.example.projecttemplate.data.remote.auth.network
 
+import com.example.projecttemplate.App
+import com.example.projecttemplate.data.remote.auth.models.AuthInterceptor
+import com.example.projecttemplate.data.repository.TokenProvider
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
-@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
-object RetrofitInstance {
+@OptIn(ExperimentalSerializationApi::class)
+object HttpClient {
 
     private const val BASE_URL = "https://reqres.in/"
 
@@ -24,12 +28,7 @@ object RetrofitInstance {
 
         OkHttpClient.Builder()
             .addInterceptor(logging)
-            .addInterceptor { chain ->
-                val newRequest = chain.request().newBuilder()
-                    .addHeader("x-api-key", "reqres-free-v1")
-                    .build()
-                chain.proceed(newRequest)
-            }
+            .addInterceptor(AuthInterceptor(TokenProvider(App.instance)))
             .build()
     }
 

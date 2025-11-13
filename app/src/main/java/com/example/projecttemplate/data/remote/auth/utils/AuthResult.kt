@@ -1,4 +1,4 @@
-package com.example.projecttemplate.utils
+package com.example.projecttemplate.data.remote.auth.utils
 
 
 enum class AuthResult {

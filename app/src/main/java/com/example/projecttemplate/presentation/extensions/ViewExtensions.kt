@@ -1,4 +1,4 @@
-package com.example.projecttemplate.extensions
+package com.example.projecttemplate.presentation.extensions
 
 import android.view.View
 import com.google.android.material.snackbar.Snackbar

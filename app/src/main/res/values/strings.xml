@@ -16,4 +16,8 @@
     <string name="error_connection">Connection Error</string>
     <string name="success_registration">Registration is successful</string>
     <string name="success_login">Login is successful</string>
+    <string name="user_name_eve">User Name: Eve</string>
+    <string name="email_">Email:</string>
+    <string name="email_eve">eve.holt@reqres.in</string>
+    <string name="log_out">Log out</string>
 </resources>

@@ -1,25 +1,31 @@
-package com.example.projecttemplate.screen.register
+package com.example.projecttemplate.presentation.screen.register
 
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.viewModels
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
-import com.example.projecttemplate.screen.base.BaseFragment
-import com.example.projecttemplate.extensions.snackBar
-import com.example.projecttemplate.models.UserItem
-import com.example.projecttemplate.utils.AuthResult
-import com.example.projecttemplate.view_model.AuthViewModel
+import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.extensions.snackBar
+import com.example.projecttemplate.data.remote.auth.models.AuthDto
+import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import com.example.projecttemplate.data.repository.AuthRepository
+import com.example.projecttemplate.presentation.view_model.AuthViewModel
+import com.example.projecttemplate.presentation.view_model.AuthViewModelFactory
 import kotlin.toString
 
 
 class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
     bindingInflater = FragmentRegisterBinding::inflate) {
 
-    private val viewModel : AuthViewModel by viewModels()
+    private lateinit var viewModel : AuthViewModel
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val repository = AuthRepository(requireContext())
+        val factory = AuthViewModelFactory(repository)
+        viewModel = ViewModelProvider(this, factory)[AuthViewModel::class.java]
         bind()
     }
 
@@ -37,10 +43,12 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
             if (validation(field)){
                 viewModel.register(field.email, field.password){ result ->
                     when(result){
-                        AuthResult.SUCCESS ->
+                        AuthResult.SUCCESS -> {
+                            findNavController().navigate(R.id.action_registerFragment_to_loggedUserFragment)
                             root.snackBar(
                                 getString(R.string.success_registration)
                             )
+                        }
                         AuthResult.ERROR ->
                             root.snackBar(
                                 getString(R.string.error)
@@ -59,7 +67,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         }
     }
 
-    private fun validation(field: UserItem) : Boolean = with(binding){
+    private fun validation(field: AuthDto) : Boolean = with(binding){
         return if (field.email.isEmpty() ||  field.password.isEmpty()){
             root.snackBar(getString(R.string.error_empty_field))
             false
@@ -71,8 +79,8 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         }
     }
 
-    private fun getFields() : UserItem = with(binding){
-        UserItem(
+    private fun getFields() : AuthDto = with(binding){
+        AuthDto(
             email = etEmail.text.toString().trim(),
             password = etPassword.text.toString()
         )
