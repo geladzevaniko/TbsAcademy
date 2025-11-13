@@ -6,9 +6,8 @@ import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.data.remote.auth.models.ResponseAuthDto
 import com.example.projecttemplate.data.remote.auth.network.HttpClient
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
-import kotlinx.coroutines.flow.Flow
 
-class AuthRepository(private val context: Context) {
+class AuthRepository(context: Context) {
 
     private val dataStore = DataStoreManager(context)
 
@@ -56,10 +55,6 @@ class AuthRepository(private val context: Context) {
 
     suspend fun getToken(): String?{
         return dataStore.getToken()
-    }
-
-    fun getTokenFlow(): Flow<String?> {
-        return dataStore.tokenFlow
     }
 
     suspend fun clearToken() {

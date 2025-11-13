@@ -3,9 +3,11 @@
     <style name="Base.Theme.ProjectTemplate" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowIsTranslucent">true</item>
     </style>
 
     <style name="Theme.ProjectTemplate" parent="Base.Theme.ProjectTemplate" />
+
 
     <style name="commonButtonStyle">
         <item name="android:layout_width">match_parent</item>

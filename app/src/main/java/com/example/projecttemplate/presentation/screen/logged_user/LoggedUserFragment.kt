@@ -36,7 +36,7 @@ class LoggedUserFragment : BaseFragment<FragmentLoginedUserBinding>(
     private fun logout(){
         binding.btnLogOut.setOnClickListener {
             viewModel.clearToken()
-            findNavController().navigate(R.id.action_loggedUserFragment_to_loginFragment)
+            findNavController().navigate(R.id.action_loggedUserFragment_to_welcomeFragment)
         }
     }
 }

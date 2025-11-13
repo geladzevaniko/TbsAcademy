@@ -22,13 +22,6 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
-    fun checkAutoLogin(onResult: (Boolean) -> Unit){
-        viewModelScope.launch {
-            val token = repository.getToken()
-            onResult(!token.isNullOrEmpty())
-        }
-    }
-
     fun clearToken(){
         viewModelScope.launch {
             repository.clearToken()
