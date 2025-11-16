@@ -1,6 +1,7 @@
 package com.example.projecttemplate.data.remote.auth.network
 
 import com.example.projecttemplate.App
+import com.example.projecttemplate.BuildConfig
 import com.example.projecttemplate.data.remote.auth.models.AuthInterceptor
 import com.example.projecttemplate.data.repository.TokenProvider
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -11,6 +12,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
+
 @OptIn(ExperimentalSerializationApi::class)
 object HttpClient {
 
@@ -18,16 +20,20 @@ object HttpClient {
 
     private val json = Json {
         ignoreUnknownKeys = true
-        isLenient = true
     }
 
     private val client by lazy {
-        val logging = HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+
+        val builder = OkHttpClient.Builder()
+
+        if (BuildConfig.DEBUG){
+            val logging = HttpLoggingInterceptor().apply {
+                level = HttpLoggingInterceptor.Level.BODY
+            }
+            builder.addInterceptor(logging)
         }
 
-        OkHttpClient.Builder()
-            .addInterceptor(logging)
+        builder
             .addInterceptor(AuthInterceptor(TokenProvider(App.instance)))
             .build()
     }

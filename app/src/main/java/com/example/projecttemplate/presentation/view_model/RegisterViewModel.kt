@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
 import com.example.projecttemplate.data.repository.AuthRepository
-import com.example.projecttemplate.data.repository.RegisterRepository
 import kotlinx.coroutines.launch
 
 class RegisterViewModel(private val repository: AuthRepository) : ViewModel() {

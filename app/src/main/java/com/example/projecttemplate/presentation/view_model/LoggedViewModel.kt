@@ -8,10 +8,8 @@ import kotlinx.coroutines.launch
 
 class LoggedViewModel(private val repository: AuthRepository) : ViewModel() {
 
-    fun clearToken(){
-        viewModelScope.launch {
-            repository.clearToken()
-        }
+    suspend fun clearToken(){
+        repository.clearToken()
     }
 
     fun autoLogin(onResult: (Boolean) -> Unit){

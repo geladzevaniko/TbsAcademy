@@ -7,7 +7,7 @@ import com.example.projecttemplate.data.remote.auth.models.ResponseAuthDto
 import com.example.projecttemplate.data.remote.auth.network.HttpClient
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
 
-class AuthRepository(private val context: Context) {
+class AuthRepository(context: Context) {
 
     private val dataStore = DataStoreManager(context)
 
@@ -17,7 +17,6 @@ class AuthRepository(private val context: Context) {
             if (response.isSuccessful) {
                 val body: ResponseAuthDto? = response.body()
                 if (body?.token != null) {
-                    dataStore.saveToken(body.token)
                     AuthResult.SUCCESS
                 } else if (body?.error != null) {
                     AuthResult.ERROR
@@ -32,19 +31,18 @@ class AuthRepository(private val context: Context) {
         }
     }
 
-    suspend fun login(email: String, password: String): AuthResult{
+    suspend fun login(email: String, password: String, rememberMe: Boolean): AuthResult{
         return try {
             val response = HttpClient.api.login(AuthDto(email, password))
             if (response.isSuccessful) {
                 val body: ResponseAuthDto? = response.body()
-                if (body?.token != null) {
-                    dataStore.saveToken(body.token)
-                    AuthResult.SUCCESS
-                } else if (body?.error != null) {
-                    AuthResult.ERROR
-                } else {
-                    AuthResult.ERROR
+
+                body?.token?.let { token ->
+                    if (rememberMe) saveToken(token)
+                    return AuthResult.SUCCESS
                 }
+
+                return AuthResult.ERROR
             } else {
                 AuthResult.SERVER_ERROR
             }
@@ -53,6 +51,9 @@ class AuthRepository(private val context: Context) {
         }
     }
 
+    suspend fun saveToken(token: String){
+        dataStore.saveToken(token)
+    }
 
     suspend fun autoLogin(): Boolean {
         val token = dataStore.getToken()

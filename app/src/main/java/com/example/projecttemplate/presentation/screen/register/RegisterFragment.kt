@@ -2,6 +2,8 @@ package com.example.projecttemplate.presentation.screen.register
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
@@ -40,7 +42,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
                 viewModel.register(field.email, field.password){ result ->
                     when(result){
                         AuthResult.SUCCESS -> {
-                            findNavController().navigate(R.id.action_registerFragment_to_loggedUserFragment)
+                            sendFields(field)
                             root.snackBar(
                                 getString(R.string.success_registration)
                             )
@@ -63,12 +65,24 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         }
     }
 
+    private fun sendFields(field: AuthDto){
+        val bundle = bundleOf().apply {
+            putParcelable(FIELDS_KEY, field)
+        }
+        setFragmentResult(FIELDS_REQUEST, bundle)
+        findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+    }
+
     private fun validation(field: AuthDto) : Boolean = with(binding){
-        return if (field.email.isEmpty() ||  field.password.isEmpty()){
+        val repeatPassword = etRepeatPassword.text.toString()
+        return if (field.email.isEmpty() ||  field.password.isEmpty() || repeatPassword.isEmpty()){
             root.snackBar(getString(R.string.error_empty_field))
             false
         }else if(field.email != "eve.holt@reqres.in"){
             root.snackBar(getString(R.string.error_wrong_email))
+            false
+        }else if (field.password != repeatPassword){
+            root.snackBar(getString(R.string.error_password_match))
             false
         }else{
             true
@@ -80,5 +94,10 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
             email = etEmail.text.toString().trim(),
             password = etPassword.text.toString()
         )
+    }
+
+    companion object{
+        const val FIELDS_REQUEST = "fields_request"
+        const val FIELDS_KEY = "fields_request"
     }
 }

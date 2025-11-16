@@ -55,14 +55,27 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etEmail"/>
 
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:id="@+id/checkboxRememberMe"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="10dp"
+        android:text="@string/remember_me"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="@id/etPassword"
+        app:layout_constraintTop_toBottomOf="@id/etPassword"/>
+
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnLogin"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="20dp"
         android:textColor="@color/white"
         android:text="@string/login"
+        android:alpha="0.5"
         style="@style/commonButtonStyle"
+        android:enabled="false"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etPassword"/>
+        app:layout_constraintTop_toBottomOf="@id/checkboxRememberMe"/>
 
     <androidx.appcompat.widget.AppCompatImageView
         android:layout_width="wrap_content"

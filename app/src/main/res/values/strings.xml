@@ -10,6 +10,7 @@
     <string name="password">Password</string>
     <string name="error_empty_field">All fields must be field</string>
     <string name="error_wrong_email">For register you can use only specific email</string>
+    <string name="error_password_match">Passwords does not match!</string>
     <string name="error">Error</string>
     <string name="error_unknown_user">Error unknown user</string>
     <string name="error_server">Server Error</string>
@@ -20,4 +21,8 @@
     <string name="email_">Email:</string>
     <string name="email_eve">eve.holt@reqres.in</string>
     <string name="log_out">Log out</string>
+    <string name="remember_me">Remember me</string>
+    <string name="repeat_password">Repeat Password</string>
+    <string name="home">Home</string>
+    <string name="profile_button">Profile Button</string>
 </resources>
