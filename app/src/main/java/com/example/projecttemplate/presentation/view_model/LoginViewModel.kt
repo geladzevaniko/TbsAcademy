@@ -10,6 +10,9 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
     fun login(email: String, password: String, rememberMe: Boolean, onResult: (AuthResult) -> Unit){
         viewModelScope.launch {
             onResult(repository.login(email, password, rememberMe))
+            val repository = repository.login(email, password, rememberMe)
+
+//            when(repository)
         }
     }
 }

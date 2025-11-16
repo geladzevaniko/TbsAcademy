@@ -13,7 +13,7 @@ class AuthRepository(context: Context) {
 
     suspend fun register(email: String, password: String): AuthResult{
         return try {
-            val response = HttpClient.api.register(AuthDto(email, password))
+            val response = HttpClient.authApi.register(AuthDto(email, password))
             if (response.isSuccessful) {
                 val body: ResponseAuthDto? = response.body()
                 if (body?.token != null) {
@@ -33,7 +33,7 @@ class AuthRepository(context: Context) {
 
     suspend fun login(email: String, password: String, rememberMe: Boolean): AuthResult{
         return try {
-            val response = HttpClient.api.login(AuthDto(email, password))
+            val response = HttpClient.authApi.login(AuthDto(email, password))
             if (response.isSuccessful) {
                 val body: ResponseAuthDto? = response.body()
 

@@ -25,4 +25,7 @@
     <string name="repeat_password">Repeat Password</string>
     <string name="home">Home</string>
     <string name="profile_button">Profile Button</string>
+    <string name="first_name">First name:</string>
+    <string name="george">George</string>
+    <string name="last_name">Last name:</string>
 </resources>
