@@ -21,7 +21,6 @@ abstract class BaseFragment<VB : ViewBinding>(
         _binding = bindingInflater(inflater, container, false)
         return binding.root
     }
-
     protected open fun bind(){}
 
     protected open fun listeners(){}

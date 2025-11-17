@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.setFragmentResultListener
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentLoginBinding
@@ -11,9 +14,11 @@ import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import com.example.projecttemplate.presentation.navigation.NavigationEvent
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_KEY
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_REQUEST
 import com.example.projecttemplate.presentation.view_model.LoginViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -31,6 +36,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
     override fun bind() {
         listeners()
         fillUpFields()
+        navigationEvents()
     }
 
     override fun listeners() {
@@ -53,6 +59,24 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         etPassword.addTextChangedListener{watcher()}
     }
 
+    private fun navigationEvents(){
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.navigationEvent.collect { event ->
+                    handleNavigation(event)
+                }
+            }
+        }
+    }
+
+    private fun handleNavigation(event: NavigationEvent){
+        when(event){
+            is NavigationEvent.ToHome ->
+                findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
+            else -> { }
+        }
+    }
+
     private fun login(field: AuthDto) = with(binding){
         binding.btnLogin.setOnClickListener {
             val rememberMe = checkboxRememberMe.isChecked
@@ -62,7 +86,6 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
                         root.snackBar(
                             getString(R.string.success_login)
                         )
-                        findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
                     }
                     AuthResult.ERROR ->
                         root.snackBar(

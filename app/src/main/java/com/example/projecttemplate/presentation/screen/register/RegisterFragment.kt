@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
@@ -11,7 +14,9 @@ import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragmen
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import com.example.projecttemplate.presentation.navigation.NavigationEvent
 import com.example.projecttemplate.presentation.view_model.RegisterViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.toString
 
@@ -29,6 +34,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
 
     override fun bind() {
         listeners()
+        navigationEvents()
     }
 
     override fun listeners() {
@@ -65,12 +71,29 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         }
     }
 
+    private fun navigationEvents(){
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED){
+                viewModel.navigationEvent.collect { event ->
+                    handleNavigation(event)
+                }
+            }
+        }
+    }
+
+    private fun handleNavigation(event: NavigationEvent){
+        when(event){
+            is NavigationEvent.ToLogin ->
+                findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+            else -> { }
+        }
+    }
+
     private fun sendFields(field: AuthDto){
         val bundle = bundleOf().apply {
             putParcelable(FIELDS_KEY, field)
         }
         setFragmentResult(FIELDS_REQUEST, bundle)
-        findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
     }
 
     private fun validation(field: AuthDto) : Boolean = with(binding){
