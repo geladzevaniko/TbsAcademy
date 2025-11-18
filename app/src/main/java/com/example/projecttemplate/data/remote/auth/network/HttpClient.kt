@@ -46,7 +46,9 @@ object HttpClient {
             .build()
     }
 
-    val authApi: AuthService by lazy { retrofit.create(AuthService::class.java) }
+//    val authApi: AuthService by lazy { retrofit.create(AuthService::class.java) }
+    val loginApi: LoginService by lazy { retrofit.create(LoginService::class.java) }
+    val registerApi: RegisterService by lazy { retrofit.create(RegisterService::class.java) }
     val usersApi: UsersService by lazy { retrofit.create(UsersService::class.java) }
 
 }

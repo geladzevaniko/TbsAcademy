@@ -3,7 +3,6 @@ package com.example.projecttemplate.presentation.screen.welcome
 import android.os.Bundle
 import android.view.View
 import androidx.navigation.fragment.findNavController
-import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentWelcomeBinding
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 
@@ -26,13 +25,13 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>(
 
     private fun openRegister(){
         binding.btnRegister.setOnClickListener {
-            findNavController().navigate(R.id.action_welcomeFragment_to_registerFragment)
+            findNavController().navigate(WelcomeFragmentDirections.actionWelcomeFragmentToRegisterFragment())
         }
     }
 
     private fun openLogin(){
         binding.btnLogin.setOnClickListener {
-            findNavController().navigate(R.id.action_welcomeFragment_to_loginFragment)
+            findNavController().navigate(WelcomeFragmentDirections.actionWelcomeFragmentToLoginFragment())
         }
     }
 }

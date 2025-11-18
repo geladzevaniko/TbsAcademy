@@ -9,7 +9,7 @@ import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentHomeBinding
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.screen.home.adapter.UserItemAdapter
-import com.example.projecttemplate.presentation.view_model.UsersViewModel
+import com.example.projecttemplate.presentation.screen.home.UsersViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -36,7 +36,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     private fun openProfilePage(){
         binding.imgBtnProfile.setOnClickListener {
-            findNavController().navigate(R.id.action_homeFragment_to_loggedUserFragment)
+            findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToLoggedUserFragment())
         }
     }
 

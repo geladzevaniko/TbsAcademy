@@ -1,4 +1,4 @@
-package com.example.projecttemplate.presentation.view_model
+package com.example.projecttemplate.presentation.screen.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

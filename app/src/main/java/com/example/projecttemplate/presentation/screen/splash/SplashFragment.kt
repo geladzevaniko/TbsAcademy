@@ -1,35 +1,43 @@
 package com.example.projecttemplate.presentation.screen.splash
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.View
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.example.projecttemplate.R
-import com.example.projecttemplate.presentation.view_model.LoggedViewModel
-import kotlinx.coroutines.launch
+import com.example.projecttemplate.databinding.FragmentSplashBinding
+import com.example.projecttemplate.presentation.extensions.collectSideEffect
+import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SplashFragment : Fragment(R.layout.fragment_splash) {
+class SplashFragment : BaseFragment<FragmentSplashBinding>(
+    bindingInflater = FragmentSplashBinding::inflate) {
 
-    private val viewModel: LoggedViewModel by viewModel()
+    private val viewModel: SplashViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        bind()
+    }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED){
-                viewModel.autoLogin { autoLogin ->
-                    if (autoLogin){
-                        findNavController().navigate(R.id.action_splashFragment_to_homeFragment)
-                    }else{
-                        findNavController().navigate(R.id.action_splashFragment_to_welcomeFragment)
-                    }
-                }
+    override fun bind() {
+        listeners()
+        viewModel.onEvent(SplashEvent.OnStartSplash)
+    }
+
+    override fun listeners() {
+        collectSideEffect(viewModel.sideEffect){sideEffect ->
+            when(sideEffect){
+                SplashSideEffect.NavigateToHome ->
+                    findNavController().navigate(SplashFragmentDirections.actionSplashFragmentToHomeFragment())
+
+                SplashSideEffect.NavigateToWelcome ->
+                    findNavController().navigate(SplashFragmentDirections.actionSplashFragmentToWelcomeFragment())
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        viewModel.onEvent(SplashEvent.OnStopSplash)
     }
 
 }

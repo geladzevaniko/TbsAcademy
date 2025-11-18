@@ -14,8 +14,8 @@ import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragmen
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import com.example.projecttemplate.presentation.extensions.collectSideEffect
 import com.example.projecttemplate.presentation.navigation.NavigationEvent
-import com.example.projecttemplate.presentation.view_model.RegisterViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.toString
@@ -45,51 +45,47 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         btnRegister.setOnClickListener {
             val field = getFields()
             if (validation(field)){
-                viewModel.register(field.email, field.password){ result ->
-                    when(result){
-                        AuthResult.SUCCESS -> {
-                            sendFields(field)
-                            root.snackBar(
-                                getString(R.string.success_registration)
-                            )
-                        }
-                        AuthResult.ERROR ->
-                            root.snackBar(
-                                getString(R.string.error)
-                            )
-                        AuthResult.SERVER_ERROR ->
-                            root.snackBar(
-                                getString(R.string.error_server)
-                            )
-                        AuthResult.CONNECTION_ERROR ->
-                            root.snackBar(
-                                getString(R.string.error_connection)
-                            )
-                    }
-                }
+                viewModel.onEvent(RegisterEvent.Register(field.email, field.password))
+//                viewModel.register(field.email, field.password){ result ->
+//                    when(result){
+//                        AuthResult.SUCCESS -> {
+//                            sendFields(field)
+//                            root.snackBar(
+//                                getString(R.string.success_registration)
+//                            )
+//                        }
+//                        AuthResult.ERROR ->
+//                            root.snackBar(
+//                                getString(R.string.error)
+//                            )
+//                        AuthResult.SERVER_ERROR ->
+//                            root.snackBar(
+//                                getString(R.string.error_server)
+//                            )
+//                        AuthResult.CONNECTION_ERROR ->
+//                            root.snackBar(
+//                                getString(R.string.error_connection)
+//                            )
+//                    }
+//                }
             }
         }
     }
 
     private fun navigationEvents(){
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED){
-                viewModel.navigationEvent.collect { event ->
-                    handleNavigation(event)
+        collectSideEffect(viewModel.sideEffect){ event ->
+            when(event){
+                RegisterSideEffect.NavigateToLogin ->{
+                    findNavController().navigate(RegisterFragmentDirections.actionRegisterFragmentToLoginFragment())
+                    sendFields()
                 }
+
             }
         }
     }
 
-    private fun handleNavigation(event: NavigationEvent){
-        when(event){
-            is NavigationEvent.ToLogin ->
-                findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
-            else -> { }
-        }
-    }
-
-    private fun sendFields(field: AuthDto){
+    private fun sendFields(){
+        val field = getFields()
         val bundle = bundleOf().apply {
             putParcelable(FIELDS_KEY, field)
         }
