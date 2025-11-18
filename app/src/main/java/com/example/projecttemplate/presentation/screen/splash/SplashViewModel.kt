@@ -34,7 +34,6 @@ class SplashViewModel(private val repository: SessionRepository): BaseViewModel<
                 sendEvent(SplashSideEffect.NavigateToWelcome)
             }
         }
-
         isSplashRunning = false
     }
 

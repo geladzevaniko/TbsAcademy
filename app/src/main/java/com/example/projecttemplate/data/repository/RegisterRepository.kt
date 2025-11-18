@@ -1,28 +1,23 @@
 package com.example.projecttemplate.data.repository
 
+import com.example.projecttemplate.data.common.Resource
+import com.example.projecttemplate.data.common.safeApiCall
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.data.remote.auth.models.ResponseAuthDto
 import com.example.projecttemplate.data.remote.auth.network.RegisterService
-import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.Flow
+
 
 class RegisterRepository(private val api: RegisterService) {
-    suspend fun register(email: String, password: String) : AuthResult{
-        return try {
-            val response = api.register(AuthDto(email, password))
-            if (response.isSuccessful){
-                val body: ResponseAuthDto? = response.body()
-                if (body?.token != null){
-                    AuthResult.SUCCESS
-                }else if (body?.error != null){
-                    AuthResult.ERROR
-                }else{
-                    AuthResult.ERROR
-                }
-            }else{
-                AuthResult.ERROR
-            }
-        } catch (_: Exception) {
-            AuthResult.CONNECTION_ERROR
-        }
-    }
+
+      fun register(email: String, password: String) : Flow<Resource<ResponseAuthDto>> = flow {
+         val result: Resource<ResponseAuthDto> = safeApiCall {
+             api.register(AuthDto(email, password))
+         }
+         emit(result)
+     }.flowOn(Dispatchers.IO)
+
 }

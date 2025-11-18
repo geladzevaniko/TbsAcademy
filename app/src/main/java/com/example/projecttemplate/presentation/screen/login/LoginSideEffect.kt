@@ -1,7 +1,9 @@
 package com.example.projecttemplate.presentation.screen.login
 
 import com.example.projecttemplate.presentation.base_side_effect.BaseSideEffect
+import com.example.projecttemplate.presentation.screen.register.RegisterSideEffect
 
-interface LoginSideEffect : BaseSideEffect {
+sealed interface LoginSideEffect : BaseSideEffect {
     data object NavigateToHome: LoginSideEffect
+    data class ShowError(val errorMessage: String): LoginSideEffect
 }

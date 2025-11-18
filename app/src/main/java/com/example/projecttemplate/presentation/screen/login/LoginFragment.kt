@@ -9,6 +9,7 @@ import com.example.projecttemplate.databinding.FragmentLoginBinding
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectSideEffect
+import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_KEY
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_REQUEST
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -28,7 +29,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
     override fun bind() {
         listeners()
         fillUpFields()
-        navigationEvents()
+        handleEvents()
     }
 
     override fun listeners() {
@@ -51,11 +52,13 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         etPassword.addTextChangedListener{watcher()}
     }
 
-    private fun navigationEvents(){
+    private fun handleEvents(){
         collectSideEffect(viewModel.sideEffect){sideEffect ->
             when(sideEffect){
                 LoginSideEffect.NavigateToHome ->
                     findNavController().navigate(LoginFragmentDirections.actionLoginFragmentToHomeFragment())
+
+                is LoginSideEffect.ShowError -> binding.root.snackBar(sideEffect.errorMessage)
             }
         }
     }
@@ -64,27 +67,6 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         binding.btnLogin.setOnClickListener {
             val rememberMe = checkboxRememberMe.isChecked
             viewModel.onEvent(LoginEvent.Login(field.email, field.password, rememberMe))
-//            viewModel.login(email = field.email, password = field.password, rememberMe = rememberMe){ result ->
-//                when(result){
-//                    AuthResult.SUCCESS ->{
-//                        root.snackBar(
-//                            getString(R.string.success_login)
-//                        )
-//                    }
-//                    AuthResult.ERROR ->
-//                        root.snackBar(
-//                            getString(R.string.error)
-//                        )
-//                    AuthResult.SERVER_ERROR ->
-//                        root.snackBar(
-//                            getString(R.string.error_unknown_user)
-//                        )
-//                    AuthResult.CONNECTION_ERROR ->
-//                        root.snackBar(
-//                            getString(R.string.error_connection)
-//                        )
-//                }
-//            }
         }
     }
 

@@ -1,7 +1,7 @@
 package com.example.projecttemplate.presentation.screen.register
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.remote.auth.utils.AuthResult
+import com.example.projecttemplate.data.common.Resource
 import com.example.projecttemplate.data.repository.RegisterRepository
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import kotlinx.coroutines.launch
@@ -16,10 +16,12 @@ class RegisterViewModel(private val repository: RegisterRepository) : BaseViewMo
 
     private fun register(email: String, password: String){
         viewModelScope.launch {
-            val result = repository.register(email, password)
-
-            if (result == AuthResult.SUCCESS){
-                sendEvent(RegisterSideEffect.NavigateToLogin)
+            repository.register(email, password).collect {resource ->
+                when (resource){
+                    is Resource.Error-> sendEvent(RegisterSideEffect.ShowError(errorMessage = resource.errorMessage))
+                    is Resource.Loader<*> -> TODO()
+                    is Resource.Success -> sendEvent(RegisterSideEffect.NavigateToLogin)
+                }
             }
         }
     }

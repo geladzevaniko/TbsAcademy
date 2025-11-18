@@ -4,19 +4,13 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.fragment.app.setFragmentResult
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
-import com.example.projecttemplate.data.remote.auth.utils.AuthResult
 import com.example.projecttemplate.presentation.extensions.collectSideEffect
-import com.example.projecttemplate.presentation.navigation.NavigationEvent
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.toString
 
@@ -34,11 +28,11 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
 
     override fun bind() {
         listeners()
-        navigationEvents()
     }
 
     override fun listeners() {
         register()
+        handleEvents()
     }
 
     private fun register() = with(binding){
@@ -46,40 +40,18 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
             val field = getFields()
             if (validation(field)){
                 viewModel.onEvent(RegisterEvent.Register(field.email, field.password))
-//                viewModel.register(field.email, field.password){ result ->
-//                    when(result){
-//                        AuthResult.SUCCESS -> {
-//                            sendFields(field)
-//                            root.snackBar(
-//                                getString(R.string.success_registration)
-//                            )
-//                        }
-//                        AuthResult.ERROR ->
-//                            root.snackBar(
-//                                getString(R.string.error)
-//                            )
-//                        AuthResult.SERVER_ERROR ->
-//                            root.snackBar(
-//                                getString(R.string.error_server)
-//                            )
-//                        AuthResult.CONNECTION_ERROR ->
-//                            root.snackBar(
-//                                getString(R.string.error_connection)
-//                            )
-//                    }
-//                }
             }
         }
     }
 
-    private fun navigationEvents(){
+    private fun handleEvents(){
         collectSideEffect(viewModel.sideEffect){ event ->
             when(event){
                 RegisterSideEffect.NavigateToLogin ->{
                     findNavController().navigate(RegisterFragmentDirections.actionRegisterFragmentToLoginFragment())
                     sendFields()
                 }
-
+                is RegisterSideEffect.ShowError -> binding.root.snackBar(event.errorMessage)
             }
         }
     }

@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.login
 
 import androidx.lifecycle.viewModelScope
+import com.example.projecttemplate.data.common.Resource
 import com.example.projecttemplate.data.remote.auth.utils.AuthResult
 import com.example.projecttemplate.data.repository.LoginRepository
 import com.example.projecttemplate.presentation.navigation.NavigationEvent
@@ -17,10 +18,12 @@ class LoginViewModel(private val repository: LoginRepository) : BaseViewModel<Lo
 
     private fun login(email: String, password: String, rememberMe: Boolean){
         viewModelScope.launch {
-            val result = repository.login(email, password, rememberMe)
-
-            if (result == AuthResult.SUCCESS){
-                sendEvent(LoginSideEffect.NavigateToHome)
+            repository.login(email, password, rememberMe).collect {resource ->
+                when (resource){
+                    is Resource.Error-> sendEvent(LoginSideEffect.ShowError(errorMessage = resource.errorMessage))
+                    is Resource.Loader<*> -> TODO()
+                    is Resource.Success -> sendEvent(LoginSideEffect.NavigateToHome)
+                }
             }
         }
     }
