@@ -7,7 +7,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-fun <T> Fragment.collectSideEffect(
+fun <T> Fragment.collectFlow(
     flow: Flow<T>,
     collector: suspend (T) -> Unit
 ) {

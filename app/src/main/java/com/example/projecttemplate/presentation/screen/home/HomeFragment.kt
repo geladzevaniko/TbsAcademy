@@ -3,21 +3,23 @@ package com.example.projecttemplate.presentation.screen.home
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projecttemplate.databinding.FragmentHomeBinding
+import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.screen.home.adapter.UserItemAdapter
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
+
+@AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>(
     bindingInflater = FragmentHomeBinding::inflate) {
 
-    private val viewModel: UsersViewModel by viewModel()
+    private val viewModel: UsersViewModel by viewModels()
     private val adapter: UserItemAdapter by lazy { UserItemAdapter() }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -54,16 +56,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
     }
 
     private fun loader(){
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED){
-                viewModel.state.collect { state ->
-                    handleLoader(state.loader)
-                }
-            }
+        collectFlow(viewModel.state){ state ->
+            binding.loader.isVisible = state.loader
         }
-    }
-
-    private fun handleLoader(visibility: Boolean){
-        binding.loader.isVisible = visibility
     }
 }

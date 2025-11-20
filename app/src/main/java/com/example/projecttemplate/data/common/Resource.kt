@@ -6,5 +6,5 @@ sealed class Resource<out D> {
         val errorMessage: String,
         val throwable: Throwable? = null
     ) : Resource<Nothing>()
-    data class Loader<out D>(val isLoading: Boolean) : Resource<D>()
+    data class Loader (val isLoading: Boolean) : Resource<Nothing>()
 }

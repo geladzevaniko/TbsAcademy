@@ -2,24 +2,27 @@ package com.example.projecttemplate.presentation.screen.login
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentLoginBinding
 import com.example.projecttemplate.data.remote.auth.models.AuthDto
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
-import com.example.projecttemplate.presentation.extensions.collectSideEffect
+import com.example.projecttemplate.presentation.extensions.collectFlow
+import com.example.projecttemplate.presentation.extensions.handleButton
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_KEY
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_REQUEST
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 @Suppress("DEPRECATION")
 class LoginFragment : BaseFragment<FragmentLoginBinding>(
     bindingInflater = FragmentLoginBinding::inflate) {
 
-    private val viewModel: LoginViewModel by viewModel()
+    private val viewModel: LoginViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -53,7 +56,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
     }
 
     private fun handleEvents(){
-        collectSideEffect(viewModel.sideEffect){sideEffect ->
+        collectFlow(viewModel.sideEffect){ sideEffect ->
             when(sideEffect){
                 LoginSideEffect.NavigateToHome ->
                     findNavController().navigate(LoginFragmentDirections.actionLoginFragmentToHomeFragment())
@@ -67,8 +70,17 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         binding.btnLogin.setOnClickListener {
             val rememberMe = checkboxRememberMe.isChecked
             viewModel.onEvent(LoginEvent.Login(field.email, field.password, rememberMe))
+            loader()
         }
     }
+
+    private fun loader() = with(binding){
+        collectFlow(viewModel.state){ state ->
+            loader.isVisible = state.loader
+            btnLogin.handleButton(state.loader)
+        }
+    }
+
 
     private fun fillUpFields() = with(binding){
         setFragmentResultListener(FIELDS_REQUEST){_, bundle ->

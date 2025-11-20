@@ -1,4 +1,4 @@
-package com.example.projecttemplate.data.remote.users.network
+package com.example.projecttemplate.data.remote.users.service
 
 import com.example.projecttemplate.data.remote.users.models.ResponseUsersDto
 import retrofit2.http.GET

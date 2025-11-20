@@ -1,10 +1,9 @@
 package com.example.projecttemplate.data.repository
 
-import android.content.Context
 import com.example.projecttemplate.data.data_store.DataStoreManager
+import javax.inject.Inject
 
-class SessionRepository(context: Context) {
-    private val dataStore = DataStoreManager(context)
+class SessionRepository @Inject constructor(private val dataStore: DataStoreManager) {
 
     suspend fun saveToken(token: String){
         dataStore.saveToken(token)

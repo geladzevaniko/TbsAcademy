@@ -2,16 +2,18 @@ package com.example.projecttemplate.presentation.screen.splash
 
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentSplashBinding
-import com.example.projecttemplate.presentation.extensions.collectSideEffect
+import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class SplashFragment : BaseFragment<FragmentSplashBinding>(
     bindingInflater = FragmentSplashBinding::inflate) {
 
-    private val viewModel: SplashViewModel by viewModel()
+    private val viewModel: SplashViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -24,7 +26,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(
     }
 
     override fun listeners() {
-        collectSideEffect(viewModel.sideEffect){sideEffect ->
+        collectFlow(viewModel.sideEffect){ sideEffect ->
             when(sideEffect){
                 SplashSideEffect.NavigateToHome ->
                     findNavController().navigate(SplashFragmentDirections.actionSplashFragmentToHomeFragment())

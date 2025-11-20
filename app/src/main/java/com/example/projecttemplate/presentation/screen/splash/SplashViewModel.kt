@@ -4,13 +4,14 @@ package com.example.projecttemplate.presentation.screen.splash
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.data.repository.SessionRepository
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
-
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class SplashViewModel(private val repository: SessionRepository): BaseViewModel<SplashSideEffect>() {
-
+@HiltViewModel
+class SplashViewModel @Inject constructor(private val repository: SessionRepository): BaseViewModel<SplashSideEffect>() {
 
     private var splashJob: Job? = null
     private var isSplashRunning = false
