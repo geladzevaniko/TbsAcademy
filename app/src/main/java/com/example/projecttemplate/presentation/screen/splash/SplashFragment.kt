@@ -17,12 +17,12 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        viewModel.onEvent(SplashEvent.OnStartSplash)
         bind()
     }
 
     override fun bind() {
         listeners()
-        viewModel.onEvent(SplashEvent.OnStartSplash)
     }
 
     override fun listeners() {

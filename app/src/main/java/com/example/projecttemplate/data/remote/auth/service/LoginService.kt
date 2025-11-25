@@ -7,6 +7,6 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface LoginService {
-    @POST("api/login")
+    @POST("login")
     suspend fun login(@Body body: AuthDto): Response<ResponseAuthDto>
 }

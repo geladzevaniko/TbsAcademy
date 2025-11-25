@@ -21,14 +21,12 @@ class HandleResponse @Inject constructor(){
             } else {
                 Resource.Error(response.errorBody()?.string().orEmpty())
             }
-        } catch (e: IOException) {
-            Resource.Error(e.message.orEmpty())
-        } catch (e: HttpException){
-            Resource.Error(e.message.orEmpty())
-        } catch (e: IllegalStateException){
-            Resource.Error(e.message.orEmpty())
-        }catch (e: Exception){
-            Resource.Error(e.message.orEmpty())
+        } catch (e: Exception) {
+            when(e){
+                is IOException -> Resource.Error(e.message.orEmpty())
+                is HttpException ->Resource.Error(e.message.orEmpty())
+                else ->  Resource.Error(e.message.orEmpty())
+            }
         }
     }
 }

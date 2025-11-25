@@ -14,7 +14,6 @@ import javax.inject.Inject
 class SplashViewModel @Inject constructor(private val repository: SessionRepository): BaseViewModel<SplashSideEffect>() {
 
     private var splashJob: Job? = null
-    private var isSplashRunning = false
 
     fun onEvent(event: SplashEvent){
         when(event){
@@ -24,9 +23,6 @@ class SplashViewModel @Inject constructor(private val repository: SessionReposit
     }
 
     private fun onStartSplash(){
-        if (isSplashRunning) return
-        isSplashRunning = true
-
         splashJob = viewModelScope.launch {
             delay(SPLASH_DELAY)
             if (autoLogin()){
@@ -35,7 +31,6 @@ class SplashViewModel @Inject constructor(private val repository: SessionReposit
                 sendEvent(SplashSideEffect.NavigateToWelcome)
             }
         }
-        isSplashRunning = false
     }
 
     private suspend fun autoLogin(): Boolean{
@@ -45,7 +40,6 @@ class SplashViewModel @Inject constructor(private val repository: SessionReposit
 
     private fun onStopSplash(){
         splashJob?.cancel()
-        splashJob = null
     }
 
     companion object{

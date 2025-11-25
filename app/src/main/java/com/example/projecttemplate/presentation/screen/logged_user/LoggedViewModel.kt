@@ -18,14 +18,8 @@ class LoggedViewModel @Inject constructor(private val repository: SessionReposit
 
     private fun logOut(){
         viewModelScope.launch {
-            if (clearToken()){
-                sendEvent(LoggedSideEffect.NavigateToWelcome)
-            }
+            repository.clearToken()
+            sendEvent(LoggedSideEffect.NavigateToWelcome)
         }
-    }
-
-    private suspend fun clearToken() : Boolean{
-        repository.clearToken()
-        return true
     }
 }

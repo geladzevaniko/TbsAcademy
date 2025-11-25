@@ -7,6 +7,6 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface RegisterService {
-    @POST("api/register")
+    @POST("register")
     suspend fun register(@Body body: AuthDto): Response<ResponseAuthDto>
 }

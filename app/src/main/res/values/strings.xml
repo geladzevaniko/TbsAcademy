@@ -13,7 +13,6 @@
     <string name="error_password_match">Passwords does not match!</string>
     <string name="error">Error</string>
     <string name="error_unknown_user">Error unknown user</string>
-    <string name="error_server">Server Error</string>
     <string name="error_connection">Connection Error</string>
     <string name="success_registration">Registration is successful</string>
     <string name="success_login">Login is successful</string>
@@ -28,4 +27,14 @@
     <string name="first_name">First name:</string>
     <string name="george">George</string>
     <string name="last_name">Last name:</string>
+    <string name="retery">Retery</string>
+    <string name="retry">Retry</string>
+    <string name="error_no_internet">No internet connection. Please check your network.</string>
+    <string name="error_timeout">Connection timeout. Try again.</string>
+    <string name="error_unauthorized">Unauthorized request. Please log in again.</string>
+    <string name="error_not_found">The requested resource was not found.</string>
+    <string name="error_server">Server error. Please try again later.</string>
+    <string name="error_http_code">HTTP error: %1$d</string>
+    <string name="error_unknown">Unexpected error occurred. Please try again.</string>
+
 </resources>

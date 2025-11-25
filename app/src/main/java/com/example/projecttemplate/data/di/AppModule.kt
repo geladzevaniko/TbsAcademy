@@ -1,8 +1,6 @@
 package com.example.projecttemplate.data.di
 
-import android.content.Context
 import com.example.projecttemplate.BuildConfig
-import com.example.projecttemplate.data.data_store.DataStoreManager
 import com.example.projecttemplate.data.remote.auth.models.AuthInterceptor
 import com.example.projecttemplate.data.remote.auth.service.LoginService
 import com.example.projecttemplate.data.remote.auth.service.RegisterService
@@ -22,7 +20,7 @@ import retrofit2.Retrofit
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule{
-    private const val BASE_URL = "https://reqres.in/"
+    private const val BASE_URL = "https://reqres.in/api/"
     private val json = Json { ignoreUnknownKeys = true }
 
     @Provides

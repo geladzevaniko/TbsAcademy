@@ -2,8 +2,8 @@ package com.example.projecttemplate.presentation.screen.home.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.transform.CircleCropTransformation
@@ -11,8 +11,7 @@ import com.example.projecttemplate.R
 import com.example.projecttemplate.data.remote.users.models.UsersDto
 import com.example.projecttemplate.databinding.LayoutUserItemBinding
 
-class UserItemAdapter : ListAdapter<UsersDto, UserItemAdapter.UsersItemViewHolder>(diffUtil) {
-
+class PagingUsersAdapter : PagingDataAdapter<UsersDto, PagingUsersAdapter.UsersItemViewHolder>(diffUtil) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UsersItemViewHolder {
         return UsersItemViewHolder(
             binding = LayoutUserItemBinding.inflate(
@@ -24,13 +23,12 @@ class UserItemAdapter : ListAdapter<UsersDto, UserItemAdapter.UsersItemViewHolde
     }
 
     override fun onBindViewHolder(holder: UsersItemViewHolder, position: Int) {
-        holder.bind()
+        getItem(position)?.let { holder.bind(it) }
     }
 
     inner class UsersItemViewHolder(private val binding: LayoutUserItemBinding)
         : RecyclerView.ViewHolder(binding.root){
-        fun bind() = with(binding){
-            val userItem = currentList[absoluteAdapterPosition]
+        fun bind(userItem: UsersDto) = with(binding){
             tvFirstNameText.text = userItem.firstName
             tvLastNameText.text = userItem.lastName
             tvUserEmailText.text = userItem.email
@@ -42,7 +40,6 @@ class UserItemAdapter : ListAdapter<UsersDto, UserItemAdapter.UsersItemViewHolde
             }
         }
     }
-
 
     companion object{
         val diffUtil = object : DiffUtil.ItemCallback<UsersDto>(){

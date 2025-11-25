@@ -36,6 +36,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         android:visibility="gone"/>
 
+
     <ImageButton
         android:id="@+id/imgBtnProfile"
         android:layout_width="60dp"
@@ -58,6 +59,21 @@
         android:paddingBottom="150dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTitle"/>
+
+    <ImageButton
+        android:id="@+id/btnRetry"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="100dp"
+        android:src="@drawable/ic_retry"
+        android:scaleType="fitCenter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/retry"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:layout_width="wrap_content"
