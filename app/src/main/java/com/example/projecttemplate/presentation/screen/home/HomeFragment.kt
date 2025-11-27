@@ -27,7 +27,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
     bindingInflater = FragmentHomeBinding::inflate) {
 
     private val viewModel: HomeViewModel by viewModels()
-    private val adapter = PagingUsersAdapter()
+    private val adapter: PagingUsersAdapter by lazy { PagingUsersAdapter() }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -43,11 +43,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     override fun listeners() {
         openProfilePage()
+        openAddUserPage()
     }
 
     private fun openProfilePage(){
         binding.imgBtnProfile.setOnClickListener {
             findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToLoggedUserFragment())
+        }
+    }
+
+    private fun openAddUserPage(){
+        binding.imgBtnAddUser.setOnClickListener {
+            findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToAddUserFragment())
         }
     }
 

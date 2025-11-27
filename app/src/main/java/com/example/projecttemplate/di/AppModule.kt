@@ -1,4 +1,4 @@
-package com.example.projecttemplate.data.di
+package com.example.projecttemplate.di
 
 import com.example.projecttemplate.BuildConfig
 import com.example.projecttemplate.data.remote.auth.models.AuthInterceptor

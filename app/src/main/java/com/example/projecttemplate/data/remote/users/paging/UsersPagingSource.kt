@@ -2,10 +2,9 @@ package com.example.projecttemplate.data.remote.users.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import coil.network.HttpException
 import com.example.projecttemplate.data.remote.users.models.UsersDto
 import com.example.projecttemplate.data.remote.users.service.UsersService
-import okio.IOException
+import retrofit2.HttpException
 import java.lang.Exception
 
 class UsersPagingSource(
@@ -31,7 +30,7 @@ class UsersPagingSource(
                     nextKey = if (page >= body.totalPages) null else page + 1
                 )
             } else {
-                LoadResult.Error(Exception("HTTP ${response.code()}"))
+                LoadResult.Error(HttpException(response))
             }
 
         } catch (e: Exception) {

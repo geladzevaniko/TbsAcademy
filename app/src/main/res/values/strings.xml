@@ -10,13 +10,16 @@
     <string name="password">Password</string>
     <string name="error_empty_field">All fields must be field</string>
     <string name="error_wrong_email">For register you can use only specific email</string>
+    <string name="error_invalid_email">Email is not valid!</string>
     <string name="error_password_match">Passwords does not match!</string>
     <string name="error">Error</string>
     <string name="error_unknown_user">Error unknown user</string>
     <string name="error_connection">Connection Error</string>
+    <string name="error_user_data_empty">User data is empty you can not read</string>
     <string name="success_registration">Registration is successful</string>
-    <string name="success_login">Login is successful</string>
-    <string name="user_name_eve">User Name: Eve</string>
+    <string name="success_login">Login is successfully</string>
+    <string name="success_save">Users saved </string>
+    <string name="user_name_eve">User Name: eve</string>
     <string name="email_">Email:</string>
     <string name="email_eve">eve.holt@reqres.in</string>
     <string name="log_out">Log out</string>
@@ -36,5 +39,11 @@
     <string name="error_server">Server error. Please try again later.</string>
     <string name="error_http_code">HTTP error: %1$d</string>
     <string name="error_unknown">Unexpected error occurred. Please try again.</string>
+    <string name="add_local_user">Add Local user</string>
+    <string name="save">Save</string>
+    <string name="read">Read</string>
+    <string name="back">Back</string>
+    <string name="full_name">Full Name:</string>
+    <string name="clear">Clear</string>
 
 </resources>

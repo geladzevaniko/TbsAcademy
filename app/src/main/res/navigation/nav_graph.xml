@@ -79,5 +79,21 @@
         <action
             android:id="@+id/action_homeFragment_to_loggedUserFragment"
             app:destination="@id/loggedUserFragment"/>
+        <action
+            android:id="@+id/action_homeFragment_to_addUserFragment"
+            app:destination="@id/addUserFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/addUserFragment"
+        android:name="com.example.projecttemplate.presentation.screen.add_user.AddUserFragment"
+        android:label="fragment_add_user"
+        tools:layout="@layout/fragment_add_user" >
+        <action
+            android:id="@+id/action_addUserFragment_to_localProfileFragment"
+            app:destination="@id/localProfileFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/localProfileFragment"
+        android:name="com.example.projecttemplate.presentation.screen.local_profile.LocalProfileFragment"
+        android:label="LocalProfileFragment" />
 </navigation>
