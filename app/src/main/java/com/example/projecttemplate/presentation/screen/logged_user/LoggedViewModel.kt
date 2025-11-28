@@ -1,14 +1,17 @@
 package com.example.projecttemplate.presentation.screen.logged_user
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.repository.SessionRepository
+import com.example.projecttemplate.data.data_store.preferences.GenDataStoreManager
+import com.example.projecttemplate.data.data_store.preferences.PrefKeys
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoggedViewModel @Inject constructor(private val repository: SessionRepository) : BaseViewModel<LoggedSideEffect>() {
+class LoggedViewModel @Inject constructor(
+    private val dataStoreManager: GenDataStoreManager
+) : BaseViewModel<LoggedSideEffect>() {
 
     fun onEvent(event: LoggedEvent){
         when(event){
@@ -18,7 +21,7 @@ class LoggedViewModel @Inject constructor(private val repository: SessionReposit
 
     private fun logOut(){
         viewModelScope.launch {
-            repository.clearToken()
+            dataStoreManager.remove(PrefKeys.TOKEN)
             sendEvent(LoggedSideEffect.NavigateToWelcome)
         }
     }

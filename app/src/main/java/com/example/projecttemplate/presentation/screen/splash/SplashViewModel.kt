@@ -2,7 +2,8 @@ package com.example.projecttemplate.presentation.screen.splash
 
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.repository.SessionRepository
+import com.example.projecttemplate.data.data_store.preferences.GenDataStoreManager
+import com.example.projecttemplate.data.data_store.preferences.PrefKeys
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -11,7 +12,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SplashViewModel @Inject constructor(private val repository: SessionRepository): BaseViewModel<SplashSideEffect>() {
+class SplashViewModel @Inject constructor(
+    private val dataStoreManager: GenDataStoreManager
+): BaseViewModel<SplashSideEffect>() {
 
     private var splashJob: Job? = null
 
@@ -34,8 +37,8 @@ class SplashViewModel @Inject constructor(private val repository: SessionReposit
     }
 
     private suspend fun autoLogin(): Boolean{
-        val token = repository.getToken()
-        return !token.isNullOrEmpty()
+        val token : String? = dataStoreManager.read(PrefKeys.TOKEN, "")
+        return !token.isNullOrBlank()
     }
 
     private fun onStopSplash(){

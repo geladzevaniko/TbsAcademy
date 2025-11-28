@@ -14,26 +14,14 @@ import javax.inject.Inject
 class LoginRepository @Inject constructor(
     private val api: LoginService,
     private val handleResponse: HandleResponse,
-    private val repository: SessionRepository
 ) {
 
-    fun login(email: String, password: String, rememberMe: Boolean): Flow<Resource<ResponseAuthDto>> = flow {
+    fun login(email: String, password: String): Flow<Resource<ResponseAuthDto>> = flow {
         emit(Resource.Loader(true))
         val result: Resource<ResponseAuthDto> = handleResponse.safeApiCall {
             api.login(AuthDto(email, password))
         }
-        if (result is Resource.Success){
-            val token = result.data.token
-
-            token?.let {
-                if (rememberMe){
-                    repository.saveToken(token)
-                }
-            }
-            emit(result)
-        }else if(result is Resource.Error){
-            emit(result)
-        }
+        emit(result)
         emit(Resource.Loader(false))
     }.flowOn(Dispatchers.IO)
 

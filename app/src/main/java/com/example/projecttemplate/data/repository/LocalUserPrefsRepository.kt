@@ -1,7 +1,7 @@
 package com.example.projecttemplate.data.repository
 
 import com.example.projecttemplate.UsersPrefs
-import com.example.projecttemplate.data.data_store.ProtoDataStoreExtensions
+import com.example.projecttemplate.data.data_store.proto.ProtoDataStoreExtensions
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
