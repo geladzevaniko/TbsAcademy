@@ -8,13 +8,14 @@ import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentLoginBinding
-import com.example.projecttemplate.data.remote.auth.models.AuthDto
+import com.example.projecttemplate.domain.model.auth.LoginUser
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.extensions.handleButton
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_KEY
 import com.example.projecttemplate.presentation.screen.register.RegisterFragment.Companion.FIELDS_REQUEST
+import com.example.projecttemplate.presentation.screen.register.RegisterModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -41,11 +42,11 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
 
     private fun checkInputs() = with(binding){
         val watcher = {
-            val fields = getFields()
-            if (fields.email == "eve.holt@reqres.in" && fields.password.isNotEmpty()){
+            val loginModel = getFields()
+            if (loginModel.email == "eve.holt@reqres.in" && loginModel.password.isNotEmpty()){
                 btnLogin.isEnabled = true
                 btnLogin.alpha = 1f
-                login(fields)
+                login()
             }else{
                 btnLogin.isEnabled = false
                 btnLogin.alpha = 0.5f
@@ -66,10 +67,10 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         }
     }
 
-    private fun login(field: AuthDto) = with(binding){
+    private fun login() = with(binding){
         binding.btnLogin.setOnClickListener {
-            val rememberMe = checkboxRememberMe.isChecked
-            viewModel.onEvent(LoginEvent.Login(field.email, field.password, rememberMe))
+            val loginModel = getFields()
+            viewModel.onEvent(LoginEvent.Login(loginModel))
             loader()
         }
     }
@@ -84,7 +85,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
 
     private fun fillUpFields() = with(binding){
         setFragmentResultListener(FIELDS_REQUEST){_, bundle ->
-            val field = bundle.getParcelable<AuthDto>(FIELDS_KEY)
+            val field = bundle.getParcelable<RegisterModel>(FIELDS_KEY)
             field?.let {
                 etEmail.setText(field.email)
                 etPassword.setText(field.password)
@@ -92,10 +93,11 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
         }
     }
 
-    private fun getFields() : AuthDto = with(binding){
-        AuthDto(
+    private fun getFields() : LoginUser = with(binding){
+        LoginUser(
             email = etEmail.text.toString().trim(),
-            password = etPassword.text.toString()
+            password = etPassword.text.toString(),
+            rememberMe = checkboxRememberMe.isChecked
         )
     }
 }

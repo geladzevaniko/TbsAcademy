@@ -1,10 +1,10 @@
 package com.example.projecttemplate.di
 
 import com.example.projecttemplate.BuildConfig
-import com.example.projecttemplate.data.remote.auth.models.AuthInterceptor
-import com.example.projecttemplate.data.remote.auth.service.LoginService
-import com.example.projecttemplate.data.remote.auth.service.RegisterService
-import com.example.projecttemplate.data.remote.users.service.UsersService
+import com.example.projecttemplate.data.remote.AuthInterceptor
+import com.example.projecttemplate.data.remote.service.auth.LoginService
+import com.example.projecttemplate.data.remote.service.auth.RegisterService
+import com.example.projecttemplate.data.remote.service.users.UsersService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides

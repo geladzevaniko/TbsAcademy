@@ -10,7 +10,7 @@ fun View.snackBar(message: String, duration: Int = Snackbar.LENGTH_SHORT){
 
 fun View.handleButton(visibility: Boolean){
     isEnabled = !visibility
-    alpha = 0.5f
+    alpha = if (isEnabled)  1f else  0.5f
 }
 
 fun View.hide(){

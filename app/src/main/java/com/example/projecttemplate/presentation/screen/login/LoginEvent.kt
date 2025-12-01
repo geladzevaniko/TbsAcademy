@@ -1,6 +1,8 @@
 package com.example.projecttemplate.presentation.screen.login
 
+import com.example.projecttemplate.domain.model.auth.LoginUser
+
 
 sealed class LoginEvent {
-    data class Login(val email: String, val password: String, val rememberME: Boolean): LoginEvent()
+    data class Login(val loginModel: LoginUser): LoginEvent()
 }

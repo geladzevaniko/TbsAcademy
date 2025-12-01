@@ -7,13 +7,13 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
 import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
 import com.example.projecttemplate.presentation.extensions.snackBar
-import com.example.projecttemplate.data.remote.auth.models.AuthDto
+import com.example.projecttemplate.domain.model.auth.RegisterUser
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.extensions.handleButton
+import com.example.projecttemplate.presentation.screen.register.mapper.toPresentation
 import dagger.hilt.android.AndroidEntryPoint
 import kotlin.toString
 
@@ -41,21 +41,20 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
     private fun register() = with(binding){
         btnRegister.setOnClickListener {
             val field = getFields()
-            if (validation(field)){
-                viewModel.onEvent(RegisterEvent.Register(field.email, field.password))
-            }
+            viewModel.onEvent(RegisterEvent.Register(field))
             loader()
         }
     }
 
-    private fun handleEvents(){
+    private fun handleEvents() = with(binding){
         collectFlow(viewModel.sideEffect){ event ->
             when(event){
                 RegisterSideEffect.NavigateToLogin ->{
                     findNavController().navigate(RegisterFragmentDirections.actionRegisterFragmentToLoginFragment())
                     sendFields()
                 }
-                is RegisterSideEffect.ShowError -> binding.root.snackBar(event.errorMessage)
+                is RegisterSideEffect.ShowError -> root.snackBar(event.errorMessage)
+                is RegisterSideEffect.ShowErrorMessage -> root.snackBar(getString(event.messageRes))
             }
         }
     }
@@ -70,31 +69,16 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
     private fun sendFields(){
         val field = getFields()
         val bundle = bundleOf().apply {
-            putParcelable(FIELDS_KEY, field)
+            putParcelable(FIELDS_KEY, field.toPresentation())
         }
         setFragmentResult(FIELDS_REQUEST, bundle)
     }
 
-    private fun validation(field: AuthDto) : Boolean = with(binding){
-        val repeatPassword = etRepeatPassword.text.toString()
-        return if (field.email.isEmpty() ||  field.password.isEmpty() || repeatPassword.isEmpty()){
-            root.snackBar(getString(R.string.error_empty_field))
-            false
-        }else if(field.email != "eve.holt@reqres.in"){
-            root.snackBar(getString(R.string.error_wrong_email))
-            false
-        }else if (field.password != repeatPassword){
-            root.snackBar(getString(R.string.error_password_match))
-            false
-        }else{
-            true
-        }
-    }
-
-    private fun getFields() : AuthDto = with(binding){
-        AuthDto(
+    private fun getFields() : RegisterUser = with(binding){
+        RegisterUser(
             email = etEmail.text.toString().trim(),
-            password = etPassword.text.toString()
+            password = etPassword.text.toString(),
+            repeatPassword =  etRepeatPassword.text.toString()
         )
     }
 

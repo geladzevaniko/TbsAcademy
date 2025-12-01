@@ -5,6 +5,7 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentAddUserBinding
+import com.example.projecttemplate.domain.model.local_user.LocalUser
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.models.LocalUserItem
@@ -59,8 +60,8 @@ class AddUserFragment : BaseFragment<FragmentAddUserBinding>(
         }
     }
 
-    private fun getUser() : LocalUserItem = with(binding){
-        LocalUserItem(
+    private fun getUser() : LocalUser = with(binding){
+        LocalUser(
             firstName = etFirstName.text.toString(),
             lastName = etLastName.text.toString(),
             email = etEmail.text.toString()

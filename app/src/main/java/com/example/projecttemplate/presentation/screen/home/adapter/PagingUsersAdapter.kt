@@ -8,10 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.transform.CircleCropTransformation
 import com.example.projecttemplate.R
-import com.example.projecttemplate.data.remote.users.models.UsersDto
 import com.example.projecttemplate.databinding.LayoutUserItemBinding
+import com.example.projecttemplate.domain.model.users.GetUsers
 
-class PagingUsersAdapter : PagingDataAdapter<UsersDto, PagingUsersAdapter.UsersItemViewHolder>(diffUtil) {
+class PagingUsersAdapter : PagingDataAdapter<GetUsers, PagingUsersAdapter.UsersItemViewHolder>(diffUtil) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UsersItemViewHolder {
         return UsersItemViewHolder(
             binding = LayoutUserItemBinding.inflate(
@@ -28,7 +28,7 @@ class PagingUsersAdapter : PagingDataAdapter<UsersDto, PagingUsersAdapter.UsersI
 
     inner class UsersItemViewHolder(private val binding: LayoutUserItemBinding)
         : RecyclerView.ViewHolder(binding.root){
-        fun bind(userItem: UsersDto) = with(binding){
+        fun bind(userItem: GetUsers) = with(binding){
             tvFirstNameText.text = userItem.firstName
             tvLastNameText.text = userItem.lastName
             tvUserEmailText.text = userItem.email
@@ -42,21 +42,20 @@ class PagingUsersAdapter : PagingDataAdapter<UsersDto, PagingUsersAdapter.UsersI
     }
 
     companion object{
-        val diffUtil = object : DiffUtil.ItemCallback<UsersDto>(){
+        val diffUtil = object : DiffUtil.ItemCallback<GetUsers>(){
             override fun areItemsTheSame(
-                oldItem: UsersDto,
-                newItem: UsersDto
+                oldItem: GetUsers,
+                newItem: GetUsers
             ): Boolean {
                 return oldItem.id == newItem.id
             }
 
             override fun areContentsTheSame(
-                oldItem: UsersDto,
-                newItem: UsersDto
+                oldItem: GetUsers,
+                newItem: GetUsers,
             ): Boolean {
                 return oldItem == newItem
             }
-
         }
     }
 }

@@ -1,7 +1,8 @@
 package com.example.projecttemplate.presentation.screen.local_profile
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.repository.LocalUserPrefsRepository
+import com.example.projecttemplate.domain.use_case.local_user.ClearLocalUserUseCase
+import com.example.projecttemplate.domain.use_case.local_user.GetLocalUserUseCase
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -9,10 +10,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LocalProfileViewModel @Inject constructor(
-    private val repository: LocalUserPrefsRepository
+    getLocalUserUseCase: GetLocalUserUseCase,
+    private val clearLocalUserUseCase: ClearLocalUserUseCase
 ) : BaseViewModel<LocalProfileSideEffect>(){
 
-    val userData = repository.getUserData()
+    val userData = getLocalUserUseCase()
 
     fun onEvent(event: LocalProfileEvent){
         when(event){
@@ -22,7 +24,7 @@ class LocalProfileViewModel @Inject constructor(
 
     private fun clearUserData(){
        viewModelScope.launch {
-           repository.clearUserData()
+           clearLocalUserUseCase()
            sendEvent(LocalProfileSideEffect.NavigateToAddUser)
        }
     }

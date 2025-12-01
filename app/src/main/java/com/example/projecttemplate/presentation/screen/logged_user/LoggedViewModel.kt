@@ -1,8 +1,7 @@
 package com.example.projecttemplate.presentation.screen.logged_user
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.data_store.preferences.GenDataStoreManager
-import com.example.projecttemplate.data.data_store.preferences.PrefKeys
+import com.example.projecttemplate.domain.use_case.token_pref.ClearTokenUseCase
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -10,7 +9,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoggedViewModel @Inject constructor(
-    private val dataStoreManager: GenDataStoreManager
+    private val clearTokenUseCase: ClearTokenUseCase
 ) : BaseViewModel<LoggedSideEffect>() {
 
     fun onEvent(event: LoggedEvent){
@@ -21,7 +20,7 @@ class LoggedViewModel @Inject constructor(
 
     private fun logOut(){
         viewModelScope.launch {
-            dataStoreManager.remove(PrefKeys.TOKEN)
+            clearTokenUseCase()
             sendEvent(LoggedSideEffect.NavigateToWelcome)
         }
     }

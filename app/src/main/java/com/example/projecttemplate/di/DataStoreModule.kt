@@ -1,9 +1,9 @@
 package com.example.projecttemplate.di
 
 import android.content.Context
-import com.example.projecttemplate.data.data_store.proto.ProtoDataStoreExtensions
-import com.example.projecttemplate.data.data_store.preferences.GenDataStoreManager
-import com.example.projecttemplate.data.repository.LocalUserPrefsRepository
+import com.example.projecttemplate.data.local.proto.ProtoDataStoreExtensions
+import com.example.projecttemplate.data.local.preferences.DataStoreManager
+import com.example.projecttemplate.data.repository.LocalUserProtoRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -19,11 +19,11 @@ object DataStoreModule {
     @Singleton
     fun provideDataStoreManager(
         @ApplicationContext context: Context
-    ): GenDataStoreManager = GenDataStoreManager(context)
+    ): DataStoreManager = DataStoreManager(context)
 
     @Provides
     @Singleton
     fun provideUserPrefsRepository(
         local: ProtoDataStoreExtensions
-    ): LocalUserPrefsRepository = LocalUserPrefsRepository(local)
+    ): LocalUserProtoRepositoryImpl = LocalUserProtoRepositoryImpl(local)
 }

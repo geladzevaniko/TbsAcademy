@@ -4,8 +4,9 @@ import android.util.Patterns
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.R
 import com.example.projecttemplate.UsersPrefs
-import com.example.projecttemplate.data.repository.LocalUserPrefsRepository
-import com.example.projecttemplate.presentation.models.LocalUserItem
+import com.example.projecttemplate.domain.model.local_user.LocalUser
+import com.example.projecttemplate.domain.use_case.local_user.GetLocalUserUseCase
+import com.example.projecttemplate.domain.use_case.local_user.SaveLocalUserUseCase
 import com.example.projecttemplate.presentation.view_model.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -13,10 +14,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AddUserViewModel @Inject constructor(
-    private val repository: LocalUserPrefsRepository
+    getLocalUserUseCase: GetLocalUserUseCase,
+    private val saveLocalUserUseCase: SaveLocalUserUseCase
 ) : BaseViewModel<AddUserSideEffect>(){
 
-    val userData = repository.getUserData()
+    val userData = getLocalUserUseCase()
 
     fun onEvent(event: AddUserEvent){
         when(event){
@@ -26,16 +28,16 @@ class AddUserViewModel @Inject constructor(
     }
 
 
-    private fun saveUser(userData: LocalUserItem) = with(userData){
+    private fun saveUser(userData: LocalUser) = with(userData){
         if (validation(userData)){
             viewModelScope.launch {
-                repository.saveUserData(firstName, lastName, email)
+                saveLocalUserUseCase(userData)
             }
             sendEvent(AddUserSideEffect.ShowError(R.string.success_save))
         }
     }
 
-    private fun readUserData(userData: UsersPrefs){
+    private fun readUserData(userData: LocalUser){
         if (userData.firstName.isBlank()){
             sendEvent(AddUserSideEffect.ShowError(R.string.error_user_data_empty))
         }else{
@@ -43,7 +45,7 @@ class AddUserViewModel @Inject constructor(
         }
     }
 
-    private fun validation(userData: LocalUserItem) : Boolean = with(userData){
+    private fun validation(userData: LocalUser) : Boolean = with(userData){
         val isEmailValid = Patterns.EMAIL_ADDRESS.matcher(email).matches()
 
         return if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty()){
