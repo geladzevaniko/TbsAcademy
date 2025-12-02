@@ -26,6 +26,8 @@ abstract class BaseFragment<VB : ViewBinding>(
 
     protected open fun listeners(){}
 
+    protected open fun observe(){}
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
