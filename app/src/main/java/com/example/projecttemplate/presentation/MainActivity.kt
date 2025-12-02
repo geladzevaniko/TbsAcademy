@@ -1,4 +1,4 @@
-package com.example.projecttemplate.presentation.screen
+package com.example.projecttemplate.presentation
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
