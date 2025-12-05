@@ -11,6 +11,7 @@ material = "1.13.0"
 activity = "1.11.0"
 constraintlayout = "2.2.1"
 navigation = "2.9.5"
+roomVersion = "2.6.1"
 serialization  = "2.0.21"
 hilt = "2.51"
 ksp = "2.0.21-1.0.28"
@@ -20,11 +21,15 @@ coil = "2.7.0"
 datastore = "1.1.1"
 protobuf = "3.25.3"
 protobuf-plugin = "0.9.4"
+base-url = "https://mocki.io/"
+
 
 
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomVersion" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomVersion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginBottom="30dp">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imgProfilePicture"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:src="@mipmap/test_user"
+        android:scaleType= "centerCrop"
+        android:clipToOutline="true"
+        android:background="@drawable/profile_picture_rounded"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="UnusedAttribute" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserFullName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:text="@string/tako_geladze"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:fontFamily="@font/roboto_bold"
+        app:layout_constraintStart_toEndOf="@id/imgProfilePicture"
+        app:layout_constraintTop_toTopOf="@id/imgProfilePicture"
+        app:layout_constraintBottom_toTopOf="@id/tvUserEmail"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvUserEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/roboto"
+        android:text="@string/tako_geladze_example_com"
+        android:textColor="@color/gray"
+        android:textSize="16sp"
+        app:layout_constraintStart_toEndOf="@id/imgProfilePicture"
+        app:layout_constraintTop_toBottomOf="@id/tvUserFullName"
+        app:layout_constraintBottom_toBottomOf="@id/imgProfilePicture"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvActivityStatus"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/roboto"
+        android:gravity="center"
+        android:text= "@string/active_for_a_few_minute"
+        android:textColor="@color/gray"
+        android:textSize="16sp"
+        android:maxLines="2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvUserFullName"
+        app:layout_constraintBottom_toTopOf="@id/tvUserEmail"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
