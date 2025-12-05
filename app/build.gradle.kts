@@ -21,6 +21,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "BASE_URL", "\"${libs.versions.base.url.get()}\"")
+
     }
 
     buildTypes {
@@ -42,6 +44,7 @@ android {
 
     buildFeatures{
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -63,6 +66,7 @@ dependencies {
     implementation(libs.datastore.proto)
     implementation(libs.protobuf.javalite)
     implementation(libs.coil)
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">ProjectTemplate</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="statistic">Statistic</string>
+    <string name="barcelona">Barcelona</string>
+    <string name="natural_walk_to_the_top">Natural walk to the top</string>
+    <string name="_120">120</string>
+    <string name="home">Home</string>
+    <string name="favorite">favorite</string>
+    <string name="chat">chat</string>
 </resources>
