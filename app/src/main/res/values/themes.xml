@@ -1,9 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.ProjectTemplate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowIsTranslucent">true</item>
     </style>
 
     <style name="Theme.ProjectTemplate" parent="Base.Theme.ProjectTemplate" />
+
+    <style name="CommonEditTextStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">55dp</item>
+        <item name="android:paddingStart">15dp</item>
+        <item name="android:paddingEnd">15dp</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColorHint">@color/greenish_gray</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:background">@drawable/auth_edit_text_shape</item>
+    </style>
 </resources>

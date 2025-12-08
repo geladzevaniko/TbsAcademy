@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context=".presentation.screen.login.LoginFragment"
+    android:padding="30dp"
+    android:background="@color/mint_white">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="50dp"
+        android:text="@string/login"
+        android:textSize="55sp"
+        android:textColor="@color/green"
+        android:fontFamily="@font/inter_semibold" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etEmail"
+        style="@style/CommonEditTextStyle"
+        android:hint="@string/email_address"
+        android:layout_marginBottom="30dp"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etPassword"
+        style="@style/CommonEditTextStyle"
+        android:layout_marginBottom="30dp"
+        android:hint="@string/password" />
+    
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnLogiIn"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/login"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:textSize="23sp"
+        android:background="@drawable/rounded_button_15_dp"
+        android:backgroundTint="@color/green"/>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/don_t_have_an_account"
+            android:textSize="21sp"
+            android:textColor="@color/greenish_gray"
+            android:fontFamily="@font/inter"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvBtnSignUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/sign_up"
+            android:textSize="23sp"
+            android:textColor="@color/green"
+            android:fontFamily="@font/inter_medium"/>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+</androidx.appcompat.widget.LinearLayoutCompat>
