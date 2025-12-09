@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/rounded_shape_25dp"
+        android:backgroundTint="@color/dark_green_30444E"
+        android:padding="20dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imgUserAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@mipmap/default_picture"
+            android:scaleType="centerCrop"
+            android:background="@drawable/circle_shape"
+            android:clipToOutline="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvUserFullName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="@string/alice_smith"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toEndOf="@id/imgUserAvatar"
+            app:layout_constraintTop_toTopOf="@id/imgUserAvatar"
+            app:layout_constraintBottom_toTopOf="@id/tvPostDate"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPostDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/_20_april_at_4_20_pm"
+            android:textColor="@color/gray"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@id/tvUserFullName"
+            app:layout_constraintTop_toBottomOf="@id/tvUserFullName"
+            app:layout_constraintBottom_toBottomOf="@id/imgUserAvatar"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPostTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/test_post_title"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgUserAvatar"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerPostImg"
+            android:layout_width="match_parent"
+            android:layout_height="153dp"
+            android:layout_marginTop="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPostTitle"/>
+
+        <View
+            android:id="@+id/underLineImg"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="15dp"
+            android:background="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/recyclerPostImg"/>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iconChat"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="15dp"
+            android:src="@drawable/ic_chat"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/underLineImg"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCommentQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/_7_comment"
+            android:textSize="14sp"
+            android:textColor="@color/gray"
+            app:layout_constraintStart_toEndOf="@id/iconChat"
+            app:layout_constraintTop_toTopOf="@id/iconChat"
+            app:layout_constraintBottom_toBottomOf="@id/iconChat"/>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iconLike"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="50dp"
+            android:src="@drawable/ic_favorite"
+            app:layout_constraintStart_toEndOf="@id/tvCommentQuantity"
+            app:layout_constraintEnd_toStartOf="@+id/iconShare"
+            app:layout_constraintTop_toTopOf="@id/iconChat"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLikeQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/likes"
+            android:textColor="@color/gray"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/iconLike"
+            app:layout_constraintStart_toEndOf="@id/iconLike"
+            app:layout_constraintTop_toTopOf="@id/iconLike" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iconShare"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="10dp"
+            android:src="@drawable/ic_share"
+            app:layout_constraintEnd_toStartOf="@id/tvShare"
+            app:layout_constraintTop_toTopOf="@id/iconChat"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvShare"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/share"
+            android:textSize="14sp"
+            android:textColor="@color/gray"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/iconShare"
+            app:layout_constraintBottom_toBottomOf="@id/iconShare"/>
+
+        <View
+            android:id="@+id/underLineReacts"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="21dp"
+            android:background="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCommentQuantity"/>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imgAuthUserAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="15dp"
+            android:src="@mipmap/default_picture"
+            android:scaleType="centerCrop"
+            android:background="@drawable/circle_shape"
+            android:clipToOutline="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/underLineReacts"/>
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/et_background_comment"
+            android:textColor="@color/white"
+            android:textColorHint="@color/gray"
+            android:hint="@string/write_comment"
+            android:textSize="14sp"
+            android:paddingHorizontal="16sp"
+            android:drawableEnd="@drawable/ic_patch"
+            app:layout_constraintStart_toEndOf="@id/imgAuthUserAvatar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imgAuthUserAvatar"
+            app:layout_constraintBottom_toBottomOf="@id/imgAuthUserAvatar"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

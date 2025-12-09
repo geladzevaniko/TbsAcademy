@@ -1,6 +1,6 @@
 package com.example.projecttemplate.di
 
-import com.example.projecttemplate.data.service.LocationService
+import com.example.projecttemplate.data.remote.service.story.StoryService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -15,7 +15,7 @@ object ServiceModule {
 
     @Provides
     @Singleton
-    fun provideLocationService(retrofit: Retrofit): LocationService{
-        return retrofit.create(LocationService::class.java)
+    fun provideLocationService(retrofit: Retrofit): StoryService{
+        return retrofit.create(StoryService::class.java)
     }
 }

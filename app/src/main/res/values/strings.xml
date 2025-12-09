@@ -5,8 +5,16 @@
     <string name="statistic">Statistic</string>
     <string name="barcelona">Barcelona</string>
     <string name="natural_walk_to_the_top">Natural walk to the top</string>
-    <string name="_120">120</string>
+    <string name="_120">$120</string>
     <string name="home">Home</string>
     <string name="favorite">favorite</string>
     <string name="chat">chat</string>
+    <string name="_2500">2500</string>
+    <string name="alice_smith">Alice Smith</string>
+    <string name="_20_april_at_4_20_pm">20 April at 4:20 PM</string>
+    <string name="test_post_title">We’re interested in your ideas and would be glad to build something bigger out of it.</string>
+    <string name="_7_comment">7 comment</string>
+    <string name="share">Share</string>
+    <string name="likes">49 Likes</string>
+    <string name="write_comment">Write comment...</string>
 </resources>

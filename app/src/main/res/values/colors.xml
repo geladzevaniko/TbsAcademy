@@ -3,5 +3,9 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="dark_green">#22343C</color>
-    <color name="green">#3DD598</color>
+    <color name="dark_green_30444E">#30444E</color>
+    <color name="gray">#96A7AF</color>
+    <color name="selected_icon_color">#3DD598</color>
+    <color name="unselected_icon_color">#96A7AF</color>
+    <color name="nav_bar_dark_green">#30444E</color>
 </resources>

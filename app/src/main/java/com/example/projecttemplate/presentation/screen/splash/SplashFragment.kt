@@ -1,0 +1,39 @@
+package com.example.projecttemplate.presentation.screen.splash
+
+
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.example.projecttemplate.databinding.FragmentSplashBinding
+import com.example.projecttemplate.presentation.common.BaseFragment
+import com.example.projecttemplate.presentation.extensions.collectFlow
+
+
+class SplashFragment : BaseFragment<FragmentSplashBinding>(
+    bindingInflater = FragmentSplashBinding::inflate
+) {
+
+    private val viewModel: SplashViewModel by viewModels()
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onEvent(SplashEvent.OnStartSplash)
+    }
+
+    override fun bind() {
+        observe()
+    }
+
+    override fun observe() {
+        collectFlow(viewModel.sideEffect){sideEffect ->
+            when(sideEffect){
+                SplashSideEffect.NavigateToHome -> findNavController().navigate(
+                    SplashFragmentDirections.actionSplashFragmentToHomeFragment())
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        viewModel.onEvent(SplashEvent.OnStopSplash)
+    }
+}
