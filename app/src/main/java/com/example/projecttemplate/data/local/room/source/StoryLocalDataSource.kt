@@ -1,4 +1,4 @@
-package com.example.projecttemplate.data.local.room
+package com.example.projecttemplate.data.local.room.source
 
 import com.example.projecttemplate.data.local.room.entity.StoryEntity
 import kotlinx.coroutines.flow.Flow

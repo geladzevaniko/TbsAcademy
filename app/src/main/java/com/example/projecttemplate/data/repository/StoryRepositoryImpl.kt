@@ -1,10 +1,10 @@
 package com.example.projecttemplate.data.repository
 
 import com.example.projecttemplate.data.common.exceptionToMessage
-import com.example.projecttemplate.data.local.room.StoryLocalDataSource
+import com.example.projecttemplate.data.local.room.source.StoryLocalDataSource
 import com.example.projecttemplate.data.mapper.story.toDomain
 import com.example.projecttemplate.data.mapper.story.toEntity
-import com.example.projecttemplate.data.remote.StoryRemoteDataSource
+import com.example.projecttemplate.data.remote.source.StoryRemoteDataSource
 import com.example.projecttemplate.domain.common.Resource
 import com.example.projecttemplate.domain.model.GetStory
 import com.example.projecttemplate.domain.repository.StoryRepository

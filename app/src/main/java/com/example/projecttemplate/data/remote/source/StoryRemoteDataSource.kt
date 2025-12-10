@@ -1,4 +1,4 @@
-package com.example.projecttemplate.data.remote
+package com.example.projecttemplate.data.remote.source
 
 import com.example.projecttemplate.data.remote.model.story.StoryDto
 

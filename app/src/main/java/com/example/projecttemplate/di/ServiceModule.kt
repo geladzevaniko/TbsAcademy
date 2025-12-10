@@ -1,5 +1,6 @@
 package com.example.projecttemplate.di
 
+import com.example.projecttemplate.data.remote.service.post.PostService
 import com.example.projecttemplate.data.remote.service.story.StoryService
 import dagger.Module
 import dagger.Provides
@@ -15,7 +16,14 @@ object ServiceModule {
 
     @Provides
     @Singleton
-    fun provideLocationService(retrofit: Retrofit): StoryService{
+    fun provideStoryService(retrofit: Retrofit): StoryService{
         return retrofit.create(StoryService::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun providePostService(retrofit: Retrofit): PostService {
+        return retrofit.create(PostService::class.java)
+    }
+
 }

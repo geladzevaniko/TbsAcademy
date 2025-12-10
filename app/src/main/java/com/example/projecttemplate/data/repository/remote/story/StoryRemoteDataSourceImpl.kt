@@ -1,6 +1,6 @@
 package com.example.projecttemplate.data.repository.remote.story
 
-import com.example.projecttemplate.data.remote.StoryRemoteDataSource
+import com.example.projecttemplate.data.remote.source.StoryRemoteDataSource
 import com.example.projecttemplate.data.remote.model.story.StoryDto
 import com.example.projecttemplate.data.remote.service.story.StoryService
 import javax.inject.Inject

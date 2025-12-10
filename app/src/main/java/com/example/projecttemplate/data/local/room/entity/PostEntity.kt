@@ -9,7 +9,7 @@ data class PostEntity (
     @PrimaryKey
     val id: Int,
     val avatar: String?,
-    val postDate: Int,
+    val postDate: Long,
     val firstName: String,
     val lastName: String,
     val images: List<String>,

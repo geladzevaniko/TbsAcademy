@@ -1,12 +1,11 @@
-package com.example.projecttemplate.data.remote.model.story
+package com.example.projecttemplate.data.remote.model.post
 
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class PostDto (
-    val id: Int,
     val avatar: String?,
-    val postDate: Int,
+    val postDate: Long,
     val firstName: String,
     val lastName: String,
     val images: List<String>,

@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.home.mapper
 
 import com.example.projecttemplate.domain.model.GetPost
+import com.example.projecttemplate.domain.model.GetStory
 import com.example.projecttemplate.presentation.screen.home.model.PostModel
 
 
@@ -17,3 +18,5 @@ fun GetPost.toPresentation() = PostModel(
     canComment = canComment,
     canPostPhoto = canPostPhoto
 )
+
+fun List<GetPost>.toPresentation() = this.map { it.toPresentation() }

@@ -11,10 +11,10 @@ import com.example.projecttemplate.presentation.extensions.loadImage
 import com.example.projecttemplate.presentation.screen.home.model.StoryModel
 
 
-class StoryItemAdapter : ListAdapter<StoryModel, StoryItemAdapter.LocationItemViewHolder>(diffUtil) {
+class StoryItemAdapter : ListAdapter<StoryModel, StoryItemAdapter.StoryItemViewHolder>(diffUtil) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LocationItemViewHolder {
-        return LocationItemViewHolder(
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StoryItemViewHolder {
+        return StoryItemViewHolder(
             binding = LayoutStoryItemsBinding.inflate(
                 LayoutInflater.from(parent.context),
                 parent,
@@ -23,11 +23,11 @@ class StoryItemAdapter : ListAdapter<StoryModel, StoryItemAdapter.LocationItemVi
         )
     }
 
-    override fun onBindViewHolder(holder: LocationItemViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: StoryItemViewHolder, position: Int) {
         holder.bind()
     }
 
-    inner class LocationItemViewHolder(private val binding: LayoutStoryItemsBinding)
+    inner class StoryItemViewHolder(private val binding: LayoutStoryItemsBinding)
         : RecyclerView.ViewHolder(binding.root){
         fun bind() = with(binding){
             val userItem = currentList[absoluteAdapterPosition]

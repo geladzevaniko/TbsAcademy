@@ -1,7 +1,7 @@
 package com.example.projecttemplate.data.mapper.post
 
 import com.example.projecttemplate.data.local.room.entity.PostEntity
-import com.example.projecttemplate.data.remote.model.story.PostDto
+import com.example.projecttemplate.data.remote.model.post.PostDto
 
 
 fun PostDto.toEntity() = PostEntity(
