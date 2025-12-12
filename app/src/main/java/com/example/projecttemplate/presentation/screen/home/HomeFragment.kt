@@ -15,6 +15,7 @@ import com.example.projecttemplate.presentation.common.BaseFragment
 class HomeFragment : BaseFragment<FragmentHomeBinding>(
     bindingInflater = FragmentHomeBinding::inflate) {
 
+
     override fun bind() {
 
     }

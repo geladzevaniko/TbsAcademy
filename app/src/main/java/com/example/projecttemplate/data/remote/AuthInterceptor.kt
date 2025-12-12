@@ -11,12 +11,13 @@ class AuthInterceptor @Inject constructor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val original = chain.request()
-        val url = original.url.toString()
 
-        val builder = original.newBuilder()
+        val newRequest = original.newBuilder()
             .addHeader("apikey", supabaseKey)
+            .addHeader("Authorization", "Bearer $supabaseKey")
             .addHeader("Content-Type", "application/json")
+            .build()
 
-        return chain.proceed(builder.build())
+        return chain.proceed(newRequest)
     }
 }

@@ -9,6 +9,13 @@
     android:background="@color/mint_white"
     tools:context=".presentation.screen.register.RegisterFragment">
 
+    <ProgressBar
+        android:id="@+id/loader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:visibility="gone"/>
+
     <androidx.appcompat.widget.AppCompatTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -19,15 +26,9 @@
         android:fontFamily="@font/inter_semibold" />
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/etFirstName"
+        android:id="@+id/etUserName"
         style="@style/CommonEditTextStyle"
-        android:hint="@string/first_name"
-        android:layout_marginBottom="10dp"/>
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/etLastName"
-        style="@style/CommonEditTextStyle"
-        android:hint="@string/last_name"
+        android:hint="@string/user_name"
         android:layout_marginBottom="10dp"/>
 
     <androidx.appcompat.widget.AppCompatEditText
@@ -42,6 +43,7 @@
         style="@style/CommonEditTextStyle"
         android:layout_marginBottom="10dp"
         android:hint="@string/password" />
+
 
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/etConfirmPassword"
@@ -86,5 +88,6 @@
             android:fontFamily="@font/inter_medium"/>
 
     </androidx.appcompat.widget.LinearLayoutCompat>
+
 
 </androidx.appcompat.widget.LinearLayoutCompat>

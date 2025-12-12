@@ -66,6 +66,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.datastore.proto)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.protobuf.javalite)
     implementation(libs.coil)
     ksp(libs.hilt.compiler)

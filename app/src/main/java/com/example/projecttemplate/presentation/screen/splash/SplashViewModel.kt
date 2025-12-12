@@ -6,12 +6,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class SplashViewModel : BaseViewModel<SplashState, SplashEvent, SplashSideEffect>
+class SplashViewModel : BaseViewModel<SplashState, SplashSideEffect>
     (SplashState()){
 
     private var splashJob: Job? = null
 
-    override fun onEvent(event: SplashEvent) {
+     fun onEvent(event: SplashEvent) {
         when(event){
             SplashEvent.OnStartSplash -> onStartSplash()
             SplashEvent.OnStopSplash -> onStopSplash()
@@ -21,7 +21,7 @@ class SplashViewModel : BaseViewModel<SplashState, SplashEvent, SplashSideEffect
     private fun onStartSplash(){
         splashJob = viewModelScope.launch {
             delay(SPLASH_DELAY)
-            emitSideEffect(SplashSideEffect.NavigateToLogin)
+            sendSideEffect(SplashSideEffect.NavigateToLogin)
         }
     }
 

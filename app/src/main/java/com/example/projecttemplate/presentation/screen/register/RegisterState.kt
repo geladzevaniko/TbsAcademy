@@ -1,0 +1,6 @@
+package com.example.projecttemplate.presentation.screen.register
+
+data class RegisterState(
+    val loading: Boolean = false,
+    val error: String? = null
+)

@@ -13,4 +13,10 @@
     <string name="first_name">First name</string>
     <string name="last_name">Last name</string>
     <string name="confirm_password">Confirm password</string>
+    <string name="error_invalid_email">Email is invalid, please try again</string>
+    <string name="error_password_match">Passwords does not match, please try again</string>
+    <string name="error_password_is_short">password must be at least 6 characters long</string>
+    <string name="error_empty_field">Please fill all field</string>
+    <string name="success_registration">User registered successfully</string>
+    <string name="user_name">User name</string>
 </resources>
