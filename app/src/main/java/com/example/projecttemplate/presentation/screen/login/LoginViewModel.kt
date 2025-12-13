@@ -3,7 +3,7 @@ package com.example.projecttemplate.presentation.screen.login
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.R
-import com.example.projecttemplate.data.mapper.session.toDomain
+import com.example.projecttemplate.data.mapper.session.toData
 import com.example.projecttemplate.domain.Resource
 import com.example.projecttemplate.domain.use_case.common.EmailValidationUseCase
 import com.example.projecttemplate.domain.use_case.login.LoginUseCase
@@ -37,14 +37,11 @@ class LoginViewModel @Inject constructor(
                         is Resource.Error -> updateState { it.copy(error = resource.errorMessage) }
                         is Resource.Loader -> updateState { it.copy(loading = resource.isLoading) }
                         is Resource.Success -> {
-                            sendSideEffect(LoginSideEffect.NavigateToHome)
-                            val session = resource.data.session?.toDomain()
+                            val session = resource.data.toData()
                             session?.let {
                                 saveSessionUseCase(session)
-                                Log.d("Saved token", "$session 0")
+                                sendSideEffect(LoginSideEffect.NavigateToHome)
                             }
-                            Log.d("Saved token", "$session 1")
-
                         }
                     }
                 }

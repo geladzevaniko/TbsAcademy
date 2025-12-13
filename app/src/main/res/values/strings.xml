@@ -19,4 +19,16 @@
     <string name="error_empty_field">Please fill all field</string>
     <string name="success_registration">User registered successfully</string>
     <string name="user_name">User name</string>
+    <string name="hi_vaniko">Hi, Vaniko</string>
+    <string name="v">V</string>
+    <string name="ready_to_build_habits_today">Ready to build habits today?</string>
+    <string name="today">Today</string>
+    <string name="this_week">This Week</string>
+    <string name="all">All</string>
+    <string name="read_10_pages">Read 10 pages</string>
+    <string name="daily">Daily</string>
+    <string name="_8_00_am">8:00 AM</string>
+    <string name="current_streak">Current streak</string>
+    <string name="_5">5</string>
+    <string name="days">days</string>
 </resources>

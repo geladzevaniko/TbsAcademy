@@ -1,14 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".presentation.screen.home.HomeFragment">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".presentation.screen.home.HomeFragment"
+    android:padding="20dp">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/hi_vaniko"
+        android:textSize="30sp"
+        android:fontFamily="@font/inter_semibold"
+        android:textColor="@color/black_text"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvReady"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ready_to_build_habits_today"
+        android:textSize="21sp"
+        android:fontFamily="@font/inter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcome"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_marginStart="10dp"
+        android:src="@drawable/ic_waving_hand"
+        app:layout_constraintStart_toEndOf="@id/tvWelcome"
+        app:layout_constraintTop_toTopOf="@id/tvWelcome"
+        app:layout_constraintBottom_toBottomOf="@id/tvWelcome"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnProfile"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:text="@string/v"
+        android:textSize="25sp"
+        android:fontFamily="@font/inter_medium"
+        android:background="@drawable/shape_circle"
+        android:backgroundTint="@color/gray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvWelcome"
+        app:layout_constraintBottom_toBottomOf="@id/tvWelcome"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnToday"
+        style="@style/HabitFilterButton"
+        android:layout_marginTop="30dp"
+        android:text="@string/today"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvReady"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnThisWeek"
+        style="@style/HabitFilterButton"
+        android:text="@string/this_week"
+        app:layout_constraintStart_toEndOf="@id/btnToday"
+        app:layout_constraintEnd_toStartOf="@id/btnAllDay"
+        app:layout_constraintTop_toTopOf="@id/btnToday"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAllDay"
+        style="@style/HabitFilterButton"
+        android:text="@string/all"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnToday" />
+
+    <androidx.recyclerview.widget.RecyclerView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnToday"/>
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

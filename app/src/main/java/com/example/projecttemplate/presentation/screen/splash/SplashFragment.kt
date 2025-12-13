@@ -5,8 +5,9 @@ import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentSplashBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class SplashFragment : BaseFragment<FragmentSplashBinding>(
     bindingInflater = FragmentSplashBinding::inflate
 ) {
@@ -24,11 +25,12 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(
     override fun observes() {
         collectFlow(viewModel.sideEffect){sideEffect ->
             when(sideEffect){
-                SplashSideEffect.NavigateToHome -> TODO()
+                SplashSideEffect.NavigateToHome ->
+                    findNavController().navigate(
+                    SplashFragmentDirections.actionSplashFragmentToHomeFragment())
                 SplashSideEffect.NavigateToLogin -> {
                     findNavController().navigate(
                         SplashFragmentDirections.actionSplashFragmentToLoginFragment())
-                    println("navigate")
                 }
             }
         }

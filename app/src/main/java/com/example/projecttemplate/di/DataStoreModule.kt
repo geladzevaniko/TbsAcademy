@@ -22,7 +22,7 @@ object DataStoreModule {
         @ApplicationContext context: Context
     ): DataStore<Preferences> {
         return PreferenceDataStoreFactory.create {
-            context.dataStoreFile("app_preferences")
+            context.dataStoreFile("app_preferences.preferences_pb")
         }
     }
 }

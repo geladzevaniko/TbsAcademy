@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="30dp">
+
+    <View
+        android:id="@+id/viewTaskColor"
+        android:layout_width="5dp"
+        android:layout_height="0dp"
+        android:background="@drawable/shape_rounded_25dp"
+        android:backgroundTint="@color/green"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvTitleTask"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter_semibold"
+        android:text="@string/read_10_pages"
+        android:textColor="@color/black_text"
+        android:textSize="21sp"
+        app:layout_constraintStart_toEndOf="@id/viewTaskColor"
+        app:layout_constraintTop_toTopOf="@id/viewTaskColor" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvFilterType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/today"
+        android:fontFamily="@font/inter"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvTitleTask"
+        app:layout_constraintBottom_toBottomOf="@id/tvTitleTask"/>
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnChecked"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/ic_unchecked_circle"
+        android:scaleType="centerCrop"
+        android:background="@drawable/shape_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFilterType"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ic_clock"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/ic_clock1"
+        app:layout_constraintStart_toStartOf="@id/tvTitleTask"
+        app:layout_constraintTop_toBottomOf="@id/tvTitleTask" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvRepeatType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/daily"
+        app:layout_constraintBottom_toBottomOf="@id/ic_clock"
+        app:layout_constraintStart_toEndOf="@id/ic_clock"
+        app:layout_constraintTop_toTopOf="@id/ic_clock" />
+
+    <View
+        android:id="@+id/circle"
+        android:layout_width="5dp"
+        android:layout_height="5dp"
+        android:layout_marginStart="7dp"
+        android:background="@drawable/shape_circle"
+        android:backgroundTint="@color/gray_text"
+        app:layout_constraintBottom_toBottomOf="@id/tvRepeatType"
+        app:layout_constraintStart_toEndOf="@id/tvRepeatType"
+        app:layout_constraintTop_toTopOf="@id/tvRepeatType" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStartData"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/_8_00_am"
+        app:layout_constraintStart_toEndOf="@id/circle"
+        app:layout_constraintTop_toTopOf="@id/tvRepeatType" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iconStreak"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/ic_streak"
+        app:layout_constraintStart_toStartOf="@id/tvTitleTask"
+        app:layout_constraintTop_toBottomOf="@id/ic_clock"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCurrentStreak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/current_streak"
+        app:layout_constraintBottom_toBottomOf="@id/iconStreak"
+        app:layout_constraintStart_toEndOf="@id/iconStreak"
+        app:layout_constraintTop_toTopOf="@id/iconStreak" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStreakQuantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/_5"
+        app:layout_constraintStart_toEndOf="@id/tvCurrentStreak"
+        app:layout_constraintTop_toTopOf="@id/tvCurrentStreak" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStreakDays"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/days"
+        app:layout_constraintStart_toEndOf="@id/tvStreakQuantity"
+        app:layout_constraintTop_toTopOf="@id/tvCurrentStreak" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
