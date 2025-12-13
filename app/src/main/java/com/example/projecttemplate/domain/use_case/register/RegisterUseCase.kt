@@ -10,7 +10,7 @@ import javax.inject.Inject
 class RegisterUseCase @Inject constructor(
     private val repository: RegisterRepository
 ) {
-    operator fun invoke(user: RegisterUser) : Flow<Resource<RegisterResponseDomain>> {
+    operator fun invoke(user: RegisterUser) : Flow<Resource<Unit>> {
         return repository.register(user)
     }
 }

@@ -10,7 +10,7 @@ import javax.inject.Inject
 class LoginUseCase @Inject constructor(
     private val repository: LoginRepository
 ) {
-    operator fun invoke(user: LoginUser) : Flow<Resource<LoginResponseDomain>>{
+    operator fun invoke(user: LoginUser) : Flow<Resource<Unit>>{
         return repository.login(user)
     }
 }

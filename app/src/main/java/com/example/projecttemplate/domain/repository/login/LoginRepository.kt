@@ -6,5 +6,5 @@ import com.example.projecttemplate.domain.model.login.LoginUser
 import kotlinx.coroutines.flow.Flow
 
 interface LoginRepository{
-    fun login(user: LoginUser) : Flow<Resource<LoginResponseDomain>>
+    fun login(user: LoginUser) : Flow<Resource<Unit>>
 }

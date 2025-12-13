@@ -19,7 +19,6 @@ import javax.inject.Inject
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
     private val emailValidationUseCase: EmailValidationUseCase,
-    private val saveSessionUseCase: SaveSessionUseCase
 ) : BaseViewModel<LoginState, LoginSideEffect>(LoginState()) {
 
 
@@ -36,13 +35,7 @@ class LoginViewModel @Inject constructor(
                     when(resource){
                         is Resource.Error -> updateState { it.copy(error = resource.errorMessage) }
                         is Resource.Loader -> updateState { it.copy(loading = resource.isLoading) }
-                        is Resource.Success -> {
-                            val session = resource.data.toData()
-                            session?.let {
-                                saveSessionUseCase(session)
-                                sendSideEffect(LoginSideEffect.NavigateToHome)
-                            }
-                        }
+                        is Resource.Success -> sendSideEffect(LoginSideEffect.NavigateToHome)
                     }
                 }
             }

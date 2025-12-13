@@ -1,22 +1,18 @@
 package com.example.projecttemplate.presentation.screen.splash
 
 import androidx.lifecycle.viewModelScope
-import com.example.projecttemplate.data.local.model.session.Session
-import com.example.projecttemplate.domain.repository.sesion.SessionRepository
-import com.example.projecttemplate.domain.use_case.sesion.ClearSessionUseCase
-import com.example.projecttemplate.domain.use_case.sesion.GetSessionToken
 import com.example.projecttemplate.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.gotrue.auth
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    private val getSessionToken: GetSessionToken,
-    private val clearSessionUseCase: ClearSessionUseCase
+    private val supabase: SupabaseClient
 ) : BaseViewModel<SplashState, SplashSideEffect>
     (SplashState()){
 
@@ -32,6 +28,7 @@ class SplashViewModel @Inject constructor(
 
     private fun onStartSplash(){
         splashJob = viewModelScope.launch {
+            delay(1200)
             if (autoLogin()){
                 sendSideEffect(SplashSideEffect.NavigateToHome)
             }else{
@@ -44,9 +41,8 @@ class SplashViewModel @Inject constructor(
         splashJob?.cancel()
     }
 
-    private suspend  fun autoLogin() : Boolean {
-        val session = getSessionToken().first()
-        return session != null
+    private  fun autoLogin(): Boolean {
+        return supabase.auth.currentSessionOrNull() != null
     }
 
 }
