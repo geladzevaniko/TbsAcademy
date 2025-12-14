@@ -1,18 +1,67 @@
 package com.example.projecttemplate.presentation.screen.home
 
 
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projecttemplate.databinding.FragmentHomeBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
+import com.example.projecttemplate.presentation.extensions.collectFlow
+import com.example.projecttemplate.presentation.screen.home.adpter.HabitItemAdapter
+import com.example.projecttemplate.presentation.screen.home.model.HabitModel
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>(
     bindingInflater = FragmentHomeBinding::inflate) {
 
+    private val viewModel : HomeViewModel by viewModels()
+    private val habitAdapter : HabitItemAdapter by lazy { HabitItemAdapter() }
 
     override fun bind() {
         binding.btnAddHabit.setOnClickListener {
             findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToNewHabitFragment())
+        }
+        viewModel.onEvent(HomeEvent.LoadHabits)
+        observes()
+        listeners()
+    }
+
+    override fun listeners() {
+        logout()
+    }
+
+    override fun observes() {
+        handleState()
+        setUpHabitAdapter()
+        handleSideEffects()
+    }
+
+    private fun handleState(){
+        collectFlow(viewModel.state){ state ->
+            habitAdapter.submitList(state.habitList)
+        }
+    }
+
+    private fun handleSideEffects(){
+        collectFlow(viewModel.sideEffect){ sideEffect ->
+            when(sideEffect){
+                HomeSideEffect.NavigateToLogin ->
+                    findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToLoginFragment())
+            }
+        }
+    }
+
+    private fun setUpHabitAdapter(){
+        binding.recyclerHabit.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = habitAdapter
+        }
+    }
+
+    private fun logout(){
+        binding.btnProfile.setOnClickListener {
+            viewModel.onEvent(HomeEvent.Logout)
         }
     }
 }
