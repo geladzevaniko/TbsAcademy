@@ -31,6 +31,8 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
 
     private var userMarker: Marker? = null
     private val placeMarkers = mutableListOf<Marker>()
+    private var pendingPlaces: List<PlaceModel> = emptyList()
+
 
     private val locationPermissionLauncher =
         registerForActivityResult(
@@ -76,6 +78,10 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
                 Manifest.permission.ACCESS_FINE_LOCATION
             )
         }
+
+        if (pendingPlaces.isNotEmpty()) {
+            addPlaceMarkers(pendingPlaces)
+        }
     }
 
     override fun onResume() {
@@ -92,8 +98,9 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
     }
 
     private fun handleState(state: MapState) {
+        pendingPlaces = state.placesList
         if (!::googleMap.isInitialized) return
-        addPlaceMarkers(state.placesList)
+        addPlaceMarkers(pendingPlaces)
     }
 
     private fun collectSideEffect() {
@@ -115,7 +122,7 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
                 userMarker = googleMap.addMarker(
                     MarkerOptions()
                         .position(latLng)
-                        .title("You are here")
+                        .title(getString(R.string.your_location))
                 )
 
                 googleMap.animateCamera(

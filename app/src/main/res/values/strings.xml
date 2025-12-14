@@ -6,4 +6,5 @@
     <string name="please_enable_gps">Please enable GPS to continue using the app.</string>
     <string name="enable">Enable</string>
     <string name="exit">Exit</string>
+    <string name="your_location">Your location</string>
 </resources>
