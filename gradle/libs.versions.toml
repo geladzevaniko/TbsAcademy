@@ -20,6 +20,8 @@ coil = "2.7.0"
 datastore = "1.1.1"
 protobuf = "3.25.3"
 protobuf-plugin = "0.9.4"
+base-url = "https://mocki.io/v1/"
+
 
 
 

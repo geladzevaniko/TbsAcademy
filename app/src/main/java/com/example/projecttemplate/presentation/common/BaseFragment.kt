@@ -22,9 +22,17 @@ abstract class BaseFragment<VB : ViewBinding>(
         return binding.root
     }
 
-    protected open fun bind(){}
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        bind()
+    }
+    protected open fun bind(){
+        listeners()
+    }
 
     protected open fun listeners(){}
+
+    protected open fun observes(){}
 
     override fun onDestroyView() {
         super.onDestroyView()

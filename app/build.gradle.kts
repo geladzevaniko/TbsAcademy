@@ -21,6 +21,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["MAPS_API_KEY"] = "AIzaSyDKUZBEJTU1cJ1CSuDPnAAqyTE_ePlsFio"
+        buildConfigField("String", "BASE_URL", "\"${libs.versions.base.url.get()}\"")
     }
 
     buildTypes {
@@ -42,6 +44,7 @@ android {
 
     buildFeatures{
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -67,6 +70,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
 }
 
 protobuf {
