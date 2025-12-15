@@ -7,4 +7,7 @@
     <string name="enable">Enable</string>
     <string name="exit">Exit</string>
     <string name="your_location">Your location</string>
+    <string name="title">თავისუფლების მოედანი - ლოკაცია 1</string>
+    <string name="description">თავისუფლების მოედნის მიმდებარე ტერიტორია, ცენტრში.</string>
+    <string name="lat_41_6938_lng_44_8015">Lat: 41.6938, Lng: 44.8015</string>
 </resources>

@@ -2,6 +2,7 @@ package com.example.projecttemplate.presentation.screen.map
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
@@ -10,6 +11,7 @@ import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentMapBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
+import com.example.projecttemplate.presentation.screen.bottom_sheet.BottomSheetFragment
 import com.example.projecttemplate.presentation.screen.map.model.PlaceModel
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -68,6 +70,25 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
             isScrollGesturesEnabled = true
             isRotateGesturesEnabled = true
             isTiltGesturesEnabled = true
+        }
+
+        googleMap.setOnMarkerClickListener { marker ->
+            val place = marker.tag as? PlaceModel
+                ?: return@setOnMarkerClickListener false
+
+
+            val bottomSheet = BottomSheetFragment().apply {
+                arguments = Bundle().apply {
+                    putParcelable(PLACE, place)
+                }
+            }
+
+            bottomSheet.show(
+                parentFragmentManager,
+                PLACE_BOTTOM_SHEET
+            )
+
+            true
         }
 
         if (hasLocationPermission()) {
@@ -146,7 +167,10 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
                     .snippet(place.description)
             )
 
-            marker?.let { placeMarkers.add(it) }
+            marker?.let {
+                placeMarkers.add(it)
+                it.tag = place
+            }
         }
     }
 
@@ -155,5 +179,10 @@ class MapFragment : BaseFragment<FragmentMapBinding>(
             requireContext(),
             Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    companion object{
+        const val PLACE = "place"
+        const val PLACE_BOTTOM_SHEET = "PlaceBottomSheet"
     }
 }
