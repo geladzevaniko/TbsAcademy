@@ -22,7 +22,7 @@ class HabitRepositoryImpl @Inject constructor(
     override fun getHabits(): Flow<Resource<List<GetHabit>>> = flow {
 
         emit(Resource.Loader(true))
-
+        localDataSource.clear()
         try {
             val remoteHabits = remoteDataSource.fetchHabits()
             val habitEntities = remoteHabits.map { it.toEntity() }
@@ -41,6 +41,6 @@ class HabitRepositoryImpl @Inject constructor(
 
     override suspend fun addHabit(habit: AddHabit) {
 //        localDataSource.saveHabits(listOf(habit.toEntity()))
-//        remoteDataSource.addHabits(habit.toData())
+        remoteDataSource.addHabits(habit.toData())
     }
 }

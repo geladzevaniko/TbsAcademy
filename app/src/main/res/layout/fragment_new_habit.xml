@@ -126,7 +126,7 @@
                 android:id="@+id/rbRed"
                 style="@style/RadioColorPicker"
                 android:theme="@style/RadioRed"
-                android:tag=">#f8624c"/>
+                android:tag="#f8624c"/>
         </RadioGroup>
 
         <androidx.appcompat.widget.AppCompatTextView

@@ -12,6 +12,7 @@ import com.example.projecttemplate.presentation.extensions.currentLocalTime
 import com.example.projecttemplate.presentation.extensions.etToString
 import com.example.projecttemplate.presentation.extensions.getSelectedColor
 import com.example.projecttemplate.presentation.extensions.inactiveButton
+import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.screen.new_habit.model.AddHabitModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.datetime.Clock
@@ -24,10 +25,8 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
     private val  viewModel: NewHabitViewModel by viewModels()
     private var selectedFrequency = "DAILY"
     private var isProgrammaticChange = false
-    private var userId = ""
 
     override fun bind()  {
-        viewModel.onEvent(NewHabitEvent.LoadUser)
         listeners()
         observes()
     }
@@ -39,7 +38,7 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
 
     private fun addHabit(){
         binding.btnAddHabit.setOnClickListener {
-            val newHabit = getNewHabit().copy(userId = userId)
+            val newHabit = getNewHabit()
             viewModel.onEvent(NewHabitEvent.AddHabit(newHabit))
         }
     }
@@ -48,18 +47,15 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
         collectFlow(viewModel.sideEffect){ sideEffect ->
             handleSideEffect(sideEffect)
         }
-
-        collectFlow(viewModel.state){ state ->
-            state.user?.let {
-                userId = state.user.userId!!
-            }
-        }
     }
 
     private fun handleSideEffect(sideEffect: NewHabitSideEffect){
         when(sideEffect){
             NewHabitSideEffect.NavigateToHome ->
                 findNavController().navigate(NewHabitFragmentDirections.actionNewHabitFragmentToHomeFragment())
+
+            is NewHabitSideEffect.ShowErrorMessage ->
+                binding.root.snackBar(getString(sideEffect.messageRes))
         }
     }
 

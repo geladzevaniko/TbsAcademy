@@ -1,5 +1,7 @@
 package com.example.projecttemplate.presentation.screen.home.adpter
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -7,6 +9,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.projecttemplate.databinding.LayoutTasksItemBinding
 import com.example.projecttemplate.presentation.screen.home.model.HabitModel
+import androidx.core.graphics.toColorInt
 
 class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewModel>(diffUtil) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HabitItemViewModel {
@@ -28,7 +31,8 @@ class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewM
         fun bind() = with(binding){
             val habitItem = currentList[absoluteAdapterPosition]
             tvTitleTask.text = habitItem.title
-            tvStartData.text = habitItem.startTime
+            tvStartData.text = habitItem.startDate
+            viewTaskColor.backgroundTintList = ColorStateList.valueOf(habitItem.color.toColorInt())
         }
     }
 
