@@ -101,7 +101,7 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
             frequency = "DAILY",
             startDate = Clock.System.currentLocalDate(),
             startTime = Clock.System.currentLocalTime(),
-            isActive = true,
+            isActive = false,
             createdAt = Clock.System.currentLocalDateTime().toString(),
         )
     }

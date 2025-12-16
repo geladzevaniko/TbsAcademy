@@ -4,6 +4,7 @@ package com.example.projecttemplate.presentation.screen.home.model
 
 data class HabitModel (
     val id: String,
+    val userId: String,
     val title: String,
     val description: String? = null,
     val color: String,

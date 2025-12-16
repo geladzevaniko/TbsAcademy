@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalTime
 
 data class GetHabit (
     val id: String,
+    val userId: String,
     val title: String,
     val description: String? = null,
     val color: String,

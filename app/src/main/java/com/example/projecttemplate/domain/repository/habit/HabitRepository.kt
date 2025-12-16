@@ -10,4 +10,6 @@ interface HabitRepository {
     suspend fun addHabit(habit: AddHabit)
 
     suspend fun syncUnsyncedHabits()
+
+    suspend fun updateHabit(habit: GetHabit)
 }

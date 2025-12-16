@@ -7,6 +7,7 @@ import com.example.projecttemplate.domain.use_case.logout.LogoutUseCase
 import com.example.projecttemplate.domain.use_case.user.GetCurrentUserUseCase
 import com.example.projecttemplate.presentation.common.BaseViewModel
 import com.example.projecttemplate.presentation.screen.home.mapper.toPresentation
+import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -41,6 +42,10 @@ class HomeViewModel @Inject constructor(
             }
         }
         loadUser()
+    }
+
+    private fun checkHabitAsDone(habitModel: HabitModel){
+
     }
 
     private fun logout(){

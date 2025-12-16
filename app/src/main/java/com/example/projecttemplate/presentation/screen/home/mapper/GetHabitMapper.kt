@@ -7,6 +7,7 @@ import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 
 fun GetHabit.toPresentation() = HabitModel(
     id = id,
+    userId = userId,
     title = title,
     description = description,
     color = color,

@@ -10,6 +10,7 @@ import com.example.projecttemplate.databinding.FragmentHomeBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.screen.home.adpter.HabitItemAdapter
+import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -30,6 +31,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     override fun listeners() {
         logout()
+        checkAdDone()
     }
 
     override fun observes() {
@@ -43,6 +45,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             binding.loader.isVisible = state.loader
             habitAdapter.submitList(state.habitList)
             setUpHomePage(state)
+        }
+    }
+
+    private fun checkAdDone(){
+        habitAdapter.onClick = { habit ->
+            println("#### ${habit.copy(isActive = true)}")
         }
     }
 

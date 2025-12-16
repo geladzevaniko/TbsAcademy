@@ -12,6 +12,9 @@ import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 import androidx.core.graphics.toColorInt
 
 class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewModel>(diffUtil) {
+
+    var onClick : ((HabitModel) -> Unit)? = null
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HabitItemViewModel {
         return HabitItemViewModel(
             binding = LayoutTasksItemBinding.inflate(
@@ -33,6 +36,9 @@ class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewM
             tvTitleTask.text = habitItem.title
             tvStartData.text = habitItem.startDate
             viewTaskColor.backgroundTintList = ColorStateList.valueOf(habitItem.color.toColorInt())
+            btnChecked.setOnClickListener {
+                onClick?.invoke(habitItem)
+            }
         }
     }
 

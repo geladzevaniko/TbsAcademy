@@ -8,6 +8,7 @@ import kotlinx.datetime.LocalTime
 
 fun HabitDto.toDomain() = GetHabit(
     id = id,
+    userId = userId,
     title = title,
     description = description,
     color = color,
