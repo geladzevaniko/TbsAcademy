@@ -10,6 +10,7 @@ import com.example.projecttemplate.domain.Resource
 import com.example.projecttemplate.domain.model.habit.AddHabit
 import com.example.projecttemplate.domain.model.habit.GetHabit
 import com.example.projecttemplate.domain.repository.habit.HabitRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -23,7 +24,7 @@ class HabitRepositoryImpl @Inject constructor(
     override fun getHabits(): Flow<Resource<List<GetHabit>>> = flow {
 
         emit(Resource.Loader(true))
-
+        syncUnsyncedHabits()
         try {
             val remoteHabits = remoteDataSource.fetchHabits()
 
@@ -69,17 +70,10 @@ class HabitRepositoryImpl @Inject constructor(
         }
     }
 
-
-
-//    override suspend fun addHabit(habit: AddHabit) {
-//        localDataSource.saveHabits(listOf(habit.toEntity()).cop)
-//    }
-
-
     private suspend fun trySyncHabit(habit: AddHabit) = with(habit.toData()){
         try {
             remoteDataSource.addHabits(habit.toData())
-            localDataSource.updateHabit(habit.toEntity().copy(isSynced = true))
+//            localDataSource.updateHabit(habit.toEntity().copy(isSynced = true))
         }catch (e: Exception){
             Log.d("EXCEPTION", "${e.message}")
         }

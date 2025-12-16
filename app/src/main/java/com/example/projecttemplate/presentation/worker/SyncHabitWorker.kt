@@ -19,8 +19,10 @@ class SyncHabitsWorker @AssistedInject constructor(
     override suspend fun doWork(): Result {
         return try {
             Log.d("WORKER", "Sync worker started")
+            println("======Sync worker started")
             syncHabitsUseCase()
             Log.d("WORKER", "Sync worker finished")
+            println("=======Sync worker finished")
             Result.success()
         } catch (e: Exception) {
             Log.d("WORKER", "Sync failed: ${e.message}")
