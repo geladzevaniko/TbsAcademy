@@ -8,6 +8,8 @@ import androidx.room.PrimaryKey
 data class HabitEntity (
     @PrimaryKey val id: String,
     val title: String,
+    @ColumnInfo("user_id")
+    val userId: String,
     val description: String? = null,
     val color: String,
     val frequency: String,
@@ -18,5 +20,6 @@ data class HabitEntity (
     @ColumnInfo("is_active")
     val isActive: Boolean,
     @ColumnInfo("created_at")
-    val createdAt: String?
+    val createdAt: String?,
+    val isSynced: Boolean = false
 )

@@ -8,7 +8,7 @@ import com.example.projecttemplate.data.local.room.model.habit.HabitEntity
 
 @Database(
     entities = [HabitEntity::class],
-    version = 1
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao

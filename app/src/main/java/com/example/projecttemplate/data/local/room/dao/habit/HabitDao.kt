@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import com.example.projecttemplate.data.local.room.model.habit.HabitEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -14,7 +15,16 @@ interface HabitDao {
     fun getHabits(): Flow<List<HabitEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertHabits(habits: List<HabitEntity>)
+    suspend fun insertHabits(habit: HabitEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOrUpdateSynced(habits: List<HabitEntity>)
+
+    @Query("SELECT * FROM habit WHERE isSynced = 0")
+    suspend fun getUnsyncedHabits(): List<HabitEntity>
+
+    @Update
+    suspend fun updateHabit(habit: HabitEntity)
 
     @Query("DELETE FROM habit")
     suspend fun clear()

@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class HabitDto(
     val id: String,
+    @SerialName("user_id")
+    val userId: String,
     val title: String,
     val description: String? = null,
     val color: String,

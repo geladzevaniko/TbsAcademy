@@ -77,20 +77,29 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerHabit"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="40dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnToday"/>
+        app:layout_constraintTop_toBottomOf="@id/btnToday"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
     <androidx.appcompat.widget.AppCompatImageButton
         android:id="@+id/btnAddHabit"
         android:layout_width="70dp"
         android:layout_height="70dp"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="80dp"
         android:src="@drawable/ic_plus"
         android:scaleType="centerCrop"
         android:background="@drawable/shape_circle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
+    <ProgressBar
+        android:id="@+id/loader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -8,4 +8,6 @@ import kotlinx.coroutines.flow.Flow
 interface HabitRepository {
     fun getHabits(): Flow<Resource<List<GetHabit>>>
     suspend fun addHabit(habit: AddHabit)
+
+    suspend fun syncUnsyncedHabits()
 }

@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.home
 
 
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -39,6 +40,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     private fun handleState(){
         collectFlow(viewModel.state){ state ->
+            binding.loader.isVisible = state.loader
             habitAdapter.submitList(state.habitList)
             setUpHomePage(state)
         }

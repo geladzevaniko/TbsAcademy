@@ -1,5 +1,6 @@
 package com.example.projecttemplate.data.repository.habit
 
+import android.util.Log
 import com.example.projecttemplate.data.local.room.HabitLocalDataSource
 import com.example.projecttemplate.data.mapper.habit.toData
 import com.example.projecttemplate.data.mapper.habit.toDomain
@@ -22,25 +23,66 @@ class HabitRepositoryImpl @Inject constructor(
     override fun getHabits(): Flow<Resource<List<GetHabit>>> = flow {
 
         emit(Resource.Loader(true))
-        localDataSource.clear()
+
         try {
             val remoteHabits = remoteDataSource.fetchHabits()
-            val habitEntities = remoteHabits.map { it.toEntity() }
-            localDataSource.saveHabits(habitEntities)
+
+            val syncedEntities = remoteHabits.map {
+                it.toEntity().copy(isSynced = true)
+            }
+
+            localDataSource.insertOrUpdateSynced(syncedEntities)
+
         } catch (e: Exception) {
-            emit(Resource.Error(e.message.orEmpty()))
+            Log.d("REMOTE", e.message.orEmpty())
         } finally {
             emit(Resource.Loader(false))
         }
 
         emitAll(
             localDataSource.observeHabits()
-                .map { entities -> Resource.Success(entities.map { it.toDomain() }) }
+                .map { Resource.Success(it.map { h -> h.toDomain() }) }
         )
     }
 
     override suspend fun addHabit(habit: AddHabit) {
-//        localDataSource.saveHabits(listOf(habit.toEntity()))
-        remoteDataSource.addHabits(habit.toData())
+        localDataSource.saveHabits(habit.toEntity().copy(isSynced = false))
+        trySyncHabit(habit)
     }
+
+    override suspend fun syncUnsyncedHabits() {
+        val unsyncedHabits = localDataSource.getUnsyncedHabits()
+
+        unsyncedHabits.forEach { localHabit ->
+            try {
+                remoteDataSource.addHabits(
+                    localHabit.toData()
+                )
+
+                localDataSource.updateHabit(
+                    localHabit.copy(isSynced = true)
+                )
+
+            } catch (e: Exception) {
+                Log.d("SYNC", "Failed to sync ${localHabit.id}: ${e.message}")
+            }
+        }
+    }
+
+
+
+//    override suspend fun addHabit(habit: AddHabit) {
+//        localDataSource.saveHabits(listOf(habit.toEntity()).cop)
+//    }
+
+
+    private suspend fun trySyncHabit(habit: AddHabit) = with(habit.toData()){
+        try {
+            remoteDataSource.addHabits(habit.toData())
+            localDataSource.updateHabit(habit.toEntity().copy(isSynced = true))
+        }catch (e: Exception){
+            Log.d("EXCEPTION", "${e.message}")
+        }
+    }
+
 }

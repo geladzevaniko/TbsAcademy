@@ -5,6 +5,7 @@ import com.example.projecttemplate.data.remote.model.habit.HabitDto
 
 fun HabitDto.toEntity() = HabitEntity(
     id = id,
+    userId = userId,
     title = title,
     description = description,
     color = color,

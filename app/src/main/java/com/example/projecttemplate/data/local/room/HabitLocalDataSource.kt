@@ -11,8 +11,20 @@ class HabitLocalDataSource @Inject constructor(
 
     fun observeHabits(): Flow<List<HabitEntity>> = dao.getHabits()
 
-    suspend fun saveHabits(habits: List<HabitEntity>) {
+    suspend fun saveHabits(habits: HabitEntity) {
         dao.insertHabits(habits)
+    }
+
+    suspend fun insertOrUpdateSynced(habits: List<HabitEntity>) {
+        dao.insertOrUpdateSynced(habits)
+    }
+
+    suspend fun updateHabit(habit: HabitEntity) {
+        dao.updateHabit(habit)
+    }
+
+    suspend fun getUnsyncedHabits(): List<HabitEntity> {
+        return dao.getUnsyncedHabits()
     }
 
     suspend fun clear() {
