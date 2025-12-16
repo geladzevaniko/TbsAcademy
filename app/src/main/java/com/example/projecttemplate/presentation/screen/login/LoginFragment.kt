@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.login
 
 
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentLoginBinding
@@ -46,6 +47,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
     private fun handleState(){
         collectFlow(viewModel.state){ state ->
             state.error?.let { binding.root.snackBar(state.error) }
+            handleLoader(state.loading)
         }
     }
 
@@ -68,5 +70,9 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(
             email = etEmail.etToString(),
             password = etPassword.etToString()
         )
+    }
+
+    private fun handleLoader(visibility: Boolean){
+        binding.loader.isVisible = visibility
     }
 }

@@ -15,6 +15,10 @@ class RegisterValidationUseCase @Inject constructor(
             return RegisterValidationResult.EmailInvalid
         }
 
+        if (user.userName.length > 13){
+            return RegisterValidationResult.UserNameIsLong
+        }
+
         if (user.password != user.repeatPassword) {
             return RegisterValidationResult.PasswordMatchError
         }
@@ -22,6 +26,7 @@ class RegisterValidationUseCase @Inject constructor(
         if (user.password.length < 6){
             return RegisterValidationResult.PasswordIsShort
         }
+
 
         return RegisterValidationResult.Success
     }

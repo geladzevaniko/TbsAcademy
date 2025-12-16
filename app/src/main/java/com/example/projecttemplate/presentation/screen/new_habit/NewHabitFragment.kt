@@ -1,83 +1,113 @@
 package com.example.projecttemplate.presentation.screen.new_habit
 
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
-import com.example.projecttemplate.R
+import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentNewHabitBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
-import kotlinx.coroutines.launch
-import okhttp3.internal.wait
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
+import com.example.projecttemplate.presentation.extensions.activeButton
+import com.example.projecttemplate.presentation.extensions.collectFlow
+import com.example.projecttemplate.presentation.extensions.currentLocalDate
+import com.example.projecttemplate.presentation.extensions.currentLocalDateTime
+import com.example.projecttemplate.presentation.extensions.currentLocalTime
+import com.example.projecttemplate.presentation.extensions.etToString
+import com.example.projecttemplate.presentation.extensions.getSelectedColor
+import com.example.projecttemplate.presentation.extensions.inactiveButton
+import com.example.projecttemplate.presentation.screen.new_habit.model.AddHabitModel
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.datetime.Clock
 
 
+@AndroidEntryPoint
 class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
     bindingInflater = FragmentNewHabitBinding::inflate) {
 
     private val  viewModel: NewHabitViewModel by viewModels()
+    private var selectedFrequency = "DAILY"
+    private var isProgrammaticChange = false
+    private var userId = ""
 
     override fun bind()  {
-        test()
+        viewModel.onEvent(NewHabitEvent.LoadUser)
+        listeners()
+        observes()
     }
 
-    private fun test() = with(binding){
-        tvStartDataDay.setOnClickListener {
-            val now = LocalDate.now()
+    override fun listeners() {
+        setupFrequencyListeners()
+        addHabit()
+    }
 
-            DatePickerDialog(
-                requireContext(),
-                { _, year, month, day ->
-                    viewModel.onStartDateSelected(
-                        LocalDate.of(year, month + 1, day)
-                    )
-                },
-                now.year,
-                now.monthValue - 1,
-                now.dayOfMonth
-            ).show()
+    private fun addHabit(){
+        binding.btnAddHabit.setOnClickListener {
+            val newHabit = getNewHabit().copy(userId = userId)
+            viewModel.onEvent(NewHabitEvent.AddHabit(newHabit))
+        }
+    }
+
+    override fun observes() {
+        collectFlow(viewModel.sideEffect){ sideEffect ->
+            handleSideEffect(sideEffect)
         }
 
-        tvStartDataTime.setOnClickListener {
-            val now = LocalTime.now()
-
-            TimePickerDialog(
-                requireContext(),
-                { _, hour, minute ->
-                    viewModel.onStartTimeSelected(
-                        LocalTime.of(hour, minute)
-                    )
-                },
-                now.hour,
-                now.minute,
-                true
-            ).show()
-        }
-
-
-        viewLifecycleOwner.lifecycleScope.launch  {
-
-            viewModel.startDate.collect { date ->
-                tvStartDataDay.text = date?.format(
-                    DateTimeFormatter.ofPattern("dd MMM yyyy")
-                ) ?: "Start date"
+        collectFlow(viewModel.state){ state ->
+            state.user?.let {
+                userId = state.user.userId!!
             }
         }
+    }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.startTime.collect { time ->
-                tvStartDataTime.text = time?.format(
-                    DateTimeFormatter.ofPattern("HH:mm")
-                ) ?: "08:00"
-            }
+    private fun handleSideEffect(sideEffect: NewHabitSideEffect){
+        when(sideEffect){
+            NewHabitSideEffect.NavigateToHome ->
+                findNavController().navigate(NewHabitFragmentDirections.actionNewHabitFragmentToHomeFragment())
         }
+    }
+
+    private fun setupFrequencyListeners() = with(binding) {
+        btnDaily.setOnClickListener {
+            if (!isProgrammaticChange) {
+                isProgrammaticChange = true
+
+                btnDaily.activeButton()
+                toggleDays.clearChecked()
+                selectedFrequency = "DAILY"
+
+                isProgrammaticChange = false
+            }
+            println(selectedFrequency)
+        }
+
+        toggleDays.addOnButtonCheckedListener { group, checkedId, isChecked ->
+            if (!isProgrammaticChange) {
+                isProgrammaticChange = true
+
+                if (group.checkedButtonIds.isNotEmpty()) {
+                    btnDaily.inactiveButton()
+                    selectedFrequency = "CUSTOM"
+                } else {
+                    btnDaily.activeButton()
+                    selectedFrequency = "DAILY"
+                }
+
+                isProgrammaticChange = false
+            }
+            println(selectedFrequency)
+        }
+    }
+
+    private fun getNewHabit() : AddHabitModel = with(binding){
+        AddHabitModel(
+            id = "",
+            userId = "",
+            title = etHabitTitle.etToString(),
+            description = etDescription.etToString(),
+            color = radioGroup.getSelectedColor(),
+            frequency = "DAILY",
+            startDate = Clock.System.currentLocalDate(),
+            startTime = Clock.System.currentLocalTime(),
+            isActive = true,
+            createdAt = Clock.System.currentLocalDateTime().toString(),
+        )
     }
 }
 

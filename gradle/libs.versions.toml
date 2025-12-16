@@ -20,6 +20,7 @@ coil = "2.7.0"
 datastore = "1.1.1"
 protobuf = "3.25.3"
 protobuf-plugin = "0.9.4"
+room = "2.6.1"
 base-url = "https://kbhvpgggckoyxhprparm.supabase.co/"
 supabase-anon-key = "sb_publishable_zHoa1CG_lQ9RRk4NziACGA_U7FnKPAZ"
 
@@ -48,6 +49,9 @@ retrofit-serialization = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-
 coil = { module = "io.coil-kt:coil", version.ref = "coil" }
 datastore-proto = { group = "androidx.datastore", name = "datastore", version.ref = "datastore" }
 protobuf-javalite = { group = "com.google.protobuf", name = "protobuf-javalite", version.ref = "protobuf" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

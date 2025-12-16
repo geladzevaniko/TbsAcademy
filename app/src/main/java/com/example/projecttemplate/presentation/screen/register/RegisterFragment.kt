@@ -59,15 +59,14 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         binding.btnSignUp.setOnClickListener {
             val registerUser = getRegisterUser()
             viewModel.onEvent(RegisterEvent.Register(registerUser))
-            println("working")
         }
     }
 
     private fun getRegisterUser() : RegisterModel = with(binding){
         RegisterModel(
-            email = etEmail.etToString(),
-            password = etPassword.etToString(),
-            userName = etUserName.etToString(),
+            email = etEmail.etToString().trim(),
+            password = etPassword.etToString().trim(),
+            userName = etUserName.etToString().trim(),
             repeatPassword = etConfirmPassword.etToString()
         )
     }

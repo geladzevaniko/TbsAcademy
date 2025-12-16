@@ -29,7 +29,7 @@ class LoginRepositoryImpl @Inject constructor(
             emit(Resource.Success(Unit))
 
         } catch (e: Exception) {
-            emit(Resource.Error(e.message ?: "Login failed"))
+            emit(Resource.Error(e.message.orEmpty()))
         } finally {
             emit(Resource.Loader(false))
         }

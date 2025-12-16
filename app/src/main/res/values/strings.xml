@@ -17,9 +17,10 @@
     <string name="error_password_match">Passwords does not match, please try again</string>
     <string name="error_password_is_short">password must be at least 6 characters long</string>
     <string name="error_empty_field">Please fill all field</string>
+    <string name="error_long_username">Please fill all field</string>
     <string name="success_registration">User registered successfully</string>
     <string name="user_name">User name</string>
-    <string name="hi_vaniko">Hi, Vaniko</string>
+    <string name="hi">Hi </string>
     <string name="v">V</string>
     <string name="ready_to_build_habits_today">Ready to build habits today?</string>
     <string name="today">Today</string>

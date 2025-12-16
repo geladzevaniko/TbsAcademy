@@ -4,11 +4,11 @@ package com.example.projecttemplate.presentation.screen.home
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.projecttemplate.R
 import com.example.projecttemplate.databinding.FragmentHomeBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.screen.home.adpter.HabitItemAdapter
-import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -22,7 +22,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         binding.btnAddHabit.setOnClickListener {
             findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToNewHabitFragment())
         }
-        viewModel.onEvent(HomeEvent.LoadHabits)
+        viewModel.onEvent(HomeEvent.LoadInformation)
         observes()
         listeners()
     }
@@ -40,6 +40,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
     private fun handleState(){
         collectFlow(viewModel.state){ state ->
             habitAdapter.submitList(state.habitList)
+            setUpHomePage(state)
         }
     }
 
@@ -57,6 +58,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             layoutManager = LinearLayoutManager(requireContext())
             adapter = habitAdapter
         }
+    }
+
+    private fun setUpHomePage(state: HomeState) = with(binding){
+        val user = state.user!!
+        tvWelcome.text =
+            getString(R.string.hi)
+                .plus(" ")
+                .plus(user.firstName)
+
+        btnProfile.text = user.firstName?.first()?.uppercase()
     }
 
     private fun logout(){

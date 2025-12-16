@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.splash
 
 import androidx.lifecycle.viewModelScope
+import com.example.projecttemplate.domain.use_case.logout.LogoutUseCase
 import com.example.projecttemplate.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.jan.supabase.SupabaseClient
@@ -12,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    private val supabase: SupabaseClient
+    private val supabase: SupabaseClient,
 ) : BaseViewModel<SplashState, SplashSideEffect>
     (SplashState()){
 

@@ -96,31 +96,37 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvColor">
 
+
             <RadioButton
                 android:id="@+id/rbGreen"
                 style="@style/RadioColorPicker"
                 android:checked="true"
-                android:theme="@style/RadioGreen" />
+                android:theme="@style/RadioGreen"
+                android:tag="#007551"/>
 
             <RadioButton
                 android:id="@+id/rbCian"
                 style="@style/RadioColorPicker"
-                android:theme="@style/RadioCian"/>
+                android:theme="@style/RadioCian"
+                android:tag="#2e9fcd"/>
 
             <RadioButton
                 android:id="@+id/rbPurple"
                 style="@style/RadioColorPicker"
-                android:theme="@style/RadioPurple"/>
+                android:theme="@style/RadioPurple"
+                android:tag="#6572d6"/>
 
             <RadioButton
                 android:id="@+id/rbOrange"
                 style="@style/RadioColorPicker"
-                android:theme="@style/RadioOrange"/>
+                android:theme="@style/RadioOrange"
+                android:tag="#fd8546"/>
 
             <RadioButton
                 android:id="@+id/rbRed"
                 style="@style/RadioColorPicker"
-                android:theme="@style/RadioRed"/>
+                android:theme="@style/RadioRed"
+                android:tag=">#f8624c"/>
         </RadioGroup>
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -132,10 +138,12 @@
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnDaily"
-            style="@style/HabitFilterButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="5dp"
             android:text="@string/daily"
+            android:background="@drawable/inactive_button"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvFrequency"/>
 
@@ -234,6 +242,7 @@
             app:layout_constraintTop_toBottomOf="@id/tvStartData"/>
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAddHabit"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:background="@drawable/rounded_button_15_dp"

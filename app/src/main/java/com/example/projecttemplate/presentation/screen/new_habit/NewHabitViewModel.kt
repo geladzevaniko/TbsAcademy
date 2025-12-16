@@ -1,23 +1,40 @@
 package com.example.projecttemplate.presentation.screen.new_habit
 
-import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import java.time.LocalDate
-import java.time.LocalTime
+import androidx.lifecycle.viewModelScope
+import com.example.projecttemplate.domain.use_case.habit.AddHabitUseCase
+import com.example.projecttemplate.domain.use_case.user.GetCurrentUserUseCase
+import com.example.projecttemplate.presentation.common.BaseViewModel
+import com.example.projecttemplate.presentation.screen.home.mapper.toPresentation
+import com.example.projecttemplate.presentation.screen.new_habit.mapper.toDomain
+import com.example.projecttemplate.presentation.screen.new_habit.model.AddHabitModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class NewHabitViewModel : ViewModel(){
-    private val _startDate = MutableStateFlow<LocalDate?>(null)
-    val startDate: StateFlow<LocalDate?> = _startDate
+@HiltViewModel
+class NewHabitViewModel @Inject constructor(
+    private val addHabitUseCase: AddHabitUseCase,
+    private val getCurrentUserUseCase: GetCurrentUserUseCase
+) : BaseViewModel<NewHabitState, NewHabitSideEffect>(NewHabitState()){
 
-    private val _startTime = MutableStateFlow<LocalTime?>(null)
-    val startTime: StateFlow<LocalTime?> = _startTime
 
-    fun onStartDateSelected(date: LocalDate) {
-        _startDate.value = date
+    fun onEvent(event: NewHabitEvent){
+        when(event){
+            is NewHabitEvent.AddHabit -> addHabit(event.newHabit)
+            NewHabitEvent.LoadUser -> loadUser()
+        }
     }
 
-    fun onStartTimeSelected(time: LocalTime) {
-        _startTime.value = time
+    private fun addHabit(habit: AddHabitModel){
+        viewModelScope.launch {
+            addHabitUseCase(habit.toDomain())
+        }
+    }
+
+    private fun loadUser(){
+        val user = getCurrentUserUseCase()
+        user?.let {
+            updateState { it.copy(user = user.toPresentation()) }
+        }
     }
 }

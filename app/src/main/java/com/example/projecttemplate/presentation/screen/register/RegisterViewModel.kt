@@ -73,9 +73,18 @@ class RegisterViewModel @Inject constructor(
 
             RegisterValidationResult.PasswordIsShort -> {
                 sendSideEffect(ShowErrorMessage(R.string.error_password_is_short))
-                false            }
+                false
+            }
 
-            RegisterValidationResult.Success -> true
+            RegisterValidationResult.UserNameIsLong -> {
+                sendSideEffect(ShowErrorMessage(R.string.error_long_username))
+                false
+            }
+
+            RegisterValidationResult.Success -> {
+                true
+            }
+
         }
     }
 
