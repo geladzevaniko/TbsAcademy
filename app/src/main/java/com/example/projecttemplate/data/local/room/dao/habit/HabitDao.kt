@@ -22,6 +22,9 @@ interface HabitDao {
     @Query("SELECT * FROM habit WHERE isSynced = 0")
     suspend fun getUnsyncedHabits(): List<HabitEntity>
 
+    @Query("UPDATE habit SET is_active = 0, isSynced = 0")
+    suspend fun resetAllHabits()
+
     @Update
     suspend fun updateHabit(habit: HabitEntity)
 

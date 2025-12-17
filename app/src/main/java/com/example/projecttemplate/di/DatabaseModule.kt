@@ -27,4 +27,5 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideUsersDao(db: AppDatabase): HabitDao = db.habitDao()
+
 }
