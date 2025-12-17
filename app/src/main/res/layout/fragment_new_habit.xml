@@ -50,6 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="45dp"
             android:layout_marginTop="10dp"
+            android:maxLength="40"
             android:background="@drawable/shape_rounded_25dp"
             android:backgroundTint="@color/light_gray"
             android:hint="@string/e_g_drink_water_read_10_pages"
@@ -129,94 +130,14 @@
                 android:tag="#f8624c"/>
         </RadioGroup>
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvFrequency"
-            style="@style/NewHabitTextViewStyle"
-            android:text="@string/frequency"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/radioGroup"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnDaily"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp"
-            android:text="@string/daily"
-            android:background="@drawable/inactive_button"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvFrequency"/>
-
-        <HorizontalScrollView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:scrollbars="none"
-            app:layout_constraintStart_toEndOf="@id/btnDaily"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/btnDaily">
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/toggleDays"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:padding="6dp"
-                android:background="@drawable/bg_days_container"
-                app:singleSelection="false"
-                app:selectionRequired="false">
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mo"
-                    style="@style/HabitDayToggleButton"/>
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/HabitDayToggleButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tu" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/we"
-                    style="@style/HabitDayToggleButton"/>
-
-                <com.google.android.material.button.MaterialButton
-                    style="@style/HabitDayToggleButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/th" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/fr"
-                    style="@style/HabitDayToggleButton"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/sa"
-                    style="@style/HabitDayToggleButton"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/su"
-                    style="@style/HabitDayToggleButton"/>
-
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-        </HorizontalScrollView>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvStartData"
             style="@style/NewHabitTextViewStyle"
+            android:layout_marginTop="40dp"
             android:text="@string/start_date"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnDaily"/>
+            app:layout_constraintTop_toBottomOf="@id/radioGroup"/>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvStartDataTime"

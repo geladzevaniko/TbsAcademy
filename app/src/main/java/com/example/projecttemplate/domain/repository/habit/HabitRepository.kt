@@ -12,4 +12,7 @@ interface HabitRepository {
     suspend fun syncUnsyncedHabits()
 
     suspend fun updateHabit(habit: GetHabit)
+    suspend fun deleteHabit(habit: String)
+
+    suspend fun clearHabit()
 }

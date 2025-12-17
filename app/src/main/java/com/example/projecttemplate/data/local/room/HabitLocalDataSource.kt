@@ -27,6 +27,8 @@ class HabitLocalDataSource @Inject constructor(
         return dao.getUnsyncedHabits()
     }
 
+    suspend fun deleteHabit(id: String) = dao.deleteHabit(id)
+
     suspend fun clear() {
         dao.clear()
     }

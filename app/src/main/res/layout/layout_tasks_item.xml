@@ -17,15 +17,18 @@
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvTitleTask"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
+        android:paddingStart="1dp"
+        android:paddingEnd="40dp"
         android:fontFamily="@font/inter_semibold"
         android:text="@string/read_10_pages"
         android:textColor="@color/black_text"
         android:textSize="21sp"
         app:layout_constraintStart_toEndOf="@id/viewTaskColor"
-        app:layout_constraintTop_toTopOf="@id/viewTaskColor" />
+        app:layout_constraintTop_toTopOf="@id/viewTaskColor"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvFilterType"
@@ -109,26 +112,6 @@
         app:layout_constraintBottom_toBottomOf="@id/iconStreak"
         app:layout_constraintStart_toEndOf="@id/iconStreak"
         app:layout_constraintTop_toTopOf="@id/iconStreak" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvStreakQuantity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:fontFamily="@font/inter"
-        android:text="@string/_5"
-        app:layout_constraintStart_toEndOf="@id/tvCurrentStreak"
-        app:layout_constraintTop_toTopOf="@id/tvCurrentStreak" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvStreakDays"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:fontFamily="@font/inter"
-        android:text="@string/days"
-        app:layout_constraintStart_toEndOf="@id/tvStreakQuantity"
-        app:layout_constraintTop_toTopOf="@id/tvCurrentStreak" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

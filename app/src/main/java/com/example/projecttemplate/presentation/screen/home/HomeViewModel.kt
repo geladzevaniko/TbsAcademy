@@ -3,6 +3,8 @@ package com.example.projecttemplate.presentation.screen.home
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.domain.Resource
 import com.example.projecttemplate.domain.use_case.habit.GetHabitUseCase
+import com.example.projecttemplate.domain.use_case.habit.ClearDatabaseUseCase
+import com.example.projecttemplate.domain.use_case.habit.DeleteHabitUseCase
 import com.example.projecttemplate.domain.use_case.habit.UpdateHabitUseCase
 import com.example.projecttemplate.domain.use_case.logout.LogoutUseCase
 import com.example.projecttemplate.domain.use_case.user.GetCurrentUserUseCase
@@ -19,7 +21,9 @@ class HomeViewModel @Inject constructor(
     private val getHabitUseCase: GetHabitUseCase,
     private val logoutUseCase: LogoutUseCase,
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
-    private val updateHabitUseCase: UpdateHabitUseCase
+    private val updateHabitUseCase: UpdateHabitUseCase,
+    private val clearDatabaseUseCase: ClearDatabaseUseCase,
+    private val deleteHabitUseCase: DeleteHabitUseCase
 ) : BaseViewModel<HomeState, HomeSideEffect>(HomeState()) {
 
     fun onEvent(event: HomeEvent){
@@ -27,6 +31,7 @@ class HomeViewModel @Inject constructor(
             HomeEvent.LoadInformation -> loadInformation()
             HomeEvent.Logout -> logout()
             is HomeEvent.CheckHabitAsDone -> updateHabitStatus(event.habit)
+            is HomeEvent.DeleteHabit -> deleteHabit(event.habitId)
         }
     }
 
@@ -57,7 +62,14 @@ class HomeViewModel @Inject constructor(
     private fun logout(){
         viewModelScope.launch {
             logoutUseCase()
+            clearDatabaseUseCase()
             sendSideEffect(HomeSideEffect.NavigateToLogin)
+        }
+    }
+
+    private fun deleteHabit(habitId: String){
+        viewModelScope.launch {
+            deleteHabitUseCase(habitId)
         }
     }
 

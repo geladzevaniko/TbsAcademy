@@ -16,25 +16,17 @@ class HabitRemoteDataSource @Inject constructor(
             .select()
             .decodeList<HabitDto>()
 
-//    suspend fun addHabits(habit: AddHabitDto) {
-//        supabase.postgrest[HABITS]
-//            .insert(habit)
-//    }
-//
-//    suspend fun updateHabit(habit: HabitDto) {
-//        supabase.from(HABITS).update(
-//            {
-//                set("is_active", habit.isActive)
-//            }
-//        ) {
-//            filter {
-//                eq("id", habit.id)
-//            }
-//        }
-//    }
 
     suspend fun upsertHabits(habits: List<HabitDto>) {
         supabase.from(HABITS).upsert(habits)
+    }
+
+    suspend fun deleteHabit(habitId: String) {
+        supabase.from(HABITS).delete {
+            filter {
+                eq("id", habitId)
+            }
+        }
     }
 
 }

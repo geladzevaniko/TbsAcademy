@@ -2,7 +2,6 @@ package com.example.projecttemplate.data.repository.habit
 
 import android.util.Log
 import com.example.projecttemplate.data.local.room.HabitLocalDataSource
-import com.example.projecttemplate.data.mapper.habit.toData
 import com.example.projecttemplate.data.mapper.habit.toDomain
 import com.example.projecttemplate.data.mapper.habit.toDto
 import com.example.projecttemplate.data.mapper.habit.toEntity
@@ -47,7 +46,6 @@ class HabitRepositoryImpl @Inject constructor(
         )
     }
 
-
     override suspend fun addHabit(habit: AddHabit) {
         localDataSource.saveHabits(habit.toEntity().copy(isSynced = false))
         syncScheduler.schedule()
@@ -66,5 +64,18 @@ class HabitRepositoryImpl @Inject constructor(
     override suspend fun updateHabit(habit: GetHabit) {
         localDataSource.updateHabit(habit.toEntity().copy(isSynced = false))
         syncScheduler.schedule()
+    }
+
+    override suspend fun deleteHabit(habit: String) {
+        try {
+            remoteDataSource.deleteHabit(habit)
+            localDataSource.deleteHabit(habit)
+        } catch (e: Exception) {
+            Log.d("DELETE", e.message.orEmpty())
+        }
+    }
+
+    override suspend fun clearHabit() {
+        localDataSource.clear()
     }
 }

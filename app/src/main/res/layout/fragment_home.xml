@@ -40,47 +40,26 @@
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnProfile"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:text="@string/v"
-        android:textSize="25sp"
+        android:layout_width="100dp"
+        android:layout_height="40dp"
+        android:text="@string/log_out"
+        android:textSize="16sp"
+        android:textAllCaps="false"
         android:fontFamily="@font/inter_medium"
-        android:background="@drawable/shape_circle"
+        android:background="@drawable/rounded_button_15_dp"
         android:backgroundTint="@color/gray"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvWelcome"
         app:layout_constraintBottom_toBottomOf="@id/tvWelcome"/>
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnToday"
-        style="@style/HabitFilterButton"
-        android:layout_marginTop="30dp"
-        android:text="@string/today"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvReady"/>
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnThisWeek"
-        style="@style/HabitFilterButton"
-        android:text="@string/this_week"
-        app:layout_constraintStart_toEndOf="@id/btnToday"
-        app:layout_constraintEnd_toStartOf="@id/btnAllDay"
-        app:layout_constraintTop_toTopOf="@id/btnToday"/>
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnAllDay"
-        style="@style/HabitFilterButton"
-        android:text="@string/all"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnToday" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerHabit"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="100dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnToday"
+        app:layout_constraintTop_toBottomOf="@id/btnProfile"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
     <androidx.appcompat.widget.AppCompatImageButton

@@ -3,11 +3,9 @@ package com.example.projecttemplate.presentation.screen.login
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.R
-import com.example.projecttemplate.data.mapper.session.toData
 import com.example.projecttemplate.domain.Resource
 import com.example.projecttemplate.domain.use_case.common.EmailValidationUseCase
 import com.example.projecttemplate.domain.use_case.login.LoginUseCase
-import com.example.projecttemplate.domain.use_case.sesion.SaveSessionUseCase
 import com.example.projecttemplate.presentation.common.BaseViewModel
 import com.example.projecttemplate.presentation.screen.login.mapper.toDomain
 import com.example.projecttemplate.presentation.screen.login.model.LoginModel

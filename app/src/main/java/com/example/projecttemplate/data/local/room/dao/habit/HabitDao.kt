@@ -25,6 +25,9 @@ interface HabitDao {
     @Update
     suspend fun updateHabit(habit: HabitEntity)
 
+    @Query("DELETE FROM habit WHERE id = :habitId")
+    suspend fun deleteHabit(habitId: String)
+
     @Query("DELETE FROM habit")
     suspend fun clear()
 }

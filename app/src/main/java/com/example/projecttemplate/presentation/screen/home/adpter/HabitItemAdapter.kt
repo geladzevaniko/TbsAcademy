@@ -16,6 +16,7 @@ import com.example.projecttemplate.R
 class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewModel>(diffUtil) {
 
     var onClick : ((HabitModel) -> Unit)? = null
+    var longPress : ((HabitModel) -> Unit)? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HabitItemViewModel {
         return HabitItemViewModel(
@@ -45,6 +46,10 @@ class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewM
                 btnChecked.load(R.drawable.ic_checked_circle)
             }else{
                 btnChecked.load(R.drawable.ic_unchecked_circle)
+            }
+            itemView.setOnLongClickListener {
+                longPress?.invoke(habitItem)
+                false
             }
         }
     }

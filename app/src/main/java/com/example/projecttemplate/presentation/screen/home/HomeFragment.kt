@@ -31,6 +31,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
     override fun listeners() {
         logout()
         updateHabitStatus()
+        deleteHabit()
     }
 
     override fun observes() {
@@ -51,6 +52,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         habitAdapter.onClick = { habit ->
             val updatedHabit = habit.copy(isActive = !habit.isActive)
             viewModel.onEvent(HomeEvent.CheckHabitAsDone(updatedHabit))
+        }
+    }
+
+    private fun deleteHabit(){
+        habitAdapter.longPress = { habit ->
+            viewModel.onEvent(HomeEvent.DeleteHabit(habit.id))
         }
     }
 

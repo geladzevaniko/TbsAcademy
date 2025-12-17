@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ProjectTemplate</string>
+    <string name="app_name">Habit Flow</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="build_better_habits_every_day">Build better habits, every day.</string>
@@ -53,4 +53,5 @@
     <string name="start_date">Start date</string>
     <string name="dd_mm_yy">dd/mm/yy</string>
     <string name="save_habit">Save Habit</string>
+    <string name="log_out">Log Out</string>
 </resources>

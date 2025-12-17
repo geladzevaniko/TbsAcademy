@@ -24,8 +24,6 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
     bindingInflater = FragmentNewHabitBinding::inflate) {
 
     private val  viewModel: NewHabitViewModel by viewModels()
-    private var selectedFrequency = "DAILY"
-    private var isProgrammaticChange = false
 
     override fun bind()  {
         listeners()
@@ -33,7 +31,6 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
     }
 
     override fun listeners() {
-        setupFrequencyListeners()
         addHabit()
     }
 
@@ -60,37 +57,6 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
         }
     }
 
-    private fun setupFrequencyListeners() = with(binding) {
-        btnDaily.setOnClickListener {
-            if (!isProgrammaticChange) {
-                isProgrammaticChange = true
-
-                btnDaily.activeButton()
-                toggleDays.clearChecked()
-                selectedFrequency = "DAILY"
-
-                isProgrammaticChange = false
-            }
-            println(selectedFrequency)
-        }
-
-        toggleDays.addOnButtonCheckedListener { group, checkedId, isChecked ->
-            if (!isProgrammaticChange) {
-                isProgrammaticChange = true
-
-                if (group.checkedButtonIds.isNotEmpty()) {
-                    btnDaily.inactiveButton()
-                    selectedFrequency = "CUSTOM"
-                } else {
-                    btnDaily.activeButton()
-                    selectedFrequency = "DAILY"
-                }
-
-                isProgrammaticChange = false
-            }
-            println(selectedFrequency)
-        }
-    }
 
     private fun getNewHabit() : AddHabitModel = with(binding){
         AddHabitModel(
