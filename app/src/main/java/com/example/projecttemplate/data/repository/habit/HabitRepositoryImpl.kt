@@ -4,12 +4,14 @@ import android.util.Log
 import com.example.projecttemplate.data.local.room.HabitLocalDataSource
 import com.example.projecttemplate.data.mapper.habit.toData
 import com.example.projecttemplate.data.mapper.habit.toDomain
+import com.example.projecttemplate.data.mapper.habit.toDto
 import com.example.projecttemplate.data.mapper.habit.toEntity
 import com.example.projecttemplate.data.remote.source.HabitRemoteDataSource
 import com.example.projecttemplate.domain.Resource
 import com.example.projecttemplate.domain.model.habit.AddHabit
 import com.example.projecttemplate.domain.model.habit.GetHabit
 import com.example.projecttemplate.domain.repository.habit.HabitRepository
+import com.example.projecttemplate.presentation.sync.HabitSyncScheduler
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -18,13 +20,12 @@ import javax.inject.Inject
 
 class HabitRepositoryImpl @Inject constructor(
     private val localDataSource: HabitLocalDataSource,
-    private val remoteDataSource: HabitRemoteDataSource
+    private val remoteDataSource: HabitRemoteDataSource,
+    private val syncScheduler: HabitSyncScheduler
 ) : HabitRepository{
     override fun getHabits(): Flow<Resource<List<GetHabit>>> = flow {
 
         emit(Resource.Loader(true))
-        syncUnsyncedHabits()
-//        localDataSource.clear()
         try {
             val remoteHabits = remoteDataSource.fetchHabits()
 
@@ -46,41 +47,24 @@ class HabitRepositoryImpl @Inject constructor(
         )
     }
 
+
     override suspend fun addHabit(habit: AddHabit) {
         localDataSource.saveHabits(habit.toEntity().copy(isSynced = false))
-        trySyncHabit(habit)
+        syncScheduler.schedule()
     }
 
     override suspend fun syncUnsyncedHabits() {
         val unsyncedHabits = localDataSource.getUnsyncedHabits()
+        if (unsyncedHabits.isEmpty()) return
 
-        unsyncedHabits.forEach { localHabit ->
-            try {
-                remoteDataSource.addHabits(
-                    localHabit.toData()
-                )
+        remoteDataSource.upsertHabits(unsyncedHabits.map { it.toDto() })
 
-                localDataSource.updateHabit(
-                    localHabit.copy(isSynced = true)
-                )
-
-            } catch (e: Exception) {
-                Log.d("SYNC", "Failed to sync ${localHabit.id}: ${e.message}")
-            }
-        }
+        val syncedEntities = unsyncedHabits.map { it.copy(isSynced = true) }
+        localDataSource.insertOrUpdateSynced(syncedEntities)
     }
 
     override suspend fun updateHabit(habit: GetHabit) {
-        TODO("Not yet implemented")
+        localDataSource.updateHabit(habit.toEntity().copy(isSynced = false))
+        syncScheduler.schedule()
     }
-
-    private suspend fun trySyncHabit(habit: AddHabit) = with(habit.toData()){
-        try {
-            remoteDataSource.addHabits(habit.toData())
-            localDataSource.updateHabit(habit.toEntity().copy(isSynced = true))
-        }catch (e: Exception){
-            Log.d("EXCEPTION", "${e.message}")
-        }
-    }
-
 }

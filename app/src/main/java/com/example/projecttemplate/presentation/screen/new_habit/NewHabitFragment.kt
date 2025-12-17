@@ -16,6 +16,7 @@ import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.screen.new_habit.model.AddHabitModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.datetime.Clock
+import java.util.UUID
 
 
 @AndroidEntryPoint
@@ -93,7 +94,7 @@ class NewHabitFragment : BaseFragment<FragmentNewHabitBinding>(
 
     private fun getNewHabit() : AddHabitModel = with(binding){
         AddHabitModel(
-            id = "",
+            id = UUID.randomUUID().toString(),
             userId = "",
             title = etHabitTitle.etToString(),
             description = etDescription.etToString(),

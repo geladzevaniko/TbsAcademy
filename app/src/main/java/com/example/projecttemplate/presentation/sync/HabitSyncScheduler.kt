@@ -25,7 +25,7 @@ class HabitSyncScheduler @Inject constructor(
             .setConstraints(constraints)
             .setBackoffCriteria(
                 BackoffPolicy.EXPONENTIAL,
-                30,
+                15,
                 TimeUnit.SECONDS
             )
             .build()

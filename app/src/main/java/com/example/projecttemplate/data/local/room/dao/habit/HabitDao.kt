@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface HabitDao {
-
     @Query("SELECT * FROM habit ORDER BY created_at DESC")
     fun getHabits(): Flow<List<HabitEntity>>
 

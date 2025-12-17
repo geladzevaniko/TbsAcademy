@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.projecttemplate.databinding.LayoutTasksItemBinding
 import com.example.projecttemplate.presentation.screen.home.model.HabitModel
 import androidx.core.graphics.toColorInt
+import coil.load
+import com.example.projecttemplate.R
 
 class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewModel>(diffUtil) {
 
@@ -38,6 +40,11 @@ class HabitItemAdapter : ListAdapter<HabitModel, HabitItemAdapter.HabitItemViewM
             viewTaskColor.backgroundTintList = ColorStateList.valueOf(habitItem.color.toColorInt())
             btnChecked.setOnClickListener {
                 onClick?.invoke(habitItem)
+            }
+            if (habitItem.isActive){
+                btnChecked.load(R.drawable.ic_checked_circle)
+            }else{
+                btnChecked.load(R.drawable.ic_unchecked_circle)
             }
         }
     }

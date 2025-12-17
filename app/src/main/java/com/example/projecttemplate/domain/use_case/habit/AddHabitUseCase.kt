@@ -14,11 +14,7 @@ class AddHabitUseCase @Inject constructor(
     suspend operator fun invoke(habit: AddHabit){
         val currentUserId = supabase.auth.currentUserOrNull()?.id
             ?: throw IllegalStateException("User not authenticated")
-        val habitId = UUID.randomUUID().toString()
-        println("@@@ $currentUserId  $habitId")
-
         val habitWithIds = habit.copy(
-            id = habitId,
             userId = currentUserId
         )
         repository.addHabit(habitWithIds)
