@@ -1,5 +1,4 @@
-package com.example.projecttemplate.presentation.screen.home.model
-
+package com.example.projecttemplate.presentation.screen.home.model.event
 
 data class EventModel (
     val id: Int,
@@ -15,6 +14,7 @@ data class EventModel (
     val totalRegistered: Int,
     val spotsLeft: Int,
     val capacity: String,
-//    val month: String,
-//    val year: String,
+    val month: String,
+    val day: String,
+    val year: String,
 )

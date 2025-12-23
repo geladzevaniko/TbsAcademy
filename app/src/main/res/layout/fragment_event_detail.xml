@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".presentation.screen.event_details.EventDetailFragment">
+
+    <ImageButton
+        android:id="@+id/imgBackButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="22dp"
+        android:contentDescription="@string/back_button"
+        android:padding="0dp"
+        android:src="@drawable/ic_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPageTitle"
+        style="@style/TextViewTitle"
+        android:text="@string/event_details"
+        app:layout_constraintBottom_toBottomOf="@+id/imgBackButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/imgBackButton"
+        app:layout_constraintTop_toTopOf="@+id/imgBackButton" />
+
+    <ImageButton
+        android:id="@+id/imgMoreButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/back_button"
+        android:padding="0dp"
+        android:src="@drawable/ic_more"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvPageTitle"
+        app:layout_constraintBottom_toBottomOf="@+id/tvPageTitle"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:paddingBottom="70dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgBackButton">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="10dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imgEventCover"
+                android:layout_width="match_parent"
+                android:layout_height="192dp"
+                android:src="@mipmap/cover_event"
+                android:scaleType="centerCrop"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="35dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:paddingHorizontal="20dp"
+                android:text="@string/workshop"
+                android:textAllCaps="false"
+                android:background="@drawable/shape_rounded_25dp"
+                android:backgroundTint="@color/light_gray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imgEventCover"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvEventTitle"
+                style="@style/TextViewTitle"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="5dp"
+                android:text="@string/tech_talk_ai_i_business"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnCategory" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvData"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/jan_26_2025"
+                android:drawableStart="@drawable/ic_calendar"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvEventTitle"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvStartTime"
+                style="@style/TextViewItemText"
+                android:text="@string/_08_00am"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvData"/>
+
+            <View
+                android:id="@+id/dash"
+                android:layout_width="4dp"
+                android:layout_height="1dp"
+                android:layout_marginStart="10dp"
+                android:background="@color/gray"
+                app:layout_constraintStart_toEndOf="@id/tvStartTime"
+                app:layout_constraintTop_toTopOf="@id/tvStartTime"
+                app:layout_constraintBottom_toBottomOf="@id/tvStartTime"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvEndTime"
+                style="@style/TextViewItemText"
+                android:layout_marginStart="10dp"
+                android:text="@string/_08_00am"
+                android:drawableStart="@drawable/ic_clock"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toEndOf="@id/dash"
+                app:layout_constraintTop_toTopOf="@id/tvStartTime"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/jan_26_2025"
+                android:drawableStart="@drawable/ic_marker"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvStartTime"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRegisteredQuantity"
+                style="@style/TextViewItemText"
+                android:layout_marginTop="15dp"
+                android:text="@string/_102_registered"
+                android:drawableStart="@drawable/ic_people_group"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toStartOf="@id/tvStartTime"
+                app:layout_constraintTop_toBottomOf="@id/tvLocation"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRegistered"
+                style="@style/TextViewItemText"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="15dp"
+                android:text="@string/registered"
+                android:drawablePadding="5dp"
+                app:layout_constraintStart_toEndOf="@id/tvRegisteredQuantity"
+                app:layout_constraintTop_toBottomOf="@id/tvLocation"/>
+
+            <View
+                android:id="@+id/dot"
+                android:layout_width="3dp"
+                android:layout_height="3dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/shape_circle"
+                android:backgroundTint="@color/gray"
+                app:layout_constraintStart_toEndOf="@id/tvRegistered"
+                app:layout_constraintTop_toTopOf="@id/tvRegisteredQuantity"
+                app:layout_constraintBottom_toBottomOf="@id/tvRegisteredQuantity"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvLeftSpotQuantity"
+                style="@style/TextViewItemText"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="15dp"
+                android:text="@string/_8_spots_left"
+                app:layout_constraintStart_toEndOf="@id/dot"
+                app:layout_constraintTop_toBottomOf="@id/tvLocation"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvLeftSpot"
+                style="@style/TextViewItemText"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="15dp"
+                android:text="@string/spots_left"
+                app:layout_constraintStart_toEndOf="@id/tvLeftSpotQuantity"
+                app:layout_constraintTop_toBottomOf="@id/tvLocation"/>
+
+            <View
+                android:id="@+id/line"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/gray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRegisteredQuantity" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginHorizontal="16dp"
+                android:text="@string/register_now"
+                android:textColor="@color/white"
+                android:background="@drawable/shape_rounded_6dp"
+                android:backgroundTint="@color/black"
+                app:layout_constraintTop_toBottomOf="@id/line"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRegistrationClosing"
+                style="@style/TextViewLabel"
+                android:text="@string/registration_closes_on"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tvRegistrationClosingData"
+                app:layout_constraintTop_toBottomOf="@id/btnRegister"
+                app:layout_constraintHorizontal_chainStyle="packed"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRegistrationClosingData"
+                style="@style/TextViewLabel"
+                android:layout_marginStart="5dp"
+                android:text="@string/dec_19_2025_at_5_00_pm"
+                app:layout_constraintStart_toEndOf="@id/tvRegistrationClosing"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnRegister" />
+
+            <View
+                android:id="@+id/line2"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/gray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRegistrationClosingData" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAboutEvent"
+                style="@style/TextViewTitle"
+                android:layout_marginTop="15dp"
+                android:text="@string/about_this_event"
+                app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+                app:layout_constraintTop_toBottomOf="@id/line2"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAboutEventInfo"
+                android:layout_width="0dp"
+                style="@style/TextViewLabel"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="15dp"
+                android:text="@string/enhance_your"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAboutEvent"/>
+
+            <View
+                android:id="@+id/line3"
+                android:layout_width="match_parent"
+                android:layout_height="0.7dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/gray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAboutEventInfo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAgenda"
+                style="@style/TextViewTitle"
+                android:layout_marginTop="15dp"
+                android:text="@string/agenda"
+                app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+                app:layout_constraintTop_toBottomOf="@id/line3"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerAgenda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginHorizontal="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAgenda"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvSpeakers"
+                style="@style/TextViewTitle"
+                android:layout_marginTop="15dp"
+                android:layout_marginStart="16dp"
+                android:text="@string/featured_speakers"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recyclerAgenda"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerSpeaker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginHorizontal="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSpeakers"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -15,6 +15,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+            <ProgressBar
+                android:id="@+id/loader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:visibility="gone"/>
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imgLogo"
                 android:layout_width="32dp"
@@ -114,18 +124,63 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerCategory"
                 android:layout_width="match_parent"
-                android:layout_height="256dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvBrowseCategory"/>
 
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/recyclerTrendingEvents"
+                android:id="@+id/tvTrendingEvents"
                 style="@style/TextViewTitle"
+                android:layout_marginTop="20dp"
                 android:text="@string/trending_events"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/recyclerCategory"/>
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTrendingEventsSubtitle"
+                style="@style/TextViewLabel"
+                android:layout_marginTop="5dp"
+                android:text="@string/popular_events_with_high_registration_rates"
+                android:textColor="@color/gray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTrendingEvents"/>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerTrendingEvent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTrendingEventsSubtitle"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAskedQuestions"
+                style="@style/TextViewTitle"
+                android:layout_marginTop="20dp"
+                android:text="@string/frequently_asked_questions"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recyclerTrendingEvent"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvQuestion"
+                style="@style/TextViewTitle"
+                android:layout_marginTop="20dp"
+                android:text="@string/what_if_i_need_to_cancel"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAskedQuestions"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvQuestionSubtitle"
+                style="@style/TextViewLabel"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="@string/questions_subtitle"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvQuestion"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
