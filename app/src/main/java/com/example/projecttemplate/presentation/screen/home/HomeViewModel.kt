@@ -1,0 +1,39 @@
+package com.example.projecttemplate.presentation.screen.home
+
+import androidx.lifecycle.viewModelScope
+import com.example.projecttemplate.domain.common.Resource
+import com.example.projecttemplate.domain.use_case.event.GetEventUseCase
+import com.example.projecttemplate.presentation.common.BaseViewModel
+import com.example.projecttemplate.presentation.screen.home.mapper.toPresentation
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val getEventUseCase: GetEventUseCase
+) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(HomeState()){
+
+
+    override fun onEvent(event: HomeEvent) {
+        when(event){
+            HomeEvent.LoadEvents -> loadEvents()
+        }
+    }
+
+    private fun loadEvents(){
+        viewModelScope.launch {
+            getEventUseCase().collect { resource ->
+                when(resource){
+                    is Resource.Loader -> updateState { it.copy(isLoading = resource.isLoading) }
+                    is Resource.Error -> updateState { it.copy(error = resource.errorMessage) }
+                    is Resource.Success -> updateState { it.copy( eventList = resource.data.take(LAST_THREE).toPresentation()) }
+                }
+            }
+        }
+    }
+
+    companion object{
+        const val LAST_THREE = 3
+    }
+}

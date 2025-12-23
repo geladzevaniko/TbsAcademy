@@ -1,4 +1,4 @@
-package com.example.projecttemplate.presentation.extensions
+package com.example.projecttemplate.presentation.extension
 
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle

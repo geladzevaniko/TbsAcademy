@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
+
 abstract class BaseViewModel<State, Event, SideEffect>(
     initialState: State
 ) : ViewModel(){
