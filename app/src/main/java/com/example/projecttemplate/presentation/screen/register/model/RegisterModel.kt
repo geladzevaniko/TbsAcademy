@@ -7,6 +7,8 @@ data class RegisterModel (
     val phoneNumber: String,
     val department: String,
     val password : String,
+    val oneTimePassword : String,
     val confirmPassword : String,
     val privacyPolicy : Boolean
 )
+

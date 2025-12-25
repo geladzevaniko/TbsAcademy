@@ -1,7 +1,7 @@
 package com.example.projecttemplate.domain.use_case.register
 
-import com.example.projecttemplate.domain.model.ValidationError
-import com.example.projecttemplate.domain.model.ValidationResult
+import com.example.projecttemplate.domain.model.validation.ValidationError
+import com.example.projecttemplate.domain.model.validation.ValidationResult
 import com.example.projecttemplate.domain.model.register.RegisterUser
 import com.example.projecttemplate.domain.use_case.common.EmailValidationUseCase
 import javax.inject.Inject
@@ -20,6 +20,8 @@ class RegisterValidationUseCase @Inject constructor(
             email.isEmpty() ||
             department.isEmpty() ||
             password.isEmpty() ||
+            phoneNumber.isEmpty() ||
+            oneTimePassword.isEmpty() ||
             confirmPassword.isEmpty()
         ) {
             return ValidationResult.Error(ValidationError.EMPTY_FIELD)

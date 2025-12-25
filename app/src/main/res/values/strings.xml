@@ -20,7 +20,7 @@
     <string name="doe">Doe</string>
     <string name="john_doe_company_com">john.doe@company.com</string>
     <string name="phone_number">Phone Number</string>
-    <string name="_995_00_00_00">+995 00-00-00</string>
+    <string name="_995_00_00_00">500000000</string>
     <string name="send_otp">Send OTP</string>
     <string name="enter_otp_code">Enter OTP Code</string>
     <string name="departament">Departament</string>
@@ -92,4 +92,14 @@
     <string name="list">List</string>
     <string name="calendar">Calendar</string>
     <string name="next_upcoming_event">Next Upcoming Event</string>
+    <string name="su">Su</string>
+    <string name="mo">Mo</string>
+    <string name="tu">Tu</string>
+    <string name="we">We</string>
+    <string name="th">Th</string>
+    <string name="fr">Fr</string>
+    <string name="sa">Sa</string>
+    <string name="events_on">Events on</string>
+    <string name="tuesday_dec_16">Tuesday, Dec 16</string>
+    <string name="virtual_meeting">Virtual Meeting</string>
 </resources>

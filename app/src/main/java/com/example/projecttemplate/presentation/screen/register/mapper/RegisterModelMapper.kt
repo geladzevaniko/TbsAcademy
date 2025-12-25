@@ -12,5 +12,6 @@ fun RegisterModel.toDomain() = RegisterUser(
     department = department,
     password = password,
     confirmPassword = confirmPassword,
-    privacyPolicy = privacyPolicy
+    privacyPolicy = privacyPolicy,
+    oneTimePassword = oneTimePassword,
 )

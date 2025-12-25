@@ -9,6 +9,14 @@ fun View.snackBar(message: String, duration: Int = Snackbar.LENGTH_SHORT){
     Snackbar.make(this, message, duration).show()
 }
 
+fun View.show(){
+    this.isVisible = true
+}
+
+fun View.hide(){
+    this.isVisible = false
+}
+
 fun View.showSmooth(
     duration: Long = 250
 ) {

@@ -1,4 +1,4 @@
-package com.example.projecttemplate.domain.model
+package com.example.projecttemplate.domain.model.validation
 
 sealed interface ValidationResult {
     data object Success : ValidationResult

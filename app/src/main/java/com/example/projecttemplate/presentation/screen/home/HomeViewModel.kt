@@ -1,7 +1,9 @@
 package com.example.projecttemplate.presentation.screen.home
 
 import androidx.lifecycle.viewModelScope
+import com.example.projecttemplate.data.local.PreferencesKeys
 import com.example.projecttemplate.domain.common.Resource
+import com.example.projecttemplate.domain.use_case.datastore.RemovePreferencesUseCase
 import com.example.projecttemplate.domain.use_case.event.GetEventUseCase
 import com.example.projecttemplate.presentation.common.BaseViewModel
 import com.example.projecttemplate.presentation.screen.home.mapper.toPresentation
@@ -12,7 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val getEventUseCase: GetEventUseCase
+    private val getEventUseCase: GetEventUseCase,
+    private val removePreferencesUseCase: RemovePreferencesUseCase
 ) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(HomeState()){
 
     init {
@@ -42,6 +45,10 @@ class HomeViewModel @Inject constructor(
                 eventCount = 5
             ),
         )) }
+
+//        viewModelScope.launch {
+//            removePreferencesUseCase(listOf(PreferencesKeys.TOKEN))
+//        }
     }
 
     override fun onEvent(event: HomeEvent) {

@@ -1,7 +1,7 @@
 package com.example.projecttemplate.presentation.extension
 
 import com.example.projecttemplate.R
-import com.example.projecttemplate.domain.model.ValidationError
+import com.example.projecttemplate.domain.model.validation.ValidationError
 import com.example.projecttemplate.presentation.util.GenericString
 
 fun ValidationError.toGenericString(): GenericString {

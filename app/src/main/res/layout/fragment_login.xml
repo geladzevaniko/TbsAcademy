@@ -10,6 +10,16 @@
     tools:context=".presentation.screen.login.LoginFragment">
 
 
+    <ProgressBar
+        android:id="@+id/loader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/btnSignIn"
+        android:visibility="gone"/>
+
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvSignIn"
         android:layout_width="wrap_content"
@@ -47,6 +57,7 @@
         android:id="@+id/etEmail"
         style="@style/EditTextStyle"
         android:hint="@string/enter_your_email"
+        android:text="Mike@gmail.com"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvEmail" />
 
@@ -61,6 +72,7 @@
         android:id="@+id/etPassword"
         style="@style/EditTextStyle"
         android:hint="@string/enter_your_password"
+        android:text="Mike123#@!"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvPassword" />
 

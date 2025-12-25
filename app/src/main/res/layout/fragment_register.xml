@@ -55,6 +55,7 @@
                 style="@style/EditTextStyle"
                 android:layout_width="0dp"
                 android:hint="@string/john"
+                android:text="@string/john"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvFirstName"
                 app:layout_constraintWidth_percent="0.47"/>
@@ -71,6 +72,7 @@
                 style="@style/EditTextStyle"
                 android:layout_width="0dp"
                 android:hint="@string/doe"
+                android:text="@string/doe"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvFirstName"
                 app:layout_constraintWidth_percent="0.47"/>
@@ -86,6 +88,7 @@
                 android:id="@+id/etEmail"
                 style="@style/EditTextStyle"
                 android:hint="@string/john_doe_company_com"
+                android:text="@string/john_doe_company_com"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvEmail"/>
 
@@ -101,6 +104,8 @@
                 style="@style/EditTextStyle"
                 android:layout_width="0dp"
                 android:hint="@string/_995_00_00_00"
+                android:inputType="number"
+                android:maxLength="9"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvPhoneNumber"
                 app:layout_constraintWidth_percent="0.7"/>
@@ -208,6 +213,7 @@
                 android:id="@+id/etPassword"
                 style="@style/EditTextStyle"
                 android:hint="@string/create_password"
+                android:text="Mike123#@!"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvPassword"/>
 
@@ -240,6 +246,7 @@
                 android:id="@+id/etConfirmPassword"
                 style="@style/EditTextStyle"
                 android:hint="@string/confirm_password"
+                android:text="Mike123#@!"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvConfirmPassword"/>
 
@@ -298,6 +305,15 @@
                 app:layout_constraintBottom_toBottomOf="@id/tvHaveAccount"
                 app:layout_constraintStart_toEndOf="@id/tvHaveAccount"
                 app:layout_constraintEnd_toEndOf="parent"/>
+
+            <ProgressBar
+                android:id="@+id/loader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>

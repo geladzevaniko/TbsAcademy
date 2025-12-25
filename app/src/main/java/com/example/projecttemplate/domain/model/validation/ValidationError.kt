@@ -1,4 +1,4 @@
-package com.example.projecttemplate.domain.model
+package com.example.projecttemplate.domain.model.validation
 
 enum class ValidationError {
     EMPTY_FIELD,

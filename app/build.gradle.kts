@@ -67,11 +67,14 @@ dependencies {
     implementation(libs.datastore.proto)
     implementation(libs.protobuf.javalite)
     implementation(libs.coil)
+    implementation(libs.androidx.datastore.preferences.core.android)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.view)
+    implementation(libs.androidx.datastore.preferences)
 
 }
 

@@ -2,7 +2,7 @@ package com.example.projecttemplate.data.repository.event
 
 import com.example.projecttemplate.data.remote.common.HandleResponse
 import com.example.projecttemplate.data.remote.common.asResource
-import com.example.projecttemplate.data.remote.mapper.toDomain
+import com.example.projecttemplate.data.remote.mapper.event.toDomain
 import com.example.projecttemplate.data.remote.service.event.EventService
 import com.example.projecttemplate.domain.common.Resource
 import com.example.projecttemplate.domain.model.event.GetEvent

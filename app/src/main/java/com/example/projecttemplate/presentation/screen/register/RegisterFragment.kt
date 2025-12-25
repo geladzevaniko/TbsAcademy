@@ -1,6 +1,7 @@
 package com.example.projecttemplate.presentation.screen.register
 
 
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentRegisterBinding
@@ -9,6 +10,7 @@ import com.example.projecttemplate.presentation.extension.collectFlow
 import com.example.projecttemplate.presentation.extension.etToString
 import com.example.projecttemplate.presentation.extension.snackBar
 import com.example.projecttemplate.presentation.screen.register.adapter.DepartmentAdapter
+import com.example.projecttemplate.presentation.screen.register.model.PreregisterModel
 import com.example.projecttemplate.presentation.screen.register.model.RegisterModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,6 +28,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
 
     override fun listeners() {
         register()
+        preregister()
         navigateToLogin()
     }
 
@@ -33,20 +36,36 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
         collectFlow(viewModel.sideEffect){ sideEffect ->
             handleSideEffect(sideEffect)
         }
+
+        collectFlow(viewModel.state){ state ->
+            state.error?.let {
+                binding.root.snackBar(state.error)
+            }
+            binding.loader.isVisible = state.loader
+        }
     }
 
     private fun handleSideEffect(sideEffect: RegisterSideEffect){
         when(sideEffect){
             is RegisterSideEffect.ShowErrorEvent ->
                 binding.root.snackBar(sideEffect.errorEvent.getString(requireContext()))
+
+            RegisterSideEffect.NavigateToLogin -> findNavController().navigate(
+                RegisterFragmentDirections.actionRegisterFragmentToLoginFragment())
         }
     }
 
     private fun register(){
         binding.btnCreateAccount.setOnClickListener {
             val user = getRegisterUser()
-            println(user)
             viewModel.onEvent(RegisterEvent.Register(user))
+        }
+    }
+
+    private fun preregister(){
+        binding.btnSentOTP.setOnClickListener {
+            val preregister = getPreregister()
+            viewModel.onEvent(RegisterEvent.Preregister(preregister))
         }
     }
 
@@ -72,7 +91,12 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(
             department = departmentDropdown.etToString(),
             password = etPassword.etToString(),
             confirmPassword = etConfirmPassword.etToString(),
-            privacyPolicy = checkboxPolicy.isChecked
+            privacyPolicy = checkboxPolicy.isChecked,
+            oneTimePassword = etOtpCode.etToString(),
         )
     }
+
+    private fun getPreregister() = PreregisterModel(
+        phoneNumber = binding.etPhoneNumber.etToString()
+    )
 }
