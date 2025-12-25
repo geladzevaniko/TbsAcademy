@@ -13,7 +13,7 @@ data class EventModel (
     val myStatus: String?,
     val totalRegistered: Int,
     val spotsLeft: Int,
-    val capacity: String,
+    val capacity: Int,
     val month: String,
     val day: String,
     val year: String,

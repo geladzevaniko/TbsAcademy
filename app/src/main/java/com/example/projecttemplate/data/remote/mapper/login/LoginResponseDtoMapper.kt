@@ -5,7 +5,7 @@ import com.example.projecttemplate.domain.model.login.LoginResponse
 
 
 fun LoginResponseDto.toDomain() = LoginResponse(
-    token = token,
-    name = name,
-    id = id
+    id = userId,
+    name = userName,
+    accessToken = accessToken
 )

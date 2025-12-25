@@ -1,12 +1,35 @@
 package com.example.projecttemplate.data.remote
 
+import com.example.projecttemplate.data.local.PreferencesKeys
+import com.example.projecttemplate.domain.use_case.datastore.GetPreferenceUseCase
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 import javax.inject.Inject
 
 
-class AuthInterceptor @Inject constructor() : Interceptor {
+class AuthInterceptor @Inject constructor(
+    private val getPreferenceUseCase: GetPreferenceUseCase
+) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
-        return chain.proceed(chain.request())
+
+        val token = runBlocking {
+            getPreferenceUseCase(
+                PreferencesKeys.TOKEN,
+                ""
+            ).first()
+        }
+
+        val request = if (token.isNotEmpty()) {
+            chain.request()
+                .newBuilder()
+                .addHeader("Authorization", "Bearer $token")
+                .build()
+        } else {
+            chain.request()
+        }
+
+        return chain.proceed(request)
     }
 }

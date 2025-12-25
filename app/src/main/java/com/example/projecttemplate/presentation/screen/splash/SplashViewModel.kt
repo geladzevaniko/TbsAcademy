@@ -47,9 +47,6 @@ class SplashViewModel  @Inject constructor(
             PreferencesKeys.TOKEN,
             ""
         ).first()
-
-        Log.d("SPLASH", "Saved token: $savedToken")
-        println("@@@@ $savedToken")
         return savedToken.isNotEmpty()
     }
 

@@ -17,7 +17,7 @@ class EventRepositoryImpl @Inject constructor(
     override suspend fun getEvents(): Flow<Resource<List<GetEvent>>> {
         return handleResponse.safeApiCall { service.getEvents() }
             .asResource { dto ->
-                dto.map { it.toDomain() }
+                dto.items.map { it.toDomain() }
             }
     }
 }

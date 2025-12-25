@@ -16,5 +16,6 @@ data class EventDto(
     val myStatus: String?,
     val totalRegistered: Int,
     val spotsLeft: Int,
-    val capacity: String
+    val capacity: Int,
+    val capacityAvailability: String
 )

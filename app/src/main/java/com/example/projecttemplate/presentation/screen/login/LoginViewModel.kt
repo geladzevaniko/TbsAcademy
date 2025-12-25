@@ -39,18 +39,19 @@ class LoginViewModel @Inject constructor(
                         is Resource.Error -> updateState { it.copy(error = resource.errorMessage) }
                         is Resource.Loader -> updateState { it.copy(loader = resource.isLoading) }
                         is Resource.Success -> {
+                            if (loginUser.rememberMe){
+                                setPreferenceUseCase(
+                                    PreferencesKeys.TOKEN,
+                                    resource.data.accessToken
+                                )
+                            }
                             sendSideEffect(LoginSideEffect.NavigateToHome)
-                            setPreferenceUseCase(
-                                PreferencesKeys.TOKEN,
-                                resource.data.token
-                            )
                         }
                     }
                 }
             }
         }
     }
-
 
     private fun validation(loginUser: LoginUser) : Boolean {
         when(val result = loginValidationUseCase(loginUser)){

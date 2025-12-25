@@ -144,6 +144,7 @@
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etOtpCode"
                 style="@style/EditTextStyle"
+                android:maxLength="6"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvEnterOtp"/>
 

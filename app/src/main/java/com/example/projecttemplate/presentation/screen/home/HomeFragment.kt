@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.projecttemplate.databinding.FragmentHomeBinding
 import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extension.collectFlow
+import com.example.projecttemplate.presentation.extension.snackBar
 import com.example.projecttemplate.presentation.screen.home.adapter.CategoryAdapter
 import com.example.projecttemplate.presentation.screen.home.adapter.TrendingEventsAdapter
 import com.example.projecttemplate.presentation.screen.home.adapter.UpcomingEventsAdapter
@@ -44,6 +45,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         setUpCategoryAdapter(state)
         setUpTrendingEventAdapter(state)
         binding.loader.isVisible = state.isLoading
+        state.error?.let {
+            binding.root.snackBar(state.error)
+        }
     }
 
     private fun setUpUpcomingEventAdapter(state: HomeState){
@@ -84,8 +88,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToEventDetailFragment(eventId))
         }
     }
-
-
+    
     private fun loadEvents(){
         viewModel.onEvent(HomeEvent.LoadEvents)
     }

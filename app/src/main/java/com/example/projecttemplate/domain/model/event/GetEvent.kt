@@ -13,5 +13,5 @@ data class GetEvent(
     val myStatus: String?,
     val totalRegistered: Int,
     val spotsLeft: Int,
-    val capacity: String
+    val capacity: Int
 )
