@@ -39,7 +39,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     private fun loadCategory() {
         binding.etSearch.doOnTextChanged { text, _, _, _ ->
-            val query = text?.toString().orEmpty()
+            val query = text?.trim().toString()
             viewModel.onEvent(HomeEvent.OnSearchChange(query))
         }
     }

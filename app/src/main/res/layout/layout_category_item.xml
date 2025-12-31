@@ -9,24 +9,18 @@
     android:paddingBottom="10dp"
     android:paddingHorizontal="10dp">
 
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvDepth"
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/dots"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="21sp"/>
+        android:layout_marginEnd="8dp"
+        android:layout_gravity="center"/>
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvCategoryTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/heavy_excavator"
-        android:textSize="21sp"/>
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvChild"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:textSize="21sp"/>
 
 </androidx.appcompat.widget.LinearLayoutCompat>
