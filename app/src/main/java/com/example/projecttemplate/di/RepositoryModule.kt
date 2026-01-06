@@ -1,15 +1,17 @@
 package com.example.projecttemplate.di
 
-import com.example.projecttemplate.data.repository.LocalUserProtoRepositoryImpl
-import com.example.projecttemplate.data.repository.LoginRepositoryImpl
-import com.example.projecttemplate.data.repository.RegisterRepositoryImpl
-import com.example.projecttemplate.data.repository.TokenPrefRepositoryImpl
-import com.example.projecttemplate.data.repository.UsersRepositoryImpl
-import com.example.projecttemplate.domain.repository.LocalUserProtoRepository
-import com.example.projecttemplate.domain.repository.LoginRepository
-import com.example.projecttemplate.domain.repository.RegisterRepository
-import com.example.projecttemplate.domain.repository.TokenPrefRepository
-import com.example.projecttemplate.domain.repository.UserRepository
+import com.example.projecttemplate.data.repository.users.LocalUserProtoRepositoryImpl
+import com.example.projecttemplate.data.repository.login.LoginRepositoryImpl
+import com.example.projecttemplate.data.repository.pushnotification.FcmRepositoryImpl
+import com.example.projecttemplate.data.repository.register.RegisterRepositoryImpl
+import com.example.projecttemplate.data.repository.usertoken.TokenPrefRepositoryImpl
+import com.example.projecttemplate.data.repository.users.UsersRepositoryImpl
+import com.example.projecttemplate.domain.repository.login.LocalUserProtoRepository
+import com.example.projecttemplate.domain.repository.login.LoginRepository
+import com.example.projecttemplate.domain.repository.pushnotification.FcmRepository
+import com.example.projecttemplate.domain.repository.register.RegisterRepository
+import com.example.projecttemplate.domain.repository.usertoken.TokenPrefRepository
+import com.example.projecttemplate.domain.repository.users.UserRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -49,4 +51,10 @@ abstract class RepositoryModule {
     abstract fun bindLocalUserRepository(
         impl: LocalUserProtoRepositoryImpl
     ) : LocalUserProtoRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFcmRepository(
+        impl: FcmRepositoryImpl
+    ) : FcmRepository
 }

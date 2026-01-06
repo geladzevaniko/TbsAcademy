@@ -1,7 +1,7 @@
 package com.example.projecttemplate.domain.use_case.local_user
 
 import com.example.projecttemplate.domain.model.local_user.LocalUser
-import com.example.projecttemplate.domain.repository.LocalUserProtoRepository
+import com.example.projecttemplate.domain.repository.login.LocalUserProtoRepository
 import javax.inject.Inject
 
 class SaveLocalUserUseCase @Inject constructor(

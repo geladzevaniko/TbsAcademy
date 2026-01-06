@@ -1,6 +1,6 @@
 package com.example.projecttemplate.data.remote
 
-import com.example.projecttemplate.data.repository.TokenProvider
+import com.example.projecttemplate.data.repository.usertoken.TokenProvider
 import okhttp3.Interceptor
 import okhttp3.Response
 import javax.inject.Inject

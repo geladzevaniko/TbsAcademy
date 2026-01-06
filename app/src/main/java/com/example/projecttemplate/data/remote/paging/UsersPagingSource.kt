@@ -2,7 +2,7 @@ package com.example.projecttemplate.data.remote.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.projecttemplate.data.remote.models.users.UsersDto
+import com.example.projecttemplate.data.remote.dto.users.UsersDto
 import com.example.projecttemplate.data.remote.service.users.UsersService
 import retrofit2.HttpException
 import java.lang.Exception

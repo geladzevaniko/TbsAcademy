@@ -9,7 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentLoginBinding
 import com.example.projecttemplate.domain.model.auth.LoginUser
-import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.extensions.handleButton
 import com.example.projecttemplate.presentation.extensions.snackBar

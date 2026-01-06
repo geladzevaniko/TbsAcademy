@@ -7,7 +7,7 @@ import com.example.projecttemplate.UsersPrefs
 import com.example.projecttemplate.domain.model.local_user.LocalUser
 import com.example.projecttemplate.domain.use_case.local_user.GetLocalUserUseCase
 import com.example.projecttemplate.domain.use_case.local_user.SaveLocalUserUseCase
-import com.example.projecttemplate.presentation.view_model.BaseViewModel
+import com.example.projecttemplate.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -16,7 +16,7 @@ import javax.inject.Inject
 class AddUserViewModel @Inject constructor(
     getLocalUserUseCase: GetLocalUserUseCase,
     private val saveLocalUserUseCase: SaveLocalUserUseCase
-) : BaseViewModel<AddUserSideEffect>(){
+) : BaseViewModel<Unit, Unit, AddUserSideEffect>(Unit){
 
     val userData = getLocalUserUseCase()
 
@@ -33,15 +33,15 @@ class AddUserViewModel @Inject constructor(
             viewModelScope.launch {
                 saveLocalUserUseCase(userData)
             }
-            sendEvent(AddUserSideEffect.ShowError(R.string.success_save))
+            emitSideEffect(AddUserSideEffect.ShowError(R.string.success_save))
         }
     }
 
     private fun readUserData(userData: LocalUser){
         if (userData.firstName.isBlank()){
-            sendEvent(AddUserSideEffect.ShowError(R.string.error_user_data_empty))
+            emitSideEffect(AddUserSideEffect.ShowError(R.string.error_user_data_empty))
         }else{
-            sendEvent(AddUserSideEffect.NavigateToLocalProfile)
+            emitSideEffect(AddUserSideEffect.NavigateToLocalProfile)
         }
     }
 
@@ -49,10 +49,10 @@ class AddUserViewModel @Inject constructor(
         val isEmailValid = Patterns.EMAIL_ADDRESS.matcher(email).matches()
 
         return if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty()){
-            sendEvent(AddUserSideEffect.ShowError(R.string.error_empty_field))
+            emitSideEffect(AddUserSideEffect.ShowError(R.string.error_empty_field))
             false
         }else if (!isEmailValid){
-            sendEvent(AddUserSideEffect.ShowError(R.string.error_invalid_email))
+            emitSideEffect(AddUserSideEffect.ShowError(R.string.error_invalid_email))
             false
         }else{
             true

@@ -14,7 +14,7 @@ import com.example.projecttemplate.presentation.extensions.hide
 import com.example.projecttemplate.presentation.extensions.show
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.extensions.toUserFriendlyMessage
-import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.common.BaseFragment
 import com.example.projecttemplate.presentation.screen.home.adapter.PagingUsersAdapter
 import com.example.projecttemplate.presentation.screen.home.adapter.PagingUsersLoadStateAdapter
 import dagger.hilt.android.AndroidEntryPoint

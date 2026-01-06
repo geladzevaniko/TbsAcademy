@@ -6,7 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentSplashBinding
 import com.example.projecttemplate.presentation.extensions.collectFlow
-import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.common.BaseFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -1,6 +1,6 @@
 package com.example.projecttemplate.data.remote.service.users
 
-import com.example.projecttemplate.data.remote.models.users.UsersDto
+import com.example.projecttemplate.data.remote.dto.users.UsersDto
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query

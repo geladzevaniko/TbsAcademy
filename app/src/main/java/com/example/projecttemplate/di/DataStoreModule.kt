@@ -3,7 +3,7 @@ package com.example.projecttemplate.di
 import android.content.Context
 import com.example.projecttemplate.data.local.proto.ProtoDataStoreExtensions
 import com.example.projecttemplate.data.local.preferences.DataStoreManager
-import com.example.projecttemplate.data.repository.LocalUserProtoRepositoryImpl
+import com.example.projecttemplate.data.repository.users.LocalUserProtoRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

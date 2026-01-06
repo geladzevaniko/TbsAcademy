@@ -9,7 +9,7 @@ import com.example.projecttemplate.domain.model.local_user.LocalUser
 import com.example.projecttemplate.presentation.extensions.collectFlow
 import com.example.projecttemplate.presentation.extensions.snackBar
 import com.example.projecttemplate.presentation.models.LocalUserItem
-import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.common.BaseFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

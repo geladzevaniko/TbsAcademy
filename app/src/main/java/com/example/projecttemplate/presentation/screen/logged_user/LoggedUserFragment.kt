@@ -7,7 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.projecttemplate.databinding.FragmentLoginedUserBinding
 import com.example.projecttemplate.presentation.extensions.collectFlow
-import com.example.projecttemplate.presentation.screen.base_fragment.BaseFragment
+import com.example.projecttemplate.presentation.common.BaseFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 

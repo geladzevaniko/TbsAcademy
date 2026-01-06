@@ -1,7 +1,7 @@
 package com.example.projecttemplate.data.common
 
 
-import com.example.projecttemplate.domain.Resource
+import com.example.projecttemplate.domain.common.Resource
 import kotlinx.coroutines.flow.flow
 import okio.IOException
 import retrofit2.HttpException

@@ -2,7 +2,7 @@ package com.example.projecttemplate.domain.use_case.user
 
 import androidx.paging.PagingData
 import com.example.projecttemplate.domain.model.users.GetUsers
-import com.example.projecttemplate.domain.repository.UserRepository
+import com.example.projecttemplate.domain.repository.users.UserRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

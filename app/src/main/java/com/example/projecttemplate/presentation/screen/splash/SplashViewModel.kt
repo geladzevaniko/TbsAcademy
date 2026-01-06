@@ -3,7 +3,7 @@ package com.example.projecttemplate.presentation.screen.splash
 
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.domain.use_case.token_pref.GetTokenUseCase
-import com.example.projecttemplate.presentation.view_model.BaseViewModel
+import com.example.projecttemplate.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -13,7 +13,8 @@ import javax.inject.Inject
 @HiltViewModel
 class SplashViewModel @Inject constructor(
     private val getTokenUseCase: GetTokenUseCase
-): BaseViewModel<SplashSideEffect>() {
+): BaseViewModel<Unit, Unit, SplashSideEffect>(Unit) {
+
 
     private var splashJob: Job? = null
 
@@ -28,9 +29,9 @@ class SplashViewModel @Inject constructor(
         splashJob = viewModelScope.launch {
             delay(SPLASH_DELAY)
             if (autoLogin()){
-                sendEvent(SplashSideEffect.NavigateToHome)
+                emitSideEffect(SplashSideEffect.NavigateToHome)
             }else{
-                sendEvent(SplashSideEffect.NavigateToWelcome)
+                emitSideEffect(SplashSideEffect.NavigateToWelcome)
             }
         }
     }

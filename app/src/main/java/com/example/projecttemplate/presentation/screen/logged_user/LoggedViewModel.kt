@@ -2,7 +2,7 @@ package com.example.projecttemplate.presentation.screen.logged_user
 
 import androidx.lifecycle.viewModelScope
 import com.example.projecttemplate.domain.use_case.token_pref.ClearTokenUseCase
-import com.example.projecttemplate.presentation.view_model.BaseViewModel
+import com.example.projecttemplate.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -10,7 +10,7 @@ import javax.inject.Inject
 @HiltViewModel
 class LoggedViewModel @Inject constructor(
     private val clearTokenUseCase: ClearTokenUseCase
-) : BaseViewModel<LoggedSideEffect>() {
+) : BaseViewModel<Unit, Unit, LoggedSideEffect>(Unit) {
 
     fun onEvent(event: LoggedEvent){
         when(event){
@@ -21,7 +21,7 @@ class LoggedViewModel @Inject constructor(
     private fun logOut(){
         viewModelScope.launch {
             clearTokenUseCase()
-            sendEvent(LoggedSideEffect.NavigateToWelcome)
+            emitSideEffect(LoggedSideEffect.NavigateToWelcome)
         }
     }
 }
