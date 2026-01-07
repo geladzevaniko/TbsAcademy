@@ -17,8 +17,12 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.onEvent(SplashEvent.OnStartSplash)
         bind()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onEvent(SplashEvent.OnStartSplash)
     }
 
     override fun bind() {

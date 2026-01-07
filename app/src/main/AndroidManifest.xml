@@ -17,7 +17,7 @@
         android:theme="@style/Theme.ProjectTemplate">
         <activity
             android:name=".presentation.MainActivity"
-            android:launchMode="singleTop"
+            android:launchMode="standard"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

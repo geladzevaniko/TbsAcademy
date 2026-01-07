@@ -1,8 +1,6 @@
 package com.example.projecttemplate.presentation
 
 import android.Manifest
-import android.app.PendingIntent
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
@@ -11,10 +9,21 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.projecttemplate.R
 import com.example.projecttemplate.notification.NotificationConstants
+import com.example.projecttemplate.notification.NotificationConstants.BODY
+import com.example.projecttemplate.notification.NotificationConstants.NOTIFICATION_STATUS
+import com.example.projecttemplate.notification.NotificationConstants.TITLE
+import com.example.projecttemplate.notification.NotificationConstants.PUSH_TYPE
+import com.example.projecttemplate.notification.NotificationHandler
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class PushNotificationService: FirebaseMessagingService() {
+
+    @Inject
+    lateinit var notificationHandler : NotificationHandler
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
@@ -22,25 +31,24 @@ class PushNotificationService: FirebaseMessagingService() {
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
-        Log.d("FCM_MESSAGE", "$message")
+        Log.d("FCM_MESSAGE", "${message.data}")
 
-        val type = message.data["type"].orEmpty()
-        val title = message.data["title"].orEmpty()
-        val body = message.data["body"].orEmpty()
-        val sound = message.data["sound"].orEmpty()
+        val pushType = message.data[PUSH_TYPE].orEmpty()
+        val title = message.data[TITLE].orEmpty()
+        val body = message.data[BODY].orEmpty()
+        val notificationStatus = message.data[NOTIFICATION_STATUS].orEmpty()
 
-        val channelId = if(sound == "true"){
-            NotificationConstants.CHANNEL_SOUND_ID
+        val channelId = if(notificationStatus == "IMPORTANT"){
+            NotificationConstants.CHANNEL_IMPORTANT_ID
         }else{
             NotificationConstants.CHANNEL_FCM_ID
         }
 
-        showNotification(title, body, channelId)
+        showNotification(pushType = pushType, title = title, body = body, channelId = channelId)
 
     }
 
-    private fun showNotification(title: String, body: String, channelId: String) {
-
+    private fun showNotification(pushType: String, title: String, body: String, channelId: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val permissionGranted = ContextCompat.checkSelfPermission(
                 this,
@@ -52,16 +60,7 @@ class PushNotificationService: FirebaseMessagingService() {
             }
         }
 
-        val intent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        }
-
-        val pendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val pendingIntent = notificationHandler.getPendingIntent(pushType)
 
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_mail)
@@ -75,5 +74,4 @@ class PushNotificationService: FirebaseMessagingService() {
             .from(this)
             .notify(System.currentTimeMillis().toInt(), notification)
     }
-
 }

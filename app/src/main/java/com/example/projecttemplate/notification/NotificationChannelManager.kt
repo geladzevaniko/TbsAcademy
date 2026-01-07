@@ -3,8 +3,6 @@ package com.example.projecttemplate.notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import android.media.AudioAttributes
-import android.media.RingtoneManager
 import android.os.Build
 
 object NotificationChannelManager {
@@ -18,25 +16,16 @@ object NotificationChannelManager {
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = "Notifications from server"
-            setSound(null, null)
             enableLights(true)
             enableVibration(true)
         }
 
         val allowSoundChannel = NotificationChannel(
-            NotificationConstants.CHANNEL_SOUND_ID,
-            NotificationConstants.CHANNEL_SOUND_NAME,
+            NotificationConstants.CHANNEL_IMPORTANT_ID,
+            NotificationConstants.CHANNEL_IMPORTANT_NAME,
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "Notifications with sound"
-            val soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            setSound(
-                soundUri,
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-            )
+            description = "Important notifications"
             enableLights(true)
             enableVibration(true)
         }
