@@ -19,8 +19,8 @@ class MainViewModel @Inject constructor(
         handleResponse(
             apiCall = { getFcmTokenUseCase() },
             onSuccess = { Log.d("FetchingFCM", it) },
-            onError = { println(it) },
-            onLoading = { println(it)},
+            onError = { },
+            onLoading = { },
         )
     }
 }

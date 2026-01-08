@@ -1,9 +1,6 @@
-package com.example.projecttemplate.notification
+package com.example.projecttemplate.presentation.notification
 
 object NotificationConstants {
-
-    const val CHANNEL_GENERAL_ID = "general_notifications"
-    const val CHANNEL_GENERAL_NAME = "General"
 
     const val CHANNEL_FCM_ID = "fcm_notifications"
     const val CHANNEL_FCM_NAME = "Push Notifications"

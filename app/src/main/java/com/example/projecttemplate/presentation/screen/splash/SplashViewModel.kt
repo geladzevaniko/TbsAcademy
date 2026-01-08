@@ -27,7 +27,6 @@ class SplashViewModel @Inject constructor(
 
     private fun onStartSplash(){
         splashJob = viewModelScope.launch {
-            delay(SPLASH_DELAY)
             if (autoLogin()){
                 emitSideEffect(SplashSideEffect.NavigateToHome)
             }else{
@@ -43,9 +42,5 @@ class SplashViewModel @Inject constructor(
 
     private fun onStopSplash(){
         splashJob?.cancel()
-    }
-
-    companion object{
-        private const val SPLASH_DELAY = 3000L
     }
 }

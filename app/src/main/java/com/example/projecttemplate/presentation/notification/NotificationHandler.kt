@@ -1,4 +1,4 @@
-package com.example.projecttemplate.notification
+package com.example.projecttemplate.presentation.notification
 
 import android.app.PendingIntent
 import android.content.Context

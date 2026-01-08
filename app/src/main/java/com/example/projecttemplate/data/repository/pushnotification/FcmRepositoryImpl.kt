@@ -8,30 +8,20 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import kotlin.coroutines.resumeWithException
 
-class FcmRepositoryImpl @Inject constructor() : FcmRepository {
+class FcmRepositoryImpl @Inject constructor(
+    private val firebaseMessaging: FirebaseMessaging
+) : FcmRepository {
     override suspend fun getFcmToken(): Flow<Resource<String>> = flow {
-        emit(Resource.Loader(true))
-
-        val token = suspendCancellableCoroutine<String> { cont ->
-            FirebaseMessaging.getInstance().token
-                .addOnCompleteListener { task ->
-                    if (task.isSuccessful) {
-                        cont.resume(task.result, null)
-                    } else {
-                        cont.resumeWithException(
-                            task.exception ?: Exception("FCM token error")
-                        )
-                    }
-                }
+        try {
+            val token = firebaseMessaging.token.await()
+            emit(Resource.Success(token))
+        } catch (e: Exception) {
+            emit(Resource.Error(e.message.orEmpty()))
         }
-        emit(Resource.Success(token))
-    }.catch { e ->
-        emit(Resource.Error(e.message ?: "Unknown FCM error"))
-    }.onCompletion {
-        emit(Resource.Loader(false))
     }
 }
 

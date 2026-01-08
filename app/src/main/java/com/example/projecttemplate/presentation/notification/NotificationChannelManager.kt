@@ -1,4 +1,4 @@
-package com.example.projecttemplate.notification
+package com.example.projecttemplate.presentation.notification
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -13,17 +13,17 @@ object NotificationChannelManager {
         val fcmChannel = NotificationChannel(
             NotificationConstants.CHANNEL_FCM_ID,
             NotificationConstants.CHANNEL_FCM_NAME,
-            NotificationManager.IMPORTANCE_HIGH
+            NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
             description = "Notifications from server"
             enableLights(true)
             enableVibration(true)
         }
 
-        val allowSoundChannel = NotificationChannel(
+        val importantChannel = NotificationChannel(
             NotificationConstants.CHANNEL_IMPORTANT_ID,
             NotificationConstants.CHANNEL_IMPORTANT_NAME,
-            NotificationManager.IMPORTANCE_DEFAULT
+            NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = "Important notifications"
             enableLights(true)
@@ -33,6 +33,6 @@ object NotificationChannelManager {
         val notificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        notificationManager.createNotificationChannels(listOf(fcmChannel, allowSoundChannel))
+        notificationManager.createNotificationChannels(listOf(fcmChannel, importantChannel))
     }
 }
