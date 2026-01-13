@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "950750759066",
+    "project_id": "firbasestorage-4c722",
+    "storage_bucket": "firbasestorage-4c722.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:950750759066:android:3d0082103c9bbd13b27723",
+        "android_client_info": {
+          "package_name": "com.example.projecttemplate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBARAoIGPPAqQ7c0-dhVpEkzIT0Y37He28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
