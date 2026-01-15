@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Homework33</string>
+    <string name="app_logo">app logo</string>
+    <string name="log_in">Log In</string>
+    <string name="register">Register</string>
+    <string name="next">Next</string>
+    <string name="signup">Sign up</string>
+    <string name="enter_email">Enter email..</string>
+    <string name="enter_password">Enter password..</string>
+    <string name="enter_username">Enter username..</string>
+    <string name="policy">By signing up, you agree to Photo’s.</string>
+    <string name="trems_service">Terms of Service</string>
+    <string name="and">and</string>
+    <string name="privacy_policy"> Privacy Policy.</string>
+
+</resources>
