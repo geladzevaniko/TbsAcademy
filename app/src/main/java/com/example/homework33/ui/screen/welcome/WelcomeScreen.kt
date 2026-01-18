@@ -25,17 +25,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
-import com.example.homework33.ui.navigation.Destinations.LOGIN
-import com.example.homework33.ui.navigation.Destinations.REGISTER
 import com.example.homework33.R
 import com.example.homework33.ui.theme.Black
 import com.example.homework33.ui.theme.RobotoFontFamily
 import com.example.homework33.ui.theme.White
 
+
 @Composable
-fun WelcomeScreen(navController: NavHostController) {
+fun WelcomeScreen(
+    onLoginClick: () -> Unit,
+    onRegisterClick: () -> Unit
+){
+    WelcomeScreenContent(
+        onLoginClick = onLoginClick,
+        onRegisterClick = onRegisterClick
+    )
+}
+
+@Composable
+private fun WelcomeScreenContent(
+    onLoginClick: () -> Unit,
+    onRegisterClick: () -> Unit
+) {
     Box(
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -65,7 +76,7 @@ fun WelcomeScreen(navController: NavHostController) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Button(
-                onClick = { navController.navigate(LOGIN) },
+                onClick = { onLoginClick() },
                 modifier = Modifier
                     .width(167.dp)
                     .height(52.dp),
@@ -85,7 +96,7 @@ fun WelcomeScreen(navController: NavHostController) {
             }
 
             Button(
-                onClick = {navController.navigate( REGISTER)},
+                onClick = { onRegisterClick() },
                 modifier = Modifier
                     .width(167.dp)
                     .height(52.dp),
@@ -110,6 +121,8 @@ fun WelcomeScreen(navController: NavHostController) {
 @Composable
 @Preview(showBackground = true)
 fun WelcomeScreenPreview() {
-    val navController = rememberNavController()
-    WelcomeScreen(navController)
+    WelcomeScreenContent(
+        onLoginClick = { },
+        onRegisterClick = {  }
+    )
 }

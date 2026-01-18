@@ -25,12 +25,30 @@ import androidx.navigation.compose.rememberNavController
 import com.example.homework33.R
 import com.example.homework33.ui.component.AppButton
 import com.example.homework33.ui.component.AppOutlinedTextField
+import com.example.homework33.ui.navigation.Destinations.HOME
 import com.example.homework33.ui.navigation.Destinations.WELCOME
 import com.example.homework33.ui.theme.ComfortFontFamily
 
 @Composable
-fun LoginScreen(navController: NavHostController, viewModel: LoginViewModel = viewModel()) {
+fun LoginScreen(
+    onLoginClick: () -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: LoginViewModel = viewModel()
+) {
 
+    LoginScreenContent(
+        onLoginClick,
+        onBackClick,
+        viewModel
+    )
+}
+
+@Composable
+private fun LoginScreenContent(
+    onLoginClick: () -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: LoginViewModel = viewModel()
+){
     val uiState by viewModel.state.collectAsStateWithLifecycle()
 
     Column(
@@ -41,7 +59,7 @@ fun LoginScreen(navController: NavHostController, viewModel: LoginViewModel = vi
         Spacer(Modifier.height(40.dp))
 
         IconButton(
-            onClick = { navController.navigate(WELCOME) },
+            onClick = { onBackClick() },
             modifier = Modifier.size(15.dp)
         ) {
             Icon(
@@ -80,7 +98,7 @@ fun LoginScreen(navController: NavHostController, viewModel: LoginViewModel = vi
         Spacer(Modifier.height(16.dp))
 
         AppButton(
-            onClick = { navController.navigate("welcome")},
+            onClick = { onLoginClick() },
             text = stringResource(R.string.log_in)
         )
     }
@@ -89,7 +107,9 @@ fun LoginScreen(navController: NavHostController, viewModel: LoginViewModel = vi
 @Composable
 @Preview(showBackground = true)
 fun LoginScreenPreview() {
-    val navController = rememberNavController()
-    LoginScreen(navController)
+    LoginScreenContent(
+        onLoginClick = { },
+        onBackClick = { },
+    )
 }
 

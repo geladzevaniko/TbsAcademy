@@ -12,5 +12,8 @@
     <string name="trems_service">Terms of Service</string>
     <string name="and">and</string>
     <string name="privacy_policy"> Privacy Policy.</string>
+    <string name="all">All</string>
+    <string name="_120">$120</string>
+    <string name="belt_suit_blazer">Belt Suit Blazer</string>
 
 </resources>

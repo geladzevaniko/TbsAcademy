@@ -30,8 +30,24 @@ import com.example.homework33.ui.navigation.Destinations.WELCOME
 import com.example.homework33.ui.theme.ComfortFontFamily
 
 @Composable
-fun RegisterScreen(navController: NavHostController, viewModel: RegisterViewModel = viewModel()) {
+fun RegisterScreen(
+    onRegisterClick: () -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: RegisterViewModel = viewModel()
+) {
+    RegisterScreenContent(
+        onRegisterClick,
+        onBackClick,
+        viewModel
+    )
+}
 
+@Composable
+private fun RegisterScreenContent(
+    onRegisterClick: () -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: RegisterViewModel = viewModel()
+){
     val uiState by viewModel.state.collectAsStateWithLifecycle()
 
     Column(
@@ -42,7 +58,7 @@ fun RegisterScreen(navController: NavHostController, viewModel: RegisterViewMode
         Spacer(Modifier.height(40.dp))
 
         IconButton(
-            onClick = { navController.navigate(WELCOME) },
+            onClick = { onBackClick() },
             modifier = Modifier.size(15.dp)
         ) {
             Icon(
@@ -81,7 +97,7 @@ fun RegisterScreen(navController: NavHostController, viewModel: RegisterViewMode
         Spacer(Modifier.height(16.dp))
 
         AppButton(
-            onClick = { navController.navigate(REGISTER_USERNAME)},
+            onClick = { onRegisterClick() },
             text = stringResource(R.string.next)
         )
     }
@@ -90,7 +106,9 @@ fun RegisterScreen(navController: NavHostController, viewModel: RegisterViewMode
 @Composable
 @Preview(showBackground = true)
 fun RegisterScreenPreview() {
-    val navController = rememberNavController()
-    RegisterScreen(navController)
+    RegisterScreenContent(
+        onRegisterClick = { },
+        onBackClick = { }
+    )
 }
 

@@ -5,4 +5,5 @@ object Destinations {
     const val REGISTER = "register"
     const val REGISTER_USERNAME = "register_username"
     const val LOGIN = "login"
+    const val HOME = "home"
 }

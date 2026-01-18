@@ -12,3 +12,7 @@ val Pink40 = Color(0xFF7D5260)
 
 val Black = Color(0xFF000000)
 val White = Color(0xFFFFFFFF)
+val Background = Color(0xFF22343C)
+val DarkGray = Color(0xFF30444E)
+val DarkGrayText = Color(0XFF96A7AF)
+val BoxBackground = Color(0xFFEDF1FA)
