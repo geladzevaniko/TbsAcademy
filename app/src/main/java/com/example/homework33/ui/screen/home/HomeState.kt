@@ -7,5 +7,5 @@ data class HomeState (
     val loader: Boolean = false,
     val error: String? = null,
     val productList: List<ProductModel> = emptyList(),
-    val categoryList: List<CategoryModel> = emptyList()
+    val categoryList: List<CategoryModel> = emptyList(),
 )

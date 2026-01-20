@@ -1,6 +1,5 @@
 package com.example.homework33.ui.screen.home
 
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,13 +14,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults.buttonColors
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -56,16 +57,20 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
-        viewModel.onEvent(HomeEvent.FetchProduct)
+        viewModel.onEvent(HomeEvent.FetchProduct("all"))
         viewModel.onEvent(HomeEvent.FetchCategory)
     }
 
-    HomeScreenContent(uiState)
+    HomeScreenContent(
+        uiState,
+        onEvent = viewModel::onEvent
+    )
 }
 
 @Composable
 private fun HomeScreenContent(
-    uiState: HomeState
+    uiState: HomeState,
+    onEvent: (HomeEvent) -> Unit
 ){
     Column(
         modifier = Modifier
@@ -73,6 +78,10 @@ private fun HomeScreenContent(
             .background(Background)
             .padding(horizontal = 28.dp)
     ) {
+
+        if (uiState.loader){
+            Loader()
+        }
 
         Spacer(modifier = Modifier.height(60.dp))
 
@@ -84,39 +93,44 @@ private fun HomeScreenContent(
                 items = uiState.categoryList,
                 key = {it.id}
             ){ category ->
-                CategoryButtonItem(category)
+                CategoryButtonItem(
+                    category = category,
+                    onClick = {
+                        onEvent(HomeEvent.FetchProduct(category.category))
+                        println("adas")
+                    }
+                )
             }
         }
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        println("##### ${uiState.productList}")
-        println("##### ${uiState.categoryList}")
-        uiState.error?.let {
-            Log.d("PRODUCT_ERROR", it)
-        }
-        LazyColumn (
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentHeight()
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+
             items(
                 items = uiState.productList,
                 key = { it.id }
             ){ product ->
                 ProductItem(product)
             }
+
         }
 
+        Spacer(modifier = Modifier.height(32.dp))
     }
 }
 
 @Composable
 private fun CategoryButtonItem(
-    category: CategoryModel
+    category: CategoryModel,
+    onClick: () -> Unit
 ){
     Button(
-        onClick = {},
+        onClick = { onClick() },
         shape = RoundedCornerShape(12.dp),
         colors = buttonColors(
             contentColor = DarkGrayText,
@@ -199,18 +213,30 @@ private fun ProductItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight(),
-            text = product.price,
+            text = "$${product.price}",
             color = White,
             fontSize = 14.sp,
             fontFamily = RobotoFontFamily,
             fontWeight = FontWeight.Bold
         )
     }
+}
 
+@Composable
+private fun Loader(){
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
 }
 
 @Composable
 @Preview(showBackground = true)
 fun HomeScreenPreview(){
-    HomeScreenContent(uiState = HomeState())
+    HomeScreenContent(
+        uiState = HomeState(),
+        onEvent = {}
+    )
 }

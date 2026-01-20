@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "469179345025",
+    "project_id": "homework7-tbc",
+    "storage_bucket": "homework7-tbc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:469179345025:android:c7d2a6b833261f0d294580",
+        "android_client_info": {
+          "package_name": "com.example.homework33"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2ofZb0pkOCYfTVI8Jou9zdLbHYcMPzuE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
