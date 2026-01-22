@@ -1,0 +1,12 @@
+package com.example.composetemplate.ui.theme
+
+import androidx.compose.ui.unit.dp
+
+object Spacer {
+    val spacer5 = 5.dp
+    val spacer18 = 18.dp
+    val spacer20 = 20.dp
+    val spacer24 = 24.dp
+    val spacer28 = 28.dp
+    val spacer32 = 32.dp
+}
