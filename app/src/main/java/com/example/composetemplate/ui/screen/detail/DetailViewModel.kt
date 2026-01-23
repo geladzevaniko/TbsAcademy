@@ -37,8 +37,8 @@ class DetailViewModel @Inject constructor(
         handleResponse(
             apiCall = { updateOrderStatusUseCase(orderId, status.toDomain())},
             onSuccess = { emitSideEffect(DetailSideEffect.NavigateToHome) },
-            onError = { Log.d("ERROR", "$it") },
-            onLoading = { }
+            onError = { Log.d("ERROR", it) },
+            onLoading = { updateState { copy( isLoading = it.isLoading) }}
         )
     }
 }
