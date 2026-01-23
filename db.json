@@ -1,0 +1,94 @@
+{
+  "orders": [
+    {
+      "id": 1,
+      "order_number": "1524",
+      "date": "13/05/2025",
+      "tracking_number": "IK287368838",
+      "quantity": 2,
+      "subtotal": 110,
+      "status": "PENDING"
+    },
+    {
+      "id": 2,
+      "order_number": "1829",
+      "date": "14/05/2025",
+      "tracking_number": "IK287368839",
+      "quantity": 1,
+      "subtotal": 45,
+      "status": "PENDING"
+    },
+    {
+      "id": 3,
+      "order_number": "1824",
+      "date": "10/05/2026",
+      "tracking_number": "IK287368830",
+      "quantity": 3,
+      "subtotal": 150,
+      "status": "PENDING"
+    },
+    {
+      "id": 4,
+      "order_number": "2011",
+      "date": "15/05/2026",
+      "tracking_number": "IK287368840",
+      "quantity": 1,
+      "subtotal": 25,
+      "status": "PENDING"
+    },
+    {
+      "id": 5,
+      "order_number": "2015",
+      "date": "16/05/2026",
+      "tracking_number": "IK287368841",
+      "quantity": 4,
+      "subtotal": 210,
+      "status": "PENDING"
+    },
+    {
+      "id": 6,
+      "order_number": "2022",
+      "date": "17/05/2025",
+      "tracking_number": "IK287368842",
+      "quantity": 2,
+      "subtotal": 85,
+      "status": "CANCELED"
+    },
+    {
+      "id": 7,
+      "order_number": "2030",
+      "date": "18/05/2025",
+      "tracking_number": "IK287368843",
+      "quantity": 1,
+      "subtotal": 12,
+      "status": "PENDING"
+    },
+    {
+      "id": 8,
+      "order_number": "2045",
+      "date": "19/05/2026",
+      "tracking_number": "IK287368844",
+      "quantity": 5,
+      "subtotal": 300,
+      "status": "DELIVERED"
+    },
+    {
+      "id": 9,
+      "order_number": "2050",
+      "date": "20/05/2026",
+      "tracking_number": "IK287368845",
+      "quantity": 2,
+      "subtotal": 60,
+      "status": "DELIVERED"
+    },
+    {
+      "id": 10,
+      "order_number": "2066",
+      "date": "21/05/2025",
+      "tracking_number": "IK287368846",
+      "quantity": 3,
+      "subtotal": 115,
+      "status": "PENDING"
+    }
+  ]
+}
