@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">ComposeTemplate</string>
+    <string name="share">Share</string>
+    <string name="write_comment">Write comment...</string>
 </resources>

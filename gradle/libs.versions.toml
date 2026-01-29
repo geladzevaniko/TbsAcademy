@@ -17,7 +17,9 @@ kotlinx-serialization = "1.7.3"
 retrofit-kotlinx = "1.0.0"
 coil = "2.7.0"
 datastore = "1.2.0"
-base-url = "https://"
+mockk = "1.13.10"
+kotlinxCoroutinesTest = "1.7.3"
+base-url = "https://721659fa-22e5-4fe1-b42e-f482698553b4.mock.pstmn.io/"
 
 
 
@@ -48,6 +50,10 @@ retrofit-kotlinx-serialization = { group = "com.jakewharton.retrofit", name = "r
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 datastore-proto = { group = "androidx.datastore", name = "datastore", version.ref = "datastore" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
+
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
