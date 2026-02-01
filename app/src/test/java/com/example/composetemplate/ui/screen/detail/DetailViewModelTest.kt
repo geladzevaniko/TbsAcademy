@@ -87,7 +87,6 @@ class DetailViewModelTest {
         val subtotal: Int
     )
 
-    // Fake mapper for testing
     fun FakeOrderPresentation.toDomain() = com.example.composetemplate.domain.model.order.Order(
         id = this.id,
         status = when (this.status) {

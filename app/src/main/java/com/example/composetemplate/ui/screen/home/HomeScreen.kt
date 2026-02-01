@@ -307,8 +307,8 @@ private fun OrderItem(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        Color.Black.copy(alpha = 0.2f),
-                        Color.Transparent
+                        Black.copy(alpha = 0.2f),
+                        Transparent
                     )
                 )
             )

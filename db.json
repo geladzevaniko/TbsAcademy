@@ -16,7 +16,7 @@
       "tracking_number": "IK287368839",
       "quantity": 1,
       "subtotal": 45,
-      "status": "PENDING"
+      "status": "CANCELED"
     },
     {
       "id": 3,
@@ -25,7 +25,7 @@
       "tracking_number": "IK287368830",
       "quantity": 3,
       "subtotal": 150,
-      "status": "PENDING"
+      "status": "CANCELED"
     },
     {
       "id": 4,
@@ -34,7 +34,7 @@
       "tracking_number": "IK287368840",
       "quantity": 1,
       "subtotal": 25,
-      "status": "PENDING"
+      "status": "DELIVERED"
     },
     {
       "id": 5,
@@ -43,7 +43,7 @@
       "tracking_number": "IK287368841",
       "quantity": 4,
       "subtotal": 210,
-      "status": "PENDING"
+      "status": "DELIVERED"
     },
     {
       "id": 6,
