@@ -1,5 +1,6 @@
 package com.example.composetemplate.di
 
+import com.example.composetemplate.data.remote.service.FieldService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -11,9 +12,9 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object ServiceModule {
 
-//    @Provides
-//    @Singleton
-//    fun provideCategoryService(retrofit: Retrofit) : ExampleService{
-//        return retrofit.create(ExampleService::class.java)
-//    }
+    @Provides
+    @Singleton
+    fun provideCategoryService(retrofit: Retrofit) : FieldService{
+        return retrofit.create(FieldService::class.java)
+    }
 }

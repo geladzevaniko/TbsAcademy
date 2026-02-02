@@ -1,5 +1,7 @@
 package com.example.composetemplate.di
 
+import com.example.composetemplate.data.remote.repository.FieldRepositoryImpl
+import com.example.composetemplate.domain.repository.FieldRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -10,9 +12,9 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
 
-//    @Binds
-//    @Singleton
-//    abstract fun bindRepository(
-//        impl: RepositoryImpl
-//    ) : Repository
+    @Binds
+    @Singleton
+    abstract fun bindFieldRepository(
+        impl: FieldRepositoryImpl
+    ) : FieldRepository
 }
