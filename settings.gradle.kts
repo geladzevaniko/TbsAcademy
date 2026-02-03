@@ -19,6 +19,14 @@ dependencyResolutionManagement {
     }
 }
 
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ComposeTemplate"
 include(":app")
- 
+include(":core:data")
+include(":core:presentation")
+include(":core:domain")
+include(":feature:register:data")
+include(":feature:register:presentation")
+include(":feature:register:domain")
+include(":core-ui")
+include(":resource")

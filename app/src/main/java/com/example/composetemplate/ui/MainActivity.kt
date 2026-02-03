@@ -12,9 +12,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.ui.Modifier
-import com.example.composetemplate.ui.common.LocalSnackbarHostState
+import com.example.core.presentation.util.LocalSnackbarHostState
 import com.example.composetemplate.ui.navigation.NavGraph
-import com.example.composetemplate.ui.theme.TbcTheme
+import com.example.core_ui.theme.TbcTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
